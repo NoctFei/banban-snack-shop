@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffe5ad">
+<title>再塞一颗 · 囤半边的点心铺</title>
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;color:#522e23;background:#ffe0a0;font-weight:700;--ink:#593225;--green:#09776e;--cream:#fff7d9;--edge:#7a4428;--usable:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+html,body{padding:0;margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+body{display:grid;justify-items:center;align-items:center;isolation:isolate;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button{margin:0;appearance:none;border:none;background:none;font:inherit;color:inherit;padding:0;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+button:focus-visible{outline:3px solid #804fe8;outline-offset:3px}
+svg{display:block;pointer-events:none;overflow:visible}
+svg:not([viewBox]){width:1.32em;height:1.32em}
+.stash{position:absolute;width:0!important;height:0!important;overflow:hidden}
+[hidden]{display:none!important}
+.world{position:absolute;inset:-10px;filter:blur(4px) saturate(.91);z-index:-1;overflow:hidden;background:#ffdf9e}
+.world:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,transparent 30%,#79290d21)}
+#game{position:relative;overflow:hidden;container-type:size;width:min(100vw,57.5vh,534px);width:min(100vw,calc(var(--usable) * .575),534px);height:min(100vh,218vw,930px);height:min(var(--usable),218vw,930px);border-radius:28px;box-shadow:0 0 0 5px #704628,0 0 0 9px #ffd58c,0 30px 75px 13px #69342166;background:#fdd290;isolation:isolate;touch-action:manipulation}
+@media (min-width:601px) and (min-height:550px){#game{height:min(calc(var(--usable) - 36px),930px);width:min(54.5dvh,526px)}}
+@media (max-width:600px){#game{border-radius:0}}
+.inside,.layer{position:absolute;inset:0;overflow:hidden}
+.outlook{position:absolute;inset:0 0 26%;overflow:hidden;pointer-events:none}
+.wood{position:absolute;inset:51% 0 0;background:repeating-linear-gradient(0deg,#c77b412b 0px 2px,#fff4be55 2px 5px,transparent 5px 10.9cqh),linear-gradient(160deg,#ffd088,#ffe2a8 34%,#ffcb80 90%);border-top:1cqw solid #a95731;box-shadow:inset 0 1.1cqw #fff2b7,inset 0 2.1cqw #ebb162}
+.wood:after,.wood:before{content:"";position:absolute;top:37%;left:-10%;width:30%;height:6%;border-radius:100%;border:2px solid #cf7c3430;box-shadow:0 0 0 4px #ffde9a,0 0 0 6px #e9904033;transform:rotate(-5deg)}
+.wood:after{top:51%;left:84%;width:24%;height:3%;transform:rotate(3deg)}
+.top,.tools,#actions,#trays{position:absolute;display:flex;align-items:center;justify-content:space-between;left:4.1%;right:4.1%;z-index:3}
+.top{height:11.6%;top:0}
+.tent{position:absolute;top:0;left:-4.5%;width:109%;height:90%;z-index:-1;filter:drop-shadow(0 .6cqh .12cqh #86483b33)}
+.round,.plaque,.tools button,.sheet .cream{background:linear-gradient(#fffdf0,#ffecb5);box-shadow:inset 0 -.52cqh #ffd380,0 .45cqh 0 #ac5f35,0 .61cqh .52cqh #54260025;border:max(2px,.64cqw) solid var(--edge)}
+.round{width:10.8cqw;height:10.8cqw;border-radius:50%;display:grid;place-items:center;color:#663621;font-size:4.45cqw}
+.plaque{width:55%;height:64%;display:flex;align-items:center;justify-content:space-evenly;border-radius:3.5cqw;transform:rotate(-1.4deg);box-shadow:inset 0 -.52cqh #fdd38a,0 .55cqh #ab5731,0 .9cqh 0 #65331c45;position:relative}
+.bolt{background:#b77843;width:1.4cqw;height:1.4cqw;border-radius:50%;box-shadow:inset 0 .4cqw #905228,0 .36cqw white}
+h1{font-size:7.05cqw;letter-spacing:.43cqw;font-weight:1000;line-height:1.2;margin:0;color:#633522;-webkit-text-stroke:.26cqw;text-shadow:0 .5cqw #ffce78;white-space:nowrap}
+#progress{display:flex;position:absolute;z-index:2;top:12.15%;height:6.25%;padding:0 3.9cqw;gap:2cqw;left:50%;transform:translateX(-50%);white-space:nowrap;align-items:center;justify-content:center;font-size:4.05cqw;background:#ffffecf2;border-radius:6cqw;box-shadow:0 .46cqh #348c8438;line-height:1}
+#progress svg{width:6.6cqw;height:6.6cqw;margin-right:-.9cqw}
+.split{width:.42cqw;height:50%;background:#ddbf8e;margin-left:.8cqw}
+#title{color:#285f59}
+#count{color:#823b17;font-variant-numeric:tabular-nums}
+#track{display:flex;gap:.6cqw}
+#track i{height:2.38cqw;width:2.38cqw;background:#f3d5a3;border-radius:50%;box-shadow:0 .28cqw 0 #d8a15f inset}
+#track i.yes{background:#20a487;box-shadow:inset 0 .32cqw #087c65}
+#track.many i{width:1.86cqw;height:1.86cqw}
+#bubble{position:absolute;top:20.4%;right:3.8%;z-index:3;color:#5d4230;display:flex;align-items:center;padding:.7cqw 2cqw;gap:.9cqw;background:#fffdf2;border:.5cqw solid #ab7953;box-shadow:0 .68cqw #c0824655;border-radius:4.8cqw;font-size:3.55cqw}
+#bubble:before{content:'';position:absolute;right:68%;top:98%;background:#fffdf2;height:2.5cqw;width:2.7cqw;transform:skewX(-38deg);border:solid #ab7953;border-width:0 0 .5cqw .55cqw;border-bottom-left-radius:1.1cqw}
+#next{width:9.2cqw;height:9.2cqw}
+#pet{width:98%;position:absolute;height:39%;left:1%;top:19.6%;z-index:1;pointer-events:none;transform-origin:50% 82%}
+#pet svg{overflow:visible}
+#head,#arms,#eyes,#features,#breath{transform-box:fill-box;transform-origin:50% 60%}
+#breath{animation:breath 3s ease-in-out infinite alternate;transform-origin:50% 95%}
+#head{transform:rotate(var(--tilt,0deg));transition:transform .25s cubic-bezier(.24,.65,.35,1.65)}
+#eyes{animation:blink 4s infinite}
+#smile,#gulp,#sweat,.eating #tooth,.happy #normal{display:none}
+.eating #gulp,.happy #smile,.crowded #sweat{display:block}
+#arms{transform-origin:50% 78%;animation:float 1.9s ease-in-out infinite alternate}
+#sweat{animation:float .65s ease-in-out alternate infinite}
+@keyframes breath{to{transform:translateY(-6px) scale(1.012,1.02)}}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.05)}}
+@keyframes float{to{transform:translateY(-9px) rotate(2deg)}}
+.glints i{position:absolute;top:29%;left:13%;background:#fff5a1;clip-path:polygon(50% 0%,63% 36%,100% 50%,63% 64%,50% 100%,37% 64%,0 50%,37% 36%);width:4.8cqw;height:7.4cqw;animation:shine 1.5s ease-in-out infinite alternate}
+.glints i:nth-child(2){top:32%;left:88%;animation-delay:-1.1s}
+.glints i:nth-child(3){top:23%;left:20%;width:3cqw;height:4cqw;animation-delay:-.6s}
+@keyframes shine{to{transform:rotate(18deg) scale(.68);opacity:.4}}
+#trays{top:55.4%;left:2.8%;right:2.8%;height:9.35%}
+.tray{position:relative;display:flex;align-items:center;justify-content:space-between;width:48.6%;padding:0 1.15cqw;height:100%;border:.64cqw solid #784325;border-radius:4.1cqw;background:linear-gradient(#fff7da,#ffe6a4);box-shadow:inset 0 .6cqw #fffdee,inset 0 -1cqw #ecb564,0 .53cqh #b76634,0 .78cqh 0 #9b4c2a8c}
+.cell{display:grid;place-items:center;width:23.9%;aspect-ratio:1;border-radius:50%;margin-top:-.32cqw;background:#fbd390;box-shadow:inset 0 .55cqw #c07a4633}
+.cell svg{width:98%;height:98%}
+.cell.empty{background:#ffedbb;box-shadow:none;border:.46cqw dashed #bc874e}
+.tray.filled{background:#ffcfaa;box-shadow:inset 0 .6cqw #ffd7be,inset 0 -.8cqw #ed8660,0 .55cqh #b76634;border-color:#9c402a}
+.question{position:absolute;top:66%;bottom:22.1%;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.68cqh;z-index:1;line-height:1.35;pointer-events:none}
+#ask{font-size:6.1cqw;font-weight:1000;letter-spacing:.22cqw;-webkit-text-stroke:.13cqw;text-shadow:0 .38cqw #ffedc475}
+#line{font-size:3.76cqw;color:#77462c}
+#line.notice{color:#006054}
+#actions{top:78.2%;height:9.25%;left:3.1%;right:3.1%}
+.go,.sheet .ok{background:linear-gradient(#26b99d,#06877c 89%);box-shadow:inset 0 .78cqw #77e2bb,inset 0 -1cqw #046c64,0 1.27cqw #07524d,0 1.73cqw #66311538;border:.65cqw solid #05574d;border-radius:4.8cqw;color:#fffef0;text-shadow:0 .5cqw #066e5b;font-size:5.8cqw;letter-spacing:.2cqw;display:flex;align-items:center;justify-content:center;gap:1.7cqw;font-weight:900}
+.go{width:48.2%;height:100%;position:relative}
+.go svg{width:5.8cqw;height:5.8cqw}
+#goR svg{transform:scaleX(-1)}
+.go:disabled{background:#ad784d;border-color:#87502f;box-shadow:inset 0 .7cqw #cd9166,0 1.27cqw #784a30;text-shadow:0 .4cqw #825136}
+.cue{animation:halo 1.35s infinite ease-in-out}
+@keyframes halo{0%,100%{outline:.6cqw solid #fff6be;outline-offset:0}50%{outline:.85cqw solid #fffff4;outline-offset:.64cqw;filter:brightness(1.1)}}
+.tools{height:7%;top:90.4%;left:3.7%;right:3.7%}
+.tools button{width:23%;height:86%;display:flex;justify-content:center;align-items:center;gap:1cqw;font-size:3.58cqw;border-radius:3.5cqw;border-width:.45cqw;box-shadow:0 .57cqw #ab6036,inset 0 -.61cqw #f7ce89;color:#633821;position:relative}
+.tools button:after{content:"";position:absolute;inset:-1cqh -.5cqw}
+.tools button:disabled{opacity:.67}
+button:not(:disabled):active:not(#progress){translate:0 .51cqh;filter:brightness(.95)}
+@media (hover:hover){button:not(:disabled):hover{filter:brightness(1.06)}}
+#fx{pointer-events:none;z-index:4}
+.fly,.dot,.pop{position:absolute;will-change:transform,opacity;pointer-events:none}
+.pop{font-size:5.3cqw;color:#a33c1c;text-shadow:0 1px #fff6be;padding:.7cqh 3cqw;white-space:nowrap;border-radius:5cqw;background:#fff9d9;border:.58cqw solid #ad5736;box-shadow:0 .7cqw #de844a}
+#popup{display:grid;place-items:center;z-index:5;background:#4623117d;backdrop-filter:blur(3px)}
+.sheet{width:89%;max-height:91%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:linear-gradient(#fffbee,#fff0cf);color:#58301e;text-align:center;border:.85cqw solid #71391e;border-radius:6cqw;box-shadow:0 1.1cqw #c28140,0 3cqw 8cqw #53271444;position:relative;padding:5.6cqw 4.7cqw 5.6cqw;font-size:3.9cqw;line-height:1.6;animation:arrive .23s ease-out}
+@keyframes arrive{0%{transform:scale(.88) translateY(6%);opacity:.5}75%{transform:scale(1.02)}}
+.sheet .close{position:absolute;right:3cqw;top:3cqw;width:9.7cqw;height:9.7cqw;font-size:3.65cqw}
+.sheet h2{font-size:6.65cqw;line-height:1.35;letter-spacing:.12cqw;margin:.4cqw 6cqw 2.3cqw;color:#63351e}
+.sheet p{margin:2cqw 0;color:#795032}
+.sheet .ok,.sheet .cream{border-radius:3.8cqw;min-height:12.4cqw;margin-top:3cqw;width:100%;font-size:4.6cqw}
+.sheet .cream{color:#713c26;border-width:.53cqw}
+.sheet .duo{display:flex;gap:2.6cqw}
+.sheet .duo button{flex:1}
+.sheet .modes{display:flex;gap:2cqw;margin-bottom:4cqw}
+.modes button{padding:2.6cqw 0;width:50%;border-radius:3cqw;background:#ffe5ae;border:.48cqw solid #c18b4c}
+.modes small{display:block;font-size:3.25cqw;font-weight:500}
+.sheet .mascot{width:38cqw;margin:auto}
+.sheet .big{font-size:5.5cqw;color:#08756a}
+.sheet .rule{text-align:left;font-size:3.8cqw;line-height:1.75}
+.sheet .guide{display:flex;justify-content:center;align-items:center;gap:1.2cqw;background:#ffe4b0;border-radius:3.5cqw;margin:3.2cqw 0;padding:2.8cqw}
+.sheet .guide svg{width:10cqw}
+.sheet .tiny{font-size:3.4cqw;line-height:1.7}
+.pages{display:grid;grid-template-columns:repeat(5,1fr);gap:2cqw;margin:2.8cqw 0}
+.pages button{display:grid;place-items:center;aspect-ratio:1;border-radius:3cqw;font-size:4.6cqw;color:#763a1f;border:.55cqw solid #a16835;background:#fff4cd;position:relative}
+.pages button.clear{color:white;background:#148b7c;border-color:#145e55}
+.pages button.active{outline:.62cqw solid #ffa030;outline-offset:.26cqw}
+.pages button:disabled{background:#f2e4cd;border-color:#dac4a1;color:#aa895d}
+.pages svg{width:4.4cqw;height:4.4cqw}
+.label{display:inline-block;background:#ffdf9d;border-radius:3.3cqw;padding:.2cqw 3.5cqw;margin-bottom:2cqw;color:#783e22}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.cue{outline:3px solid #fff7c0}}
+@media (max-aspect-ratio:1/2){#pet{top:20.3%}#trays{top:54.5%}.wood{top:50.5%}}
+@media (min-aspect-ratio:1/2) and (min-height:541px), (orientation:portrait) and (max-height:540px){
+ #progress{height:5.9%;top:11.7%;left:36%;gap:1.35cqw;padding:0 2.6cqw;font-size:3.8cqw}
+ #bubble{top:11.8%;right:3%;height:6.4%;gap:.4cqw;padding:.5cqw 1.5cqw}
+ #bubble:before{right:39%}
+ #pet{top:18.1%;height:39.7%}
+ #progress:has(.many){font-size:3.57cqw;gap:1cqw;padding:0 2cqw}
+}
+@media (orientation:landscape) and (max-height:540px){#game{height:100dvh;width:100vw;border-radius:0;container-type:size}.top,#progress,.question,#trays,.tools,#actions,#bubble,#pet,.sheet{font-size:2.4cqw}
+#game{width:min(100vw,176dvh)}
+#board{width:48%;height:100%;container-type:size;overflow:visible}
+#game{background:linear-gradient(#ffe2ae,#ffc779)}
+.outlook{bottom:9%}.wood{top:85%}.top{height:17%}.plaque{height:81%}#progress{top:20%;height:10%}#pet{top:34%;height:65%}#bubble{top:33%;right:2%}
+#trays,.question,#actions,.tools{left:105%;width:98%;right:auto}
+#trays{top:13%;height:16%}.question{top:32%;bottom:44%}#actions{top:59%;height:16%}.tools{top:81%;height:15%}
+.sheet{width:65%;padding:3cqw;font-size:2.2cqw}.sheet h2{font-size:4cqw}.sheet .close{width:6cqw;height:6cqw;font-size:2cqw}.sheet .ok,.sheet .cream{min-height:6cqw;font-size:2.5cqw;margin-top:2cqw}.sheet .mascot{width:20cqw}.sheet .rule,.sheet .tiny,.modes small{font-size:2.2cqw}.sheet .guide svg{width:6cqw}.pages{grid-template-columns:repeat(10,1fr);gap:.6cqw}.pages button{font-size:2.4cqw;border-width:.25cqw;border-radius:1cqw}.pages svg{width:2.5cqw;height:2.5cqw}.pop{font-size:3cqw}}
+</style>
+</head>
+<body>
+<svg class="stash" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true"><defs>
+
+    <linearGradient id="coat" x1=".38" y1="0" x2=".58" y2="1">
+      <stop stop-color="#ffd37e"/><stop offset=".45" stop-color="#ffaf56"/><stop offset="1" stop-color="#df722d"/>
+    </linearGradient>
+    <linearGradient id="cream" x1=".4" y1=".08" x2=".5" y2="1"><stop stop-color="#fffdf0"/><stop offset=".7" stop-color="#fff3d0"/><stop offset="1" stop-color="#ffd291"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2=".9" y2=".9"><stop stop-color="#fff9e9"/><stop offset="1" stop-color="#fff0cd"/></linearGradient>
+    <linearGradient id="mint" x1=".3" y1="0" x2=".8" y2="1"><stop stop-color="#65dfc4"/><stop offset="1" stop-color="#149987"/></linearGradient>
+    <g id="spark"><path d="M0-25 Q4-4 19 0Q4 4 0 25Q-4 4-19 0Q-4-4 0-25"/></g>
+    <g id="ear" stroke="#57302a" stroke-width="9" stroke-linejoin="round">
+      <path d="M-169-88 C-221-97-227-170-185-194 C-149-217-97-199-87-151 Z" fill="url(#coat)"/>
+      <path d="M-170-116 C-199-131-190-172-163-173 Q-133-176-125-151" stroke="#a64f31" stroke-width="6" fill="#ff9270"/>
+      <path d="M-196-158 Q-187-186-159-188" stroke="#ffebaa" stroke-width="7" stroke-linecap="round" fill="none"/>
+    </g>
+    <g id="clip" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-56 0 C-31-44 23-47 61 0 C18 44-31 44-56 0Z" fill="url(#mint)" stroke="#4b302c" stroke-width="8"/>
+      <path d="M-28-10Q-7-28 26-12" fill="none" stroke="#b2f6db" stroke-width="7"/>
+      <path d="M-24 7L31 7" fill="none" stroke="#176960" stroke-width="8"/>
+    </g>
+    <g id="body" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-93 132 C-151 148-148 218-75 214 Q-30 214-22 186 M88 132C151 149 151 215 75 214Q36 216 19 188" stroke="#532b29" stroke-width="9" fill="#ff9980"/>
+      <path d="M-110 180l-8 16 M106 180l9 15" stroke="#c25d45" stroke-width="6"/>
+      <ellipse rx="143" ry="100" cy="106" fill="url(#coat)" stroke="#522f2a" stroke-width="10"/>
+      <ellipse rx="99" ry="70" cy="129" fill="url(#cream)"/>
+    </g>
+    <g id="base" stroke-linecap="round" stroke-linejoin="round">
+      <use xlink:href="#ear"/><use xlink:href="#ear" transform="scale(-1 1)"/>
+      <path d="M-208 37C-218-73-143-168-49-170 Q-26-176-39-192Q-11-197 1-176 Q17-206 45-199 Q29-189 32-171 C139-167 212-81 211 42C209 134 107 148 0 147C-122 151-201 129-208 37Z" fill="url(#coat)" stroke="#552e27" stroke-width="10"/>
+      <path d="M-151-97Q-129-128-82-143 M-62-149l6-1" fill="none" stroke="#ffe3a0" stroke-width="10"/>
+      <path d="M-27-169Q-27-117-6-117Q14-117 10-169Q-6-173-27-169M-69-161Q-68-132-54-133Q-45-133-48-166M29-169Q29-136 45-137 Q58-138 54-165" fill="#dd792a" opacity=".66"/>
+      <use xlink:href="#clip" transform="translate(143 -134) rotate(41) scale(.92)"/>
+    </g>
+    <g id="blush" fill="#ff947f"><ellipse rx="43" ry="19"/><path d="M-14-6l-6 11 M4-6L-2 6M21-6l-6 11" stroke="#f46b57" stroke-linecap="round" stroke-width="5"/></g>
+    <g id="eye">
+      <ellipse rx="21" ry="29" fill="#482526"/><ellipse cy="14" rx="12" ry="8" fill="#8e4f39"/>
+      <circle r="8.8" cx="-6.4" cy="-12" fill="#fff"/><circle r="3.2" cx="8.5" cy="0" fill="#fff2d4"/>
+    </g>
+    <g id="muzzle" stroke="#482526" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-14 4Q1 2 17 3L15 19C10 27-9 26-14 20Z" stroke-width="5" fill="white"/>
+      <path d="M-29-1Q-23 14-7 9L0 2Q8 14 22 9Q28 8 31-2" stroke-width="6" fill="none"/>
+      <path d="M-10-11C-9-18 14-18 13-10Q10-3 1 0Q-10-5-10-11" fill="#78402f" stroke-width="4"/>
+    </g>
+    <g id="grain" stroke-linecap="round">
+      <path d="M0-78 C19-57 55-18 53 19C50 86-51 88-53 19C-55-17-14-63 0-78Z" fill="#424450" stroke="#472821" stroke-linejoin="round" stroke-width="8"/>
+      <path d="M-8-46C-35-7-43 21-14 47 Q-29 10-8-46M9-43 Q26 18 9 48C37 27 33-5 9-43" fill="#fff0c5"/>
+      <path d="M-4-30Q-15-7-14 6" stroke="#8d8881" stroke-width="6" fill="none"/>
+    </g>
+    <g id="paw" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-100 113C-90 100-58 90-39 99C-17 108-19 139-42 150 C-65 161-94 151-100 136" fill="url(#cream)" stroke="#552e27" stroke-width="8"/>
+      <path d="M-29 114l-16 5 M-26 129l-17 4" stroke="#c1784c" stroke-width="5"/>
+    </g>
+    <g id="hands"><use xlink:href="#paw"/><use xlink:href="#paw" transform="scale(-1 1)"/></g>
+    <g id="laugh">
+      <use xlink:href="#body"/><use xlink:href="#base"/><use xlink:href="#cheekBase" fill="url(#cream)"/>
+      <path d="M-209-7Q-232 143-33 142 Q211 164 210 2" stroke="#552e27" stroke-width="10" fill="none"/>
+      <use xlink:href="#blush" x="-134" y="18"/><use xlink:href="#blush" x="134" y="18"/>
+      <path d="M-123-22Q-96-67-58-26 M123-22Q96-67 58-26" stroke="#482526" stroke-linecap="round" fill="none" stroke-width="14"/>
+      <path d="M-46 11Q-4 20 46 11C39 89-36 91-46 11Z" stroke="#492828" stroke-linejoin="round" stroke-width="8" fill="#743632"/>
+      <path d="M-27 46Q0 25 26 46Q0 78-27 46Z" fill="#ff8979"/><path d="M-15 17v13h30V17" fill="#fff"/>
+      <use xlink:href="#hands"/><use xlink:href="#spark" fill="#ed8429" transform="translate(254 -61) scale(1.8)"/>
+      <use xlink:href="#spark" fill="#109c89" transform="translate(-260 -102) scale(1.22)"/>
+    </g>
+  <path id="cheekBase" d="M-205-29 C-222 27-194 104-115 123 Q-23 149 100 125 C190 108 228 43 205-33Q179-12 138-11C93-15 48-23 0-42Q-43-14-95-9Q-165-4-205-29Z"/>
+    
+<g id="berry" stroke="#772e26" stroke-linejoin="round" stroke-width="2.6">
+ <path d="M-1 24Q-13 23-21 3C-29-17-13-22 0-16C16-24 28-13 20 4Q10 24-1 24Z" fill="#e83541"/>
+ <path d="M-7 17C-21 5-25-10-14-14Q17-25 20-9C21 1 3 17-7 17" stroke="none" fill="#ff635b"/>
+ <path d="M0-16Q-9-25-17-21L-10-16-19-10Q-11-8-4-11L0-5 5-12Q14-9 19-12L12-17 16-22Q5-24 0-16Z" fill="#96d64b"/>
+ <path d="M-13-3l1 2M-1-1v2M10-3l-1 2M-6 8l1 2M5 7l-1 2" stroke="#fff7af" stroke-width="3.6" stroke-linecap="round"/>
+</g>
+<g id="seed"><use href="#grain" transform="scale(.36) rotate(28)"/></g>
+<g id="nut" transform="rotate(35)" stroke-linecap="round" stroke="#873f22" stroke-width="3">
+ <path d="M-12-4C-27-33 27-33 12-4Q11 0 14 5C27 33-27 33-14 5Q-11 0-12-4Z" fill="#ffb841"/>
+ <path d="M-8-10H8M-7 10H7M-1 17V3M0-16V-5" stroke="#da832f" stroke-width="2.8"/><path d="M-9-14l2-2M-11 6l-1 3" stroke="#fff5b3"/></g>
+<g id="blue" stroke-linecap="round" stroke-width="3">
+ <circle r="23" cy="1" stroke="#393166" fill="#7660c6"/><circle r="18" cx="-3" cy="-2" fill="#918cf4"/>
+ <path d="M7-19l2 6 8 3-6 4-1 7-6-5-7 2 2-8-4-6 8 1Z" fill="#4d428a"/>
+ <path d="M-15-5Q-14-10-9-12" stroke="#e8edff" stroke-width="5" fill="none"/>
+</g>
+<g id="leaf" stroke="#386448" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M-14 16C-21 5-28-26 23-21Q27 25-14 16Z" fill="#81cf5e"/>
+ <path d="M-21 24L11-10M0 1L0-10M-9 11L6 10" fill="none"/><path d="M-12-6Q-9-12-1-14" stroke="#daf690" fill="none"/>
+</g>
+<g id="bag" stroke="#814231" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M-18-23H18L14-15 21-6V22H-21V-6L-14-15Z" fill="#ffce6a"/>
+ <path d="M-20 17H20V21H-20Z" fill="#e98b46" stroke="none"/>
+ <path d="M-14-14H14" fill="none"/>
+ <path d="M0-7C-17-13-15 8 0 14C15 8 17-13 0-7Z" fill="#f56e4a" stroke-width="2"/>
+</g>
+<symbol id="grid" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="8.6" height="8.6" rx="2.7"/><rect x="13.4" y="2" width="8.6" height="8.6" rx="2.7"/><rect x="2" y="13.4" width="8.6" height="8.6" rx="2.7"/><rect x="13.4" y="13.4" width="8.6" height="8.6" rx="2.7"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="2" width="6" height="20" rx="2.5"/><rect x="14" y="2" width="6" height="20" rx="2.5"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M12 4L4 12l8 8M6 12h15" stroke="currentColor" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M8 3L2 9l6 6M3 9h11a6 6 0 0 1 0 12H9" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="bulb" viewBox="0 0 24 24"><path d="M8 17Q8 15 6 13a8 8 0 1 1 12 0Q16 15 16 17Z M10 21H14" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="#ffdc69"/><path d="M8 9q0-3 3-3" stroke="#fff" stroke-width="2" fill="none"/></symbol>
+<symbol id="question" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 2.7q-1 .4-1 1.7m0 3.4v.2"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M2 8H6L12 3V21L6 16H2ZM16 8Q20 12 16 16M19 4Q27 12 19 20" stroke="currentColor" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M2 8H6L12 3V21L6 16H2ZM16 9L22 15M22 9L16 15" stroke="currentColor" fill="none" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" fill="none"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></symbol>
+
+<linearGradient id="morning" x2="0" y2="1"><stop stop-color="#80d7da"/><stop offset="1" stop-color="#fff8d2"/></linearGradient>
+<linearGradient id="cafe" x2="0" y2="1"><stop stop-color="#eaa35d"/><stop offset=".55" stop-color="#ffe7ae"/><stop offset="1" stop-color="#e99050"/></linearGradient>
+<linearGradient id="woodgrain" x2=".08" y2="1"><stop stop-color="#ffe2a5"/><stop offset=".27" stop-color="#ffd795"/><stop offset="1" stop-color="#ffbc6a"/></linearGradient>
+<linearGradient id="salmon" x2="0" y2="1"><stop stop-color="#e3583d"/><stop offset=".5" stop-color="#ff9063"/><stop offset=".92" stop-color="#fa7553"/><stop offset="1" stop-color="#ce4d32"/></linearGradient>
+<linearGradient id="vanilla" x2="0" y2="1"><stop stop-color="#f9c783"/><stop offset=".6" stop-color="#fff4d4"/><stop offset="1" stop-color="#ffd69a"/></linearGradient>
+<pattern id="stripes" patternUnits="userSpaceOnUse" x="-44" width="96" height="72">
+<path d="M0 0h48v24a24 22 0 0 1-48 0Z" fill="url(#salmon)" stroke="#b4492e" stroke-width="2"/>
+<path d="M48 0h48v24a24 22 0 0 1-48 0Z" fill="url(#vanilla)" stroke="#c87c43" stroke-width="2"/>
+<path d="M2 21H46M50 21H94" opacity=".38" stroke="#fff8df" stroke-width="3"/>
+</pattern>
+<g id="tent"><path d="M0 0h440v35H0z" fill="#9a542d" opacity=".38"/><rect width="440" height="50" fill="url(#stripes)"/></g>
+<g id="cloud" fill="#fffbe7"><path d="M-90 0Q-86-25-53-23Q-37-77 9-41Q29-26 24-20Q73-28 86 0Z"/><rect x="-80" y="6" width="37" height="4" rx="2"/></g>
+<g id="sprig">
+ <path d="M0 0Q-8-68 7-115M-2-38L-45-78M0-50L49-92" stroke="#408e67" stroke-width="5" fill="none"/>
+ <path d="M-1-60Q-34-131 17-149Q36-98-1-60M11-55Q24-111 65-106Q66-64 11-55" fill="#80bd60"/>
+ <path d="M-1-26Q-70-40-70-92Q-26-94-1-26M-2-12Q18-49 70-41Q45 1-2-12" fill="#539e59"/>
+ <path d="M5-81L12-128M-17-48L-54-78M28-73L52-99" fill="none" stroke="#b1d872" stroke-linecap="round" stroke-width="4"/>
+</g>
+<g id="window">
+ <rect width="440" height="500" fill="url(#morning)"/>
+ <use href="#cloud" transform="translate(85 172) scale(.9)"/><use href="#cloud" transform="translate(384 215) scale(.72)"/>
+ <path d="M0 302Q113 200 225 293Q343 213 440 297V445H0Z" fill="#addc91"/>
+ <path d="M0 325Q113 241 225 319Q356 273 440 304V445H0Z" fill="#8cc88d"/>
+ <path d="M25 290v-39h39v39M351 290v-42h47v42" fill="#fff0c6"/>
+ <path d="M17 251l28-23 27 23M344 248l31-26 30 26" fill="#ec9472"/>
+ <path d="M45 279v-17M374 284v-22" stroke="#94b096" stroke-width="10"/>
+ <g stroke="#fffdde" stroke-width="11" fill="none" opacity=".89"><path d="M90 45V387M350 45V387M0 202H440"/><rect x="1" y="18" width="438" height="407" rx="22" stroke-width="16"/></g>
+ <g fill="#fff8d7" opacity=".36"><path d="M41 56h34L8 177v-63M237 48h42L79 339H41Z"/><path d="M275 67h7L83 363H74Z"/></g>
+ <rect width="440" height="70" y="342" fill="#ffe3a9"/>
+ <path d="M0 350h440" stroke="#ecb16b" stroke-width="6"/>
+ <use href="#sprig" transform="translate(22 367) rotate(2) scale(.76)"/><use href="#sprig" transform="translate(423 366) rotate(6) scale(-.76 .76)"/>
+ <g fill="#ffb186" stroke="#c67348" stroke-width="3"><path d="M-14 332h68l-5 55h-63ZM389 332h63v55h-57Z"/></g>
+ <path d="M0 330h54M389 330h58" stroke="#e6855d" stroke-width="11" stroke-linecap="round"/>
+ <path d="M10 260Q48 253 67 206M380 90Q396 192 430 210" stroke="#fff" stroke-width="4" fill="none" opacity=".32"/>
+</g>
+<g id="jar" stroke-linejoin="round">
+ <path d="M-50-148L-50-130Q-72-124-72-97V-19Q-72 0-49 0H49Q72 0 72-19V-97Q72-124 50-130V-148" fill="#fffce5" fill-opacity=".62" stroke="#fffbdf" stroke-width="9"/>
+ <path d="M-66-66Q-14-116 66-82V-13H-64Z" fill="currentColor" opacity=".7"/>
+ <g fill="currentColor" stroke="#ffdc8a" stroke-width="4"><circle cx="-40" cy="-34" r="23"/><circle cx="4" cy="-32" r="23"/><circle cx="-24" cy="-83" r="23"/><circle cx="35" cy="-58" r="26"/><circle cx="41" cy="-26" r="19"/></g>
+ <rect x="-64" y="-173" width="128" height="35" rx="11" fill="#ad542c"/><path d="M-60-162H59" stroke="#e68b43" stroke-width="11"/>
+ <rect x="-51" y="-90" width="102" height="57" rx="17" fill="#ffefbd" stroke="#d78f56" stroke-width="5"/>
+ <path d="M0-69C-26-87-22-59 0-48C22-59 26-87 0-69" fill="#e97848"/>
+ <path d="M-57-108v23m0 27v10" stroke-linecap="round" stroke="white" stroke-width="9"/>
+</g>
+<g id="lamp">
+ <path d="M0-300V0" stroke="#9b623b" stroke-width="8"/>
+ <circle cy="48" r="113" fill="#ffef9b" opacity=".23"/><circle cy="48" r="76" fill="#ffef9b" opacity=".37"/>
+ <circle cy="52" r="34" fill="#fffcd5"/>
+ <rect x="-21" y="-26" width="42" height="42" rx="11" fill="#a46535"/>
+ <path d="M-83 54Q-47-21 0-9Q47-21 83 54Z" fill="#36877b"/><rect x="-92" width="184" height="17" y="46" rx="8" fill="#236958"/>
+ <path d="M-46 25L-31 11" stroke="#a9d98f" stroke-linecap="round" stroke-width="10"/>
+</g>
+<g id="village">
+ <rect width="1600" height="920" fill="url(#cafe)"/>
+ <path d="M0 134H1600M0 143H1600" stroke="#ce8343" stroke-width="5"/>
+ <g transform="translate(20 165)">
+ <rect x="0" width="526" height="534" rx="82" fill="url(#morning)" stroke="#a95939" stroke-width="18"/>
+ <use href="#cloud" transform="translate(114 220) scale(1.4)"/><use href="#cloud" transform="translate(398 155) scale(1.1)"/>
+ <path d="M0 366Q121 249 318 351Q453 252 526 314V527H0" fill="#c7d576"/><path d="M0 402Q99 294 212 423Q397 309 526 397V531H0Z" fill="#74ba7a"/>
+ <path d="M173 5V522M361 5V522M8 272H512" stroke="#fff4bf" stroke-width="23"/>
+ <path d="M381 7H470L128 525H39Z" fill="#fff7d1" opacity=".27"/>
+ </g>
+ <g fill="#b26537"><rect x="1050" y="185" width="500" height="540" rx="28"/><rect x="1080" y="214" width="444" height="510" rx="8" fill="#8f5534"/></g>
+ <path d="M1062 433H1571M1062 237H1571" stroke="#d98a48" stroke-width="40"/>
+ <use href="#jar" transform="translate(1214 409) scale(.83)" color="#e66752"/><use href="#jar" transform="translate(1381 410) scale(.98)" color="#99b546"/>
+ <g stroke="#a6653a" stroke-width="6" fill="#f1b858"><path d="M1172 675l-18-141h152l-16 141Z"/><path d="M1338 675l-16-164h160l-13 164Z" fill="#99b985"/></g>
+ <rect y="672" width="1600" height="248" fill="url(#woodgrain)"/><path d="M0 678H1600M0 805H1600M0 909H1600" stroke="#d58046" stroke-width="12"/>
+ <path d="M0 707H1600" stroke="#fff3c0" opacity=".68" stroke-width="9"/>
+ <ellipse cx="282" cy="741" rx="174" ry="30" fill="#bf6933" opacity=".45"/>
+ <use href="#sprig" transform="translate(256 662) scale(2.2)"/><use href="#sprig" transform="translate(219 657) rotate(-38) scale(1.5)"/>
+ <path d="M137 573H351L319 746H166Z" fill="#ef8756"/><rect x="126" y="556" width="230" height="49" rx="12" fill="#cc6942"/>
+ <path d="M189 622L210 712M293 622L275 712" stroke="#f9a965" stroke-width="19" stroke-linecap="round"/>
+ <ellipse cx="1320" cy="757" rx="198" ry="30" fill="#aa5c2b" opacity=".35"/>
+ <use href="#jar" transform="translate(1296 747) scale(1.32)" color="#ff9939"/>
+ <use href="#berry" transform="translate(1419 743) rotate(24) scale(1.72)"/><use href="#berry" transform="translate(1467 758) rotate(-28) scale(1.12)"/>
+ <use href="#lamp" transform="translate(366 154) scale(1.1)"/><use href="#lamp" transform="translate(1228 108) scale(.85)"/>
+ <use href="#tent" transform="scale(3.8 1.46)"/>
+</g>
+
+</defs></svg>
+<div class="world" aria-hidden="true"><svg width="100%" height="100%" viewBox="0 0 1600 920" preserveAspectRatio="xMidYMid slice"><use href="#village"/></svg></div>
+<main id="game" aria-label="再塞一颗">
+<section class="inside" id="board">
+<div class="outlook" aria-hidden="true">
+<svg width="100%" height="100%" viewBox="0 0 440 500" preserveAspectRatio="none"><use href="#window"/></svg>
+</div>
+<div class="wood"></div>
+<div class="top">
+  <svg class="tent" viewBox="0 0 440 76" preserveAspectRatio="none" aria-hidden="true"><use href="#tent"/></svg>
+  <button class="round" id="menu" aria-label="选择关卡与模式" title="选择关卡与模式"><svg><use href="#grid"/></svg></button>
+  <div class="plaque"><span class="bolt"></span><h1>再塞一颗</h1><span class="bolt"></span></div>
+  <button class="round" id="pause" aria-label="暂停" title="暂停（空格）"><svg><use href="#bars"/></svg></button>
+</div>
+<button id="progress" aria-label="当前关卡和目标，点此选关"><span id="title"></span><span class="split"></span><svg viewBox="-30 -30 60 60"><use href="#bag"/></svg><span id="count"></span><span id="track"></span></button>
+<div id="bubble"><span>下一颗</span><svg id="next" viewBox="-30 -30 60 60"></svg></div>
+<div class="glints" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="pet">
+ <svg viewBox="-330 -243 660 470" width="100%" height="100%" aria-hidden="true">
+  <ellipse cx="0" cy="187" rx="210" ry="26" fill="#aa4a1d" opacity=".18"/>
+  <g id="breath">
+   <use href="#body"/>
+   <g id="head">
+    <use href="#base"/>
+    <path id="puff" fill="url(#cream)" stroke="none"/>
+    <path id="puffLine" stroke="#542d27" stroke-linecap="round" stroke-width="9" fill="none"/>
+    <use id="redL" href="#blush" y="27"/><use id="redR" href="#blush" y="27"/>
+    <g id="features">
+      <g id="normal">
+        <g id="eyes"><use href="#eye" x="-80" y="-30"/><use href="#eye" x="80" y="-30"/></g>
+        <path id="brows" d="M-108-76Q-90-94-66-84M65-84Q90-93 105-77" fill="none" stroke="#934223" stroke-width="8" stroke-linecap="round"/>
+        <use id="tooth" href="#muzzle" y="13"/>
+        <ellipse id="gulp" cy="17" rx="18" ry="23" fill="#552e27"/>
+      </g>
+      <g id="smile">
+        <path d="M-116-23Q-88-65-53-25 M116-23Q88-65 53-25" stroke="#482526" stroke-linecap="round" fill="none" stroke-width="12"/>
+        <path d="M-41 2Q-4 11 41 2C35 72-35 72-41 2Z" stroke="#492828" stroke-linejoin="round" stroke-width="7" fill="#743632"/>
+        <path d="M-24 34Q0 16 24 34Q0 66-24 34Z" fill="#ff8979"/><path d="M-13 8v11h27V8" fill="#fff"/>
+      </g>
+    </g>
+    <path id="sweat" d="M-239-169Q-292-95-239-92Q-196-92-239-169Z" fill="#7adfdc" stroke="#326961" stroke-width="8"/>
+   </g>
+   <g id="arms">
+    <g transform="translate(0 119) scale(2.68)"><g id="current"></g></g>
+    <use x="-14" href="#paw"/><use x="-14" transform="scale(-1 1)" href="#paw"/>
+   </g>
+  </g>
+ </svg>
+</div>
+<div id="trays">
+  <button class="tray" id="left" aria-label="左脸"></button>
+  <button class="tray" id="right" aria-label="右脸"></button>
+</div>
+<div class="question">
+  <strong id="ask"></strong>
+  <div id="line" aria-live="polite"></div>
+</div>
+<div id="actions">
+ <button class="go" id="goL"><svg><use href="#arr"/></svg><span>塞左边</span></button>
+ <button class="go" id="goR"><span>塞右边</span><svg><use href="#arr"/></svg></button>
+</div>
+<div class="tools">
+ <button id="undo" title="撤回（Z）"><svg><use href="#back"/></svg>撤回</button>
+ <button id="hint" title="提示（H）"><svg><use href="#bulb"/></svg>提示</button>
+ <button id="help" title="玩法"><svg><use href="#question"/></svg>玩法</button>
+ <button id="sound" aria-pressed="true"><svg><use href="#speaker"/></svg><span>音效</span></button>
+</div>
+</section>
+<div class="layer" id="fx" aria-hidden="true"></div>
+<div class="layer" id="popup" hidden>
+ <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="heading">
+  <button class="round close" aria-label="关闭" data-op="close"><svg><use href="#cross"/></svg></button>
+  <div id="dialog"></div>
+ </div>
+</div>
+</main>
+<script>'use strict';
+const names={berry:'草莓',seed:'瓜子',nut:'花生',blue:'蓝莓',leaf:'茶叶'};
+const foods=Object.keys(names);
+const labels=['左','右'];
+const board=document.getElementById('board');
+const pet=document.getElementById('pet');
+const fx=document.getElementById('fx');
+const popup=document.getElementById('popup');
+const dialog=document.getElementById('dialog');
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+const KEY='banban.shop.v1';
+const EMPTY={done:[],best:0,sound:true,daily:'',last:1};
+let profile={...EMPTY}, saved=true, audio, game, modal='', busy=false, serial=0, noteTimer, lastFocus;
+const trays=[document.getElementById('left'),document.getElementById('right')];
+const buttons=[document.getElementById('goL'),document.getElementById('goR')];
+const levels=['草莓开张','花生搭档','先看一眼','最后两格','早班订单','蓝莓来啦','两头忙','打包带走','午后点心','小小仓管','抹茶时间','周末集市','满嘴香','分分合合','茶歇派对','晚高峰','双份惊喜','果园专送','堆成小山','今日特供','深夜加单','甜品快递','零食节','最后一单','准时下班'];
+// 按固定编号访问本页控件，所有标识均来自随包界面。
+function el(id){return document.getElementById(id)}
+// 日挑战按设备本地日期固定题目，跨午夜仍允许完成原先那一局。
+function dateKey(){
+ const now=new Date();
+ return String(now.getFullYear())+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
+}
+// 只保存通关记录、上次关卡和声音偏好，不保存临时撤回栈。
+function save(){
+ if(!saved)return;
+ try{localStorage.setItem(KEY,JSON.stringify(profile))}
+ catch{saved=false;console.warn('本次无法保存进度',{事件:'存档写入失败'})}
+}
+// 校验本地数据，识别无效记录时安全返回初始状态。
+function restore(){
+ try{
+  const record=JSON.parse(localStorage.getItem(KEY));
+  if(!record)return;
+  let unlocked=1;
+  while(unlocked<=levels.length && Array.isArray(record.done) && record.done.includes(unlocked))unlocked++;
+  profile.done=[];
+  for(let n=1;n<unlocked;n++)profile.done.push(n);
+  if(Number.isSafeInteger(record.best)&&record.best>=0)profile.best=record.best;
+  if(typeof record.sound==='boolean')profile.sound=record.sound;
+  if(typeof record.daily==='string'&&/^\d{8}$/.test(record.daily))profile.daily=record.daily;
+  if(Number.isInteger(record.last)&&record.last>0&&record.last<=Math.min(unlocked,levels.length))profile.last=record.last;
+ }catch{saved=false;console.warn('本次使用临时进度',{事件:'存档不可用'})}
+}
+// 根据按键和结果合成短音，不读取网络音频；设备禁止时静默继续。
+function tone(type){
+ if(!profile.sound)return;
+ try{
+  if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==='suspended')audio.resume();
+  const notes={take:[470,620],right:[530,704],bag:[660,830,988],win:[523,659,784,1047,1318],lost:[392,330,262],undo:[588,440],tap:[780],warn:[240]}[type]||[620];
+  for(let i=0;i<notes.length;i++){
+   const o=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime+i*(type==='win'?.104:.07);
+   o.type='sine';o.frequency.setValueAtTime(notes[i],t);
+   o.frequency.exponentialRampToValueAtTime(notes[i]*1.04,t+.05);
+   gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.085,t+.009);
+   gain.gain.exponentialRampToValueAtTime(.0001,t+.19);
+   o.connect(gain);gain.connect(audio.destination);o.start(t);o.stop(t+.2);
+  }
+ }catch{profile.sound=false;displaySound();console.warn('已切换为静音',{事件:'音效不可用'})}
+}
+// 对一侧执行一次合法落子。空值表示该侧已满，凑齐三颗的瞬间先清除。
+function place(side,food){
+ if(side.length>=4)return null;
+ const pressed=side+food;
+ const rest=pressed.replaceAll(food,'');
+ return pressed.length-rest.length===3?rest:pressed;
+}
+// 搜索从当前盘面到达目标的第一步，同侧顺序与左右镜像等价，可合并失败状态。
+function solve(stage,a,b,i,goal){
+ const tried=new Set();
+ // 每层处理一颗。剩余食物数量不足或盘面已满时及时剪枝。
+ function visit(left,right,pos,remain){
+  if(remain<=0)return '';
+  if(pos===stage.length||left.length+right.length===8||left.length+right.length+stage.length-pos<3*remain)return null;
+  const first=left.split('').sort().join(''),second=right.split('').sort().join('');
+  const id=pos+'|'+(first<second?first+'-'+second:second+'-'+first);
+  if(tried.has(id))return null;
+  const f=stage[pos];
+  const x=place(left,f),y=place(right,f);
+  // 优先立刻装袋或放在同类旁边，提示更贴近日常直觉。
+  const pref=y!==null && (x===null||right.split(f).length>left.split(f).length);
+  for(let n=0;n<2;n++){
+   const dir=pref?1-n:n;
+   const picked=dir?y:x;
+   if(picked===null)continue;
+   const cleared=picked.length<(dir?right:left).length;
+   const tail=visit(dir?left:x,dir?y:right,pos+1,remain-Number(cleared));
+   if(tail!==null)return String(dir)+tail;
+  }
+  tried.add(id);return null;
+ }
+ return visit(a,b,i,goal);
+}
+// 固定关、每日题、无尽订单共用可复现的序列，只有可达标的题目才会入选。
+function createOrder(mode,no,day,seed){
+ const intro=[
+  ['00','2','022111',3],
+  ['11','22','10200',3],
+  ['0','1','0102122',3],
+  ['112','220','01',1],
+  ['001','223','021313',4],
+  ['33','11','30120202',4],
+  ['002','331','032121',4],
+  ['01','23','02024131434',5]
+ ];
+ if(mode==='normal' && no<=intro.length){
+  const [l,r,q,goal]=intro[no-1];
+  return {l,r,q,goal}
+ }
+ let state=(mode==='normal'?no*3037+97:mode==='daily'?Number(day)*11:seed+no*7907)>>>0;
+ // 独立伪随机数流避免音效和粒子消耗打乱题目。
+ function rand(n){
+  state=(Math.imul(state,1664525)+1013904223)>>>0;
+  return Math.floor(n*state/4294967296);
+ }
+ const level=mode==='daily'?18:mode==='normal'?no:Math.min(25,4+no*2);
+ const types=level<6?3:level<=10?4:5;
+ const goal=3+Math.floor(level/4);
+ for(let attempt=0;attempt<320;attempt++){
+  let pool='';
+  const start=rand(types);
+  for(let j=0;j<goal;j++)pool+=String((j+start)%types).repeat(3);
+  let q='';
+  // 局部打乱可以留下交错的三连，不必依赖盲猜很远的未来。
+  while(pool){
+   const p=rand(Math.min(pool.length,5+Math.floor(level/5)));
+   q+=pool[p];pool=pool.slice(0,p)+pool.slice(p+1);
+  }
+  const l=q.slice(0,2),r=q.slice(2,4);
+  if(l===r||l[0]===r[0]||l[0]===r[1]||l[1]===r[0]||l[1]===r[1])continue;
+  q=q.slice(4);
+  if(solve(q,l,r,0,goal)!==null)return {l,r,q,goal};
+ }
+ // 分成两条各自可消除的队列再交织，保持至少一条通路，避免重试超时。
+ const offset=rand(types);
+ let x='',y='',q='';
+ for(let i=0;i<goal;i++){
+  const item=String((i+offset)%types).repeat(3);
+  if(i%2)y+=item;else x+=item;
+ }
+ const l=x.slice(0,2),r=y.slice(0,2);
+ x=x.slice(2);y=y.slice(2);
+ while(x||y){
+  if(!y||(x&&rand(2))){q+=x[0];x=x.slice(1)}
+  else{q+=y[0];y=y.slice(1)}
+ }
+ return {l,r,q,goal};
+}
+// 以游戏自己的短编号生成食物图标，不接受外部标记。
+function icon(n){
+ return '<svg aria-hidden="true" viewBox="-30 -30 60 60"><use href="#'+foods[n]+'"/></svg>';
+}
+// 初始化一局。无尽模式的下一张订单保留累计成绩，同局重试沿用相同种子。
+function start(mode='normal',no=1,seed=Math.floor(Math.random()*1e8),prior=0,day=dateKey()){
+ cancelFx();dismiss();
+ const order=createOrder(mode,no,day,seed);
+ game={mode,no,seed,day,order,prior,sides:[order.l,order.r],i:0,bags:0,history:[],status:'play',used:0,hinted:0};
+ if(mode==='normal'){profile.last=no;save()}
+ console.info('订单开始',{模式:mode,关卡:no,目标:order.goal});
+ draw();
+}
+// 取消尚未结束的移动反馈，切换页面或撤回后旧的异步回调不再结算。
+function cancelFx(){
+ serial++;busy=false;fx.replaceChildren();clearTimeout(noteTimer);
+ el('current').style.opacity=1;
+ pet.classList.remove('eating','happy');
+ for(const anim of pet.getAnimations())anim.cancel();
+}
+// 用独立左右曲线表现装入数量，头部倾向更重的一边。
+function face(a,b){
+ const l=213+23*a,r=213+23*b;
+ const curve='M-198 -56 C-'+(l+16)+' -21 -'+(l+11)+' 86 -'+(l-53)+' 115 Q-'+(l-107)+' '+(143+a*8)+' -34 137 Q0 145 34 137 Q'+(r-107)+' '+(143+b*8)+' '+(r-53)+' 115 C'+(r+11)+' 86 '+(r+16)+' -21 198 -56';
+ el('puffLine').setAttribute('d',curve);
+ el('puff').setAttribute('d',curve+' Q150 -2 83 -15 Q0 -53 -83 -15 Q-150 -2 -198 -56Z');
+ el('redL').setAttribute('x',-(l-75));el('redR').setAttribute('x',r-75);
+ el('head').style.setProperty('--tilt',(b-a)*1.35+'deg');
+ pet.classList.toggle('crowded',a+b>=6);
+}
+// 以当前逻辑状态刷新所有可交互元素。读屏文本同步描述两侧库存。
+function draw(){
+ const {mode,no,sides,i,order,bags,prior,status}=game;
+ const active=status==='play';
+ const n=order.q[i],next=order.q[i+1];
+ el('title').textContent=mode==='normal'?'第 '+no+' 关':mode==='daily'?'每日挑战':'无尽 · 第 '+no+' 单';
+ el('count').textContent=bags+' / '+order.goal+' 袋';
+ el('track').innerHTML='<i class="yes"></i>'.repeat(bags)+'<i></i>'.repeat(order.goal-bags);
+ el('track').classList.toggle('many',order.goal>6);
+ el('progress').setAttribute('aria-label',el('title').textContent+'，已装 '+bags+' 袋，共 '+order.goal+' 袋，选择模式和关卡');
+ el('current').innerHTML=n!==undefined?'<use href="#'+foods[n]+'"/>':'';
+ el('next').innerHTML=next!==undefined?'<use href="#'+foods[next]+'"/>':'';
+ el('bubble').style.visibility=next!==undefined?'visible':'hidden';
+ el('bubble').setAttribute('aria-label',next!==undefined?'下一颗是'+names[foods[next]]:'没有下一颗');
+ face(sides[0].length,sides[1].length);
+ for(let d=0;d<2;d++){
+  let cells='',desc='';
+  const full=sides[d].length===4;
+  for(let k=0;k<4;k++){
+   const food=sides[d][k];
+   cells+=food!==undefined?'<span class="cell">'+icon(food)+'</span>':'<span class="cell empty"></span>';
+   if(food!==undefined)desc+=names[foods[food]]+'、';
+  }
+  trays[d].innerHTML=cells;
+  trays[d].classList.toggle('filled',full);
+  trays[d].setAttribute('aria-label',labels[d]+'侧有'+(desc||'空位，')+'还剩'+(4-sides[d].length)+'格');
+  buttons[d].querySelector('span').textContent=full?labels[d]+'边满了':'塞'+labels[d]+'边';
+  buttons[d].disabled=trays[d].disabled=full||!active;
+  buttons[d].classList.toggle('cue',mode==='normal'&&no===1&&i===0&&!d);
+ }
+ el('undo').disabled=!game.history.length||mode==='endless';
+ el('hint').disabled=mode==='endless';
+ el('ask').textContent=active?names[foods[n]]+'往哪边塞？':status==='won'?'装好啦！':'哎呀，塞不下了';
+ let line=mode==='endless'?'累计 '+(prior+bags)+' 袋 · 一口气挑战到底':'同侧凑齐三颗一样的，自动装袋';
+ if(mode==='normal'&&no===1&&i===0)line='点左边，三颗草莓刚好装一袋';
+ else if(active&&sides[0].length+sides[1].length===7)line='最后一格，凑齐三个才能腾空哦';
+ else if(active&&i===order.q.length-1)line='最后一颗，别放错边啦！';
+ else if(mode==='normal'&&no===4&&i===0)line='留意下一颗，先帮瓜子留个位置';
+ else if(mode==='normal'&&no===1&&i===1&&sides[0]==='')line='两颗花生都放右边，就能再装一袋';
+ if(mode==='endless'&&active)line='累计 '+(prior+bags)+' 袋 · 纪录 '+profile.best+' 袋';
+ if(active&&n===next&&mode==='normal'&&no===1&&i===3&&bags===2)line='三颗瓜子放同一边，马上就能下班';
+ game.tip=line;
+ message('');
+}
+// 短时反馈结束后还原关卡说明，切关时取消旧提示。
+function message(value,ms=2100){
+ clearTimeout(noteTimer);
+ el('line').textContent=value||game.tip;
+ el('line').classList.toggle('notice',!!value);
+ if(value)noteTimer=setTimeout(clearMessage,ms);
+}
+// 清除提示同时撤去对应的按键高亮。
+function clearMessage(){
+ message('');
+ if(game.i||game.no!==1||game.mode!=='normal')for(const b of buttons)b.classList.remove('cue');
+}
+// 只在经过完整搜索后指向一条可以完成的路径，死局引导玩家回退。
+function hint(){
+ if(busy||modal||game.mode==='endless'||game.status!=='play')return;
+ const path=solve(game.order.q,...game.sides,game.i,game.order.goal-game.bags);
+ game.hinted++;
+ tone('tap');
+ if(!path){message('这一局面已经无解，撤回几步再试',4200);return}
+ const d=Number(path[0]);
+ buttons[d].classList.add('cue');
+ message('这颗放'+labels[d]+'边，后面还有解！',3200);
+}
+// 角标切换和本地偏好使用同一个声音状态。
+function displaySound(){
+ el('sound').innerHTML='<svg><use href="#'+(profile.sound?'speaker':'silent')+'"/></svg><span>'+(profile.sound?'音效':'静音')+'</span>';
+ el('sound').setAttribute('aria-pressed',String(profile.sound));
+ el('sound').title=profile.sound?'关闭音效':'开启音效';
+}
+
+// 采用浏览器动画时间线，用户开启减弱动态效果时跳过位移动画。
+function animate(node,frames,time,easing='ease-out'){
+ if(reduced.matches||!node.animate)return null;
+ return node.animate(frames,{duration:time,easing});
+}
+// 以场景为原点，求元素中心，兼容横屏布局和不同像素密度。
+function center(node){
+ const bounds=node.getBoundingClientRect(),box=fx.getBoundingClientRect();
+ return {x:bounds.left+bounds.width/2-box.left,y:bounds.top+bounds.height/2-box.top};
+}
+// 创建一次性浮层，结束时只回收本次效果，避免碰到后续操作。
+function floatNode(node,x,y,frames,ms){
+ if(reduced.matches)return;
+ node.style.left=x+'px';node.style.top=y+'px';fx.append(node);
+ const effect=animate(node,frames,ms);
+ if(!effect){node.remove();return}
+ // 效果独立于关卡状态，取消或完成都可以安全移除。
+ function recycle(){node.remove()}
+ effect.onfinish=recycle;effect.oncancel=recycle;
+}
+// 三颗食物从格子汇拢、星屑飞散，并让计数器跳动。
+function celebrate(d,old,food){
+ const target=center(trays[d]),ui=center(el('progress'));
+ const r=trays[d].clientWidth*.5;
+ const cells=trays[d].children;
+ for(let k=0;k<old.length;k++){
+  if(old[k]!==food)continue;
+  const from=center(cells[k]),piece=document.createElement('span');
+  piece.className='fly';piece.style.width=(r*.43)+'px';piece.innerHTML=icon(food);
+  floatNode(piece,from.x,from.y,[
+   {transform:'translate(-50%,-50%) scale(1.12)'},
+   {transform:'translate(calc(-50% + '+(target.x-from.x)+'px),calc(-50% - '+(r*.5)+'px)) scale(.4)',opacity:0}
+  ],325);
+ }
+ const pop=document.createElement('div');pop.className='pop';pop.textContent='+1 袋';
+ floatNode(pop,target.x,target.y-r*.3,[
+  {transform:'translate(-50%,0) scale(.5)',opacity:0},
+  {transform:'translate(-50%,-125%) scale(1.12)',opacity:1,offset:.25},
+  {transform:'translate(-50%,-160%)',opacity:1,offset:.7},
+  {transform:'translate(-50%,-200%)',opacity:0}
+ ],795);
+ const bag=document.createElement('div');bag.className='fly';bag.style.width=(r*.52)+'px';
+ bag.innerHTML='<svg viewBox="-30 -30 60 60"><use href="#bag"/></svg>';
+ floatNode(bag,target.x,target.y,[
+  {transform:'translate(-50%,-50%) scale(.3)'},
+  {transform:'translate(-50%,-170%) rotate(-15deg) scale(1.2)',offset:.34},
+  {transform:'translate(calc(-50% + '+(ui.x-target.x)+'px),calc(-50% + '+(ui.y-target.y)+'px)) rotate(10deg) scale(.35)',opacity:.15}
+ ],610);
+ for(let k=0;k<13;k++){
+  const a=2*Math.PI*k/13,dist=r*(.44+Math.random()*.53);
+  const dot=document.createElement('i');dot.className='dot';
+  const size=r*(.06+Math.random()*.09);
+  dot.style.cssText='width:'+size+'px;height:'+size+'px;border-radius:'+(k%2?'50%':'22%')+';background:'+['#ff6933','#fffbbd','#ffb400','#3bc89c'][k%4];
+  floatNode(dot,target.x,target.y,[
+   {transform:'scale(.7)'},{transform:'translate('+Math.cos(a)*dist+'px,'+(Math.sin(a)*dist*.66-18)+'px) scale(1.12) rotate(125deg)',offset:.61},
+   {transform:'translate('+Math.cos(a)*dist*1.21+'px,'+Math.sin(a)*dist*.81+'px) rotate(225deg)',opacity:0}
+  ],480+Math.random()*200);
+ }
+}
+// 仅给首颗位移一个短输入锁。动作落定后允许立刻连续操作，关卡切换会使旧事件失效。
+function drop(d){
+ if(modal||busy||game.status!=='play')return;
+ const {sides,order,i,mode}=game,food=order.q[i];
+ const old=sides[d],side=place(old,food);
+ if(side===null){tone('warn');message(labels[d]+'边满了，换一边试试');return}
+ const cleared=side.length<old.length;
+ const id=++serial;
+ busy=true;
+ if(mode!=='endless')game.history.push({sides:sides.slice(),i,bags:game.bags});
+ const from=center(el('current')),to=center(trays[d].children[old.length]);
+ const travel=document.createElement('div');travel.className='fly';travel.innerHTML=icon(food);
+ const radius=trays[d].clientWidth*.31;
+ travel.style.width=radius+'px';
+ const dx=to.x-from.x,dy=to.y-from.y;
+ floatNode(travel,from.x,from.y,[
+  {transform:'translate(-50%,-50%)'},
+  {transform:'translate(calc(-50% + '+(dx*.62)+'px),calc(-50% + '+(dy*.38-radius*.66)+'px)) rotate('+(d?30:-30)+'deg)',offset:.48},
+  {transform:'translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px)) scale(.74)'}
+ ],180);
+ el('current').style.opacity=0;
+ pet.classList.remove('happy');pet.classList.add('eating');
+ tone(d?'right':'take');
+ animate(pet,[{transform:'scale(1)'},{transform:'scale(1.056,.92) rotate('+(d?4:-4)+'deg)'},{transform:'scale(.98,1.04)'},{transform:'scale(1)'}],352);
+ // 输入锁期间允许暂停；已确认的这一步照常落定，结算界面待恢复后再显示。
+ function land(){
+  if(id!==serial)return;
+  game.i++;game.sides[d]=side;
+  if(cleared){
+   game.bags++;celebrate(d,old+food,food);pet.classList.add('happy');
+   if(!modal)tone('bag');
+   if(mode==='endless'&&game.prior+game.bags>profile.best){profile.best=game.prior+game.bags;save()}
+  }
+  pet.classList.remove('eating');el('current').style.opacity=1;
+  // 必须等同类装袋并腾出空间再判断，最后一颗完成订单时优先判胜。
+  if(game.bags===order.goal)game.status='won';
+  else if(game.i===order.q.length||game.sides[0].length+game.sides[1].length===8)game.status='lost';
+  draw();
+  animate(trays[d],[{transform:'translateY(0)'},{transform:'translateY(4px) scale(1.025,.95)'},{transform:'translateY(0)'}],230);
+  animate(el('arms'),[{transform:'translateY(12px) scale(.85)'},{transform:'translateY(-3px) scale(1.025)'},{transform:'none'}],245);
+  if(cleared)animate(el('count'),[{transform:'scale(1.09)'},{transform:'scale(1)'}],305);
+  busy=false;
+  if(game.status==='play'){
+   if(cleared)setTimeout(endSmile,410);
+   return;
+  }
+  if(game.status==='won'){
+   if(mode==='normal'){
+    if(!profile.done.includes(game.no))profile.done.push(game.no);
+    profile.last=Math.min(levels.length,game.no+1);
+   }
+   if(mode==='daily')profile.daily=game.day;
+   save();
+  }
+  console.info('订单结算',{模式:mode,关卡:game.no,结果:game.status,装袋:game.bags,提示:game.hinted,撤回:game.used});
+  setTimeout(finish,reduced.matches?20:cleared?765:465);
+ }
+ // 连续放置时旧动作不能覆盖新表情。
+ function endSmile(){if(id===serial)pet.classList.remove('happy')}
+ // 结算延迟仅用于观看动画，暂停、撤回和重开会改变可用状态。
+ function finish(){if(id===serial&&!modal&&game.status!=='play')result()}
+ if(reduced.matches)land();else setTimeout(land,180);
+}
+// 还原食物队列、脸颊内容和袋数，普通与每日都可连续退回，无尽不提供撤回。
+function undo(){
+ if(busy||game.mode==='endless'||!game.history.length||game.status==='won')return;
+ if(modal&&modal!=='lost')return;
+ cancelFx();dismiss();
+ const snapshot=game.history.pop();
+ Object.assign(game,snapshot);game.status='play';game.used++;
+ tone('undo');draw();message('撤回了一颗，再想想看');
+}
+// 所有弹层共用焦点与键盘管理，背景操作在弹层存在时暂停。
+function show(name,html,locked=false){
+ if(!modal)lastFocus=document.activeElement;
+ modal=name;board.inert=true;
+ popup.hidden=false;popup.querySelector('.close').hidden=locked;
+ dialog.innerHTML=html;
+ popup.querySelector('.sheet').scrollTop=0;
+ const toFocus=dialog.querySelector('.ok, .active')||dialog.querySelector('button:not(:disabled)');
+ if(toFocus)toFocus.focus({preventScroll:true});
+}
+// 关闭对话框并恢复原来的焦点，鼠标或方向键均可继续操作。
+function dismiss(){
+ if(!modal)return;
+ modal='';popup.hidden=true;board.inert=false;dialog.replaceChildren();
+ if(lastFocus&&lastFocus.isConnected&&!lastFocus.disabled)lastFocus.focus({preventScroll:true});
+}
+// 结算不可直接关掉，确保看到当前结果后再开始下一局。
+function resume(){
+ if(!modal||modal==='won'||modal==='lost')return;
+ dismiss();if(game.status!=='play')result();
+}
+// 生成仅含固定操作名和本地文案的弹层按钮。
+function control(op,label,primary=false){
+ return '<button class="'+(primary?'ok':'cream')+'" data-op="'+op+'">'+label+'</button>';
+}
+// 展示游戏模式和已经解锁的订单，所有数字均由本机记录推导。
+function menu(){
+ let html='<h2 id="heading">半半的点心铺</h2><div class="modes"><button data-op="daily">每日挑战<small>'+(profile.daily===dateKey()?'今天已完成':'每天一份新订单')+'</small></button><button data-op="endless">无尽挑战<small>纪录 '+profile.best+' 袋</small></button></div>';
+ html+='<div>经典闯关 · 已完成 '+profile.done.length+' / '+levels.length+'</div><div class="pages">';
+ for(let k=1;k<=levels.length;k++){
+  const locked=k>profile.done.length+1;
+  html+='<button data-op="level" data-num="'+k+'" class="'+(profile.done.includes(k)?'clear ':'')+(game.mode==='normal'&&game.no===k?'active':'')+'" title="'+levels[k-1]+'" aria-label="第'+k+'关，'+levels[k-1]+'" '+(locked?'disabled':'')+'>'+(locked?'<svg><use href="#lock"/></svg>':k)+'</button>';
+ }
+ html+='</div><p class="tiny">'+(saved?'进度保存在本机浏览器 · 选关会重新开局':'存储受限，本次进度仅保留至关闭页面')+'</p>';
+ if(game.status==='play')html+=control('close','继续当前订单',true);
+ show('menu',html);
+}
+// 手绘示意与文字同时说明槽位、三消、失误和键盘操作。
+function help(){
+ const guide=icon(0).repeat(3)+'<span> → </span><svg viewBox="-30 -30 60 60"><use href="#bag"/></svg>';
+ show('help','<h2 id="heading">怎么装袋？</h2><div class="guide">'+guide+'</div>'+
+ '<p class="rule">半半手里的是当前这颗，右上角预告下一颗。点下方按钮或格子，选一边塞进去。</p>'+
+ '<p class="rule">左右脸各有 4 格。同一边凑齐 3 颗一样的就装袋，不用挨在一起。完成上方袋数就过关。</p>'+
+ '<p class="rule">两边都满了，或食物用完还没完成目标，这一单就失败。经典和每日可以反复撤回、查看提示。无尽模式一局到底。</p>'+
+ '<p class="tiny">电脑用 A / D 或 ← / → 选边，Z 撤回，H 提示，空格暂停或继续，M 切换音效。</p>'+control('close','知道啦',true));
+}
+// 暂停页只暂停游戏输入，不改变订单或进度。
+function pause(){
+ if(modal||game.status!=='play')return;
+ const desc=game.mode==='normal'?'第 '+game.no+' 关 · '+levels[game.no-1]:game.mode==='daily'?'每日挑战':'无尽挑战 · 第 '+game.no+' 单';
+ show('pause','<h2 id="heading">歇一小会儿</h2><p>'+desc+'</p>'+control('close','继续装袋',true)+'<div class="duo">'+control('again','重新开始')+control('menu','选择关卡')+'</div>'+control('help','玩法说明'));
+}
+// 按模式显示结算，失败后仍能撤回造成死局的多步操作。
+function result(){
+ const {mode,no,bags,prior,status,order}=game;
+ const win=status==='won',endless=mode==='endless',all=mode==='normal'&&no===levels.length;
+ let title=win?(all?'准时下班啦！':endless?'下一单来啦！':mode==='daily'?'今日挑战完成！':'装袋成功！'):(game.i>=order.q.length?'还差一点点':'哎呀，塞满啦！');
+ let html='<h2 id="heading">'+title+'</h2>';
+ if(win)html+='<svg class="mascot" viewBox="-300 -230 600 460"><use href="#laugh"/></svg>';
+ html+='<div class="big">'+(endless?'累计 '+(prior+bags)+' 袋 · 纪录 '+profile.best+' 袋':'已装 '+bags+' / '+order.goal+' 袋')+'</div>';
+ if(win){
+  html+='<p>'+(all?'25 关全完成，半半送你一朵小红花！':mode==='daily'?'明天再来看看新的订单吧。':endless?'下一单继续累计，失误就得从头再来。':game.hinted||game.used?'多试几次，找到办法啦！':'一次装好，漂亮！')+'</p>';
+  if(!endless)html+='<div class="label">'+(game.used||game.hinted?'撤回 '+game.used+' 次 · 提示 '+game.hinted+' 次':'独立完成 · 零撤回')+'</div>';
+  if(mode==='daily'||all)html+=control('menu','返回点心铺',true)+control('again','再玩一次');
+  else html+=control('next',endless?'继续接单':'第 '+(no+1)+' 关 · '+levels[no],true)+'<div class="duo">'+control('menu','选关')+control('again',endless?'从头挑战':'再玩一次')+'</div>';
+ }else{
+  html+='<p>'+(game.i>=order.q.length?'零食发完了，同一种尽量放在同一边。':'左右脸都满了。试着给下一颗留个空位。')+'</p>';
+  if(!endless)html+=control('undo','撤回一步',true);
+  html+=control('again',endless?'再挑战一次':'重新开始',endless)+control('menu','返回点心铺');
+ }
+ show(status,html,true);tone(win?'win':'lost');
+}
+// 统一处理界面交互，键盘与点击使用同一套判定。
+function route(op,node){
+ if(op==='close'){resume();return}
+ if(op==='menu'){menu();return}
+ if(op==='help'){help();return}
+ if(op==='undo'){undo();return}
+ if(op==='daily'||op==='endless'){start(op);return}
+ if(op==='level'){start('normal',Number(node.dataset.num));return}
+ if(op==='again'){
+  if(game.mode==='endless')start('endless');
+  else start(game.mode,game.no,game.seed,0,game.day);
+  return;
+ }
+ if(op==='next'&&game.status==='won'){
+  start(game.mode,game.no+1,game.seed,game.mode==='endless'?game.prior+game.bags:0);
+ }
+}
+// 切换音效时立即保存选择，仅在打开时播放提示音。
+function sound(){
+ profile.sound=!profile.sound;displaySound();tone('tap');save();
+}
+// 主面板采用点击事件，避免触摸后的合成鼠标事件重复放置。
+function click(event){
+ const node=event.target.closest('button');
+ if(!node||node.disabled)return;
+ if(modal){if(node.dataset.op)route(node.dataset.op,node);return}
+ if(node.id==='goL'||node.id==='left'){drop(0);return}
+ if(node.id==='goR'||node.id==='right'){drop(1);return}
+ if(node.id==='sound'){sound();return}
+ if(node.id==='undo'){undo();return}
+ if(node.id==='hint'){hint();return}
+ if(node.id==='pause'){pause();return}
+ if(node.id==='menu'||node.id==='progress'){menu();return}
+ if(node.id==='help')help();
+}
+// 屏蔽长按连发和页面滚动，弹层内保留原生按钮的回车和空格行为。
+function keys(event){
+ if(event.altKey||event.ctrlKey||event.metaKey||event.isComposing)return;
+ const key=event.key.toLowerCase();
+ if(event.repeat){if(key===' ')event.preventDefault();return}
+ if(key==='escape'){event.preventDefault();if(modal)resume();else pause();return}
+ if(modal){
+  if(key===' '&&modal==='pause'){event.preventDefault();resume()}
+  if(key==='z'&&modal==='lost'){event.preventDefault();undo()}
+  return;
+ }
+ if(key===' '){event.preventDefault();pause();return}
+ if(key==='arrowleft'||key==='a'){event.preventDefault();drop(0)}
+ else if(key==='arrowright'||key==='d'){event.preventDefault();drop(1)}
+ else if(key==='z')undo();
+ else if(key==='h')hint();
+ else if(key==='m')sound();
+}
+// 离开窗口后暂停已开始的订单，初次预览保持无弹窗。
+function away(){if(game&&game.status==='play'&&(busy||game.i>0))pause()}
+// 移动端可能只派发可见性事件，不触发失焦。
+function visibility(){if(document.hidden)away()}
+restore();displaySound();start('normal',profile.last);
+document.addEventListener('click',click);
+document.addEventListener('keydown',keys);
+window.addEventListener('blur',away);
+document.addEventListener('visibilitychange',visibility);
+</script>
+</body>
+</html>
