@@ -1515,12 +1515,15 @@ function dismiss(){
  if(lastFocus&&lastFocus.isConnected&&!lastFocus.disabled)lastFocus.focus({preventScroll:true});
  setTimer(true);updateMusic();wake();
 }
-// 从设置或关卡页返回暂停界面，结算后禁止空白退出。
+// 有已结算的订单时优先显示结果，否则从子页回到暂停界面。返回结算不再发奖。
 function resume(){
  if(!modal||modal==='won'||modal==='lost')return;
+ // 切后台时最后一颗可能仍在飞行。落定后订单已结束，重新调用暂停会被拒绝，必须直接回到结算。
+ if(!onHome&&game?.status!=='play'){
+  paused=false;updateMusic();result(false);return;
+ }
  if(paused&&modal!=='pause'){pause(true);return}
  if(modal==='stats'){report();return}
- if(!onHome&&game?.status!=='play'){result(false);return}
  dismiss();
 }
 // 生成仅含固定操作名和本地文案的弹层按钮。
@@ -1549,7 +1552,7 @@ function help(){
  '<p class="rule">把手里的食物放到左边或右边。每边 4 格，同侧 3 颗一样的就装袋，不用相邻。右上角预告下一颗。</p>'+
  '<p class="rule">先完成目标袋数就过关。双侧都满了，或食物用完还没达标，这一单就失败。无尽挑战不能提示或撤回。</p>'+
  '<div class="foodHelp">'+icon(5)+'<span>彩虹糖能补同类，优先配数量最多的那种。</span>'+icon(6)+'<span>冰莓先占一格，同侧装袋后变成草莓。</span>'+icon(7)+'<span>黄金瓜子当瓜子用，装袋过关多得 3 金币。</span></div>'+
- '<p class="rule">每 3 步内再装一袋可续连击。每满 3 连击进入 6 步狂欢，每袋额外奖励 3 金币。慢慢想，不限时。</p>'+
+ '<p class="rule">3 步内再装一袋可续连击。每满 3 连击且本单未完成，接下来 6 步每袋多得 3 金币。慢慢想，不限时。</p>'+
  '<p class="tiny">A / D 或方向键选边，Z 撤回，H 提示，空格暂停，M 切换音效，B 切换配乐。</p>'+control('close','知道啦',true));
 }
 // 暂停同时静音并冻结计时，返回子菜单时保留暂停状态。
