@@ -261,6 +261,9 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
  #progress{left:35.5%;font-size:3.9cqw;padding-inline:2.8cqw}
  #greet{top:25.1%;height:34.2%}
  .brand{top:10.6%}
+ /* 较矮的屏幕给厨师帽和皇冠留出摇摆空间。 */
+ .dressed .brand{top:8.6%}
+ .dressed #greet{top:26.2%;height:33.1%}
  .storefront{bottom:38%}
 }
 @media(orientation:landscape) and (max-height:540px){
@@ -1676,8 +1679,11 @@ function stars(n){
  for(let i=1;i<=3;i++)html+='<svg class="'+(i<=n?'lit':'unlit')+'" viewBox="-31 -31 62 62"><use href="#starArt"/></svg>';
  return html;
 }
-// 显示短时非阻塞状态；为配乐与连击使用相同的提示位置。
+// 首页用半半自己的对话框回应，避免声音确认提示挡住“开始营业”。弹窗和对局仍用短时浮层。
 function toast(text){
+ if(onHome&&!modal){
+  wake();el('hello').textContent=text;patTimer=setTimeout(wake,1850);return;
+ }
  clearTimeout(toastTimer);const box=el('toast');
  box.textContent=text;box.hidden=false;toastTimer=setTimeout(hideToast,1850);
 }
@@ -1701,7 +1707,6 @@ function lobby(){
  el('record').textContent='纪录 '+profile.best+' 袋';
  el('play').querySelector('span').textContent=profile.done.length?'继续营业':'开始营业';
  el('continueAt').textContent='第 '+profile.last+' 关';
- el('hello').textContent=profile.done.length?'回来啦，小掌柜！':'就再塞一颗！';
  hideToast();equip();displaySound();wake();updateMusic();
 }
 // 第一次碰到特殊食物时用原画说明，避免只看色彩无法理解规则。
@@ -1713,7 +1718,7 @@ function introduce(n){
 function wake(){
  clearTimeout(petTimer);clearTimeout(patTimer);
  el('greet').classList.remove('napping','tickle');pet.classList.remove('napping','tickle');
- if(onHome)el('hello').textContent='就再塞一颗！';
+ if(onHome)el('hello').textContent=profile.done.length?'回来啦，小掌柜！':'就再塞一颗！';
  if(!modal&&!document.hidden)petTimer=setTimeout(nap,17000);
 }
 // 空闲进入闭眼动画，不改变手中食物或影响关卡。
