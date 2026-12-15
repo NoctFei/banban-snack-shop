@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffe5ad">
-<title>再塞一颗 · 囤半边的点心铺</title>
+<title>再塞一颗 · 半半的点心铺 2.0</title>
+<meta name="description" content="点点左边、点点右边，帮小仓鼠半半凑齐三颗，准时下班。50 关、每日挑战、无尽模式与原创轻音乐。">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Crect%20width%3D%2280%22%20height%3D%2280%22%20rx%3D%2220%22%20fill%3D%22%23ffde89%22/%3E%3Cg%20fill%3D%22%23ffac54%22%20stroke%3D%22%23552b24%22%20stroke-width%3D%224%22%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2218%22%20r%3D%2212%22/%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2218%22%20r%3D%2212%22/%3E%3Cellipse%20cx%3D%2240%22%20cy%3D%2243%22%20rx%3D%2235%22%20ry%3D%2229%22/%3E%3C/g%3E%3Cellipse%20cx%3D%2240%22%20cy%3D%2251%22%20rx%3D%2231%22%20ry%3D%2219%22%20fill%3D%22%23fff1cc%22/%3E%3Ccircle%20cx%3D%2227%22%20cy%3D%2238%22%20r%3D%225%22%20fill%3D%22%234d2924%22/%3E%3Ccircle%20cx%3D%2253%22%20cy%3D%2238%22%20r%3D%225%22%20fill%3D%22%234d2924%22/%3E%3Cpath%20d%3D%22M33%2049Q35%2054%2040%2049Q45%2054%2047%2049%22%20fill%3D%22none%22%20stroke%3D%22%234d2924%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M49%2010Q72%205%2072%2024Q53%2024%2049%2010%22%20fill%3D%22%2327c4a1%22%20stroke%3D%22%2356342a%22%20stroke-width%3D%223%22/%3E%3C/svg%3E">
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;color:#522e23;background:#ffe0a0;font-weight:700;--ink:#593225;--green:#09776e;--cream:#fff7d9;--edge:#7a4428;--usable:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
 html,body{padding:0;margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
@@ -133,6 +136,190 @@ button:not(:disabled):active:not(#progress){translate:0 .51cqh;filter:brightness
 #trays,.question,#actions,.tools{left:105%;width:98%;right:auto}
 #trays{top:13%;height:16%}.question{top:32%;bottom:44%}#actions{top:59%;height:16%}.tools{top:81%;height:15%}
 .sheet{width:65%;padding:3cqw;font-size:2.2cqw}.sheet h2{font-size:4cqw}.sheet .close{width:6cqw;height:6cqw;font-size:2cqw}.sheet .ok,.sheet .cream{min-height:6cqw;font-size:2.5cqw;margin-top:2cqw}.sheet .mascot{width:20cqw}.sheet .rule,.sheet .tiny,.modes small{font-size:2.2cqw}.sheet .guide svg{width:6cqw}.pages{grid-template-columns:repeat(10,1fr);gap:.6cqw}.pages button{font-size:2.4cqw;border-width:.25cqw;border-radius:1cqw}.pages svg{width:2.5cqw;height:2.5cqw}.pop{font-size:3cqw}}
+
+/* 首页的招牌、角色、收银台与导航共用手机画布。控制区在横屏可以独立重排。 */
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+#game{background:#ffd07f}
+#home{position:absolute;z-index:1;background:#ffd994}
+.shopbg{position:absolute;inset:0;pointer-events:none}
+.homeTop,.homeRow,.dock,.choice,.homeControls,.brand,.eyebrow,#wallet,.welcome{display:flex;align-items:center;justify-content:space-between}
+.homeTop{position:absolute;top:2.7%;left:4.4%;right:4.4%;z-index:3}
+.homeRow{gap:2.9cqw}
+.homeTop .round{position:relative;box-shadow:inset 0 -.38cqh #ffd68b,0 .45cqh #9e5130;color:#77402c}
+#wallet{border-radius:9cqw;gap:1.2cqw;height:9.2cqw;background:#fff4d3;padding:0 3.5cqw 0 .88cqw;border:.6cqw solid #814329;box-shadow:0 .8cqw #a9552b;color:#764322;font-size:4.7cqw;min-width:20cqw}
+#wallet svg{width:7cqw;height:7cqw}
+.brand{position:absolute;top:9.5%;left:6%;right:6%;height:17.2%;flex-direction:column;justify-content:center;pointer-events:none;filter:drop-shadow(0 .4cqw 0 #a6572a30);transform:rotate(-3deg);z-index:1}
+.eyebrow{font-size:3.8cqw;font-weight:900;letter-spacing:.26cqw;line-height:1.35;gap:2cqw;margin-bottom:1.5cqw;padding:.75cqw 4.6cqw .95cqw;border:.5cqw solid #0f6a5f;border-radius:6cqw 6cqw 2cqw 2cqw;background:linear-gradient(#2cbba2,#109985);box-shadow:inset 0 .6cqw #8ee3bd,0 .69cqw #065e56;color:#fff9cb;text-shadow:0 .33cqw #075949}
+.eyebrow i{width:1.15cqw;height:1.15cqw;background:#fffadc;border-radius:100%}
+.brand h1{color:#fff4c3;letter-spacing:.9cqw;font-size:15.9cqw;font-weight:1000;line-height:1.19;-webkit-text-stroke:.62cqw #fff4c3;text-shadow:.85cqw .89cqw #84371d,-.8cqw .89cqw #84371d,.1cqw 1.28cqw #84371d,.4cqw 2.25cqw #b04a2a,.71cqw 2.8cqw #833b20;filter:drop-shadow(.65cqw 0 #7a341e) drop-shadow(-.65cqw 0 #7a341e) drop-shadow(0 -.7cqw #7a341e) drop-shadow(0 .3cqw #7a341e)}
+.brand h1{-webkit-text-stroke-width:.22cqw;font-weight:950}
+.brand h1 span{color:#ffcd6a;-webkit-text-stroke-color:#ffcd6a}
+#greet{position:absolute;top:24.6%;left:8%;width:84%;height:35.7%;display:block;transform-origin:50% 85%;cursor:pointer}
+.buddy{width:100%;height:100%}
+#breatheHome,#bob,.homePaws,.openEyes{transform-box:fill-box;transform-origin:center 83%}
+#breatheHome{animation:breath 2s ease-in-out alternate infinite}
+#bob{animation:tilt 5.4s ease-in-out infinite alternate}
+@keyframes tilt{0%,60%{transform:rotate(3deg)}25%,100%{transform:rotate(-4deg)}}
+.openEyes{animation:blink 3.67s infinite;transform-origin:50% 66%}
+.homePaws{animation:float 1.1s ease-in-out alternate infinite}
+.closedEyes,.napping .openEyes,.tickle .openEyes{display:none}
+.napping .closedEyes,.tickle .closedEyes{display:block}
+.napping #bob{animation:none;transform:rotate(-10deg) translateY(19px)}
+.napping .homePaws{animation-duration:3.2s}
+.storefront{position:absolute;bottom:38.7%;left:0;right:0;pointer-events:none}
+.storefront svg{width:100%}
+.sparkles span{position:absolute;clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%);background:#fff9b2;width:7.1cqw;height:9.6cqw;animation:shine 1.3s ease-in-out alternate infinite;pointer-events:none;left:9%;top:32%}
+.sparkles span:nth-child(2){width:3cqw;height:5cqw;left:16.5%;top:31%;animation-delay:-.5s}
+.sparkles span:nth-child(3){width:4.6cqw;height:7cqw;top:36%;left:88%;animation-delay:-.85s}
+.sparkles span:nth-child(4){width:3.2cqw;height:5cqw;top:30%;left:83%;animation-delay:-1.25s;background:#fffef3}
+.welcome{position:absolute;justify-content:center;white-space:nowrap;left:50%;top:57%;height:4.9%;transform:translateX(-50%) rotate(-2.4deg);padding:0 4cqw;background:#fff9df;border:.51cqw solid #a96137;border-radius:6cqw;box-shadow:0 .64cqw #d3964d;font-size:3.9cqw;color:#8a4226;pointer-events:none}
+.homeControls{position:absolute;flex-direction:column;top:64.1%;height:22%;left:7%;right:7%;gap:1.7cqh}
+#play{width:100%;height:44%;flex-shrink:0;border-radius:5.7cqw;font-size:6.65cqw;gap:2.4cqw;line-height:1}
+#play svg{width:6.4cqw;height:6.4cqw}
+#play small{font-size:3.53cqw;background:#07756c;padding:1.3cqw 1.9cqw;box-shadow:inset 0 .48cqw 0 #05665c;border-radius:4cqw;font-weight:700;letter-spacing:0;color:#ffeebd}
+.choice{width:100%;flex:1;gap:3.5cqw}
+.choice button{width:48%;height:100%;display:grid;align-items:center;text-align:left;padding:.6cqh 1.7cqw .9cqh 2.2cqw;grid-template-columns:12.1cqw 1fr;grid-template-rows:1fr 1fr;column-gap:1.9cqw;border:.62cqw solid #8a502e;border-radius:4.3cqw;background:linear-gradient(#fffded,#ffe5a9);box-shadow:inset 0 -.76cqw #f8c36d,0 .89cqw #ad5f31;font-size:4.14cqw;line-height:1.23;color:#673721;white-space:nowrap}
+.choice svg{width:100%;grid-row:1/3}
+.choice span{align-self:end;font-weight:900;letter-spacing:.03cqw}
+.choice em{align-self:start;color:#946044;font-size:3.18cqw;font-weight:600;font-style:normal;padding-top:.45cqh}
+.dock{position:absolute;bottom:0;left:0;right:0;height:11.4%;padding:0 4cqw .7cqh;border-top:.6cqw solid #bb753f;background:linear-gradient(#fff3c7,#ffe6ae);box-shadow:inset 0 1cqw #fffcd9}
+.dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;width:24%;height:100%;font-size:3.7cqw;line-height:1.24;gap:.3cqh;white-space:nowrap;color:#704325;position:relative}
+.dock button+button:before{content:'';width:.42cqw;height:55%;left:-2.1%;top:23%;background:#f2ce97;position:absolute}
+.dock svg{width:9.25cqw;height:9.25cqw;filter:drop-shadow(0 .46cqw #fff8da)}
+#pet{pointer-events:auto;display:block}
+#pet svg{width:100%;height:100%}
+#pet:active,#greet:active{translate:none}
+#pet.tickle #normal,#pet.panic #normal{display:none}
+#pet.tickle #smile,#pet.panic #sweat{display:block}
+#pet.panic #normal{display:block}
+#pet.panic #eyes,#pet.napping #eyes{animation:none;transform:scaleY(.12)}
+#pet.panic #tooth{display:none}
+#pet.panic #gulp{display:block}
+#pet.napping #head{transform:rotate(8deg) translateY(13px)}
+#pet.napping #arms{animation-duration:3.2s}
+#hat,#homeHat{pointer-events:none}
+.dressed #pet{top:21.85%;height:34.52%}
+.dressed #bubble{top:19.5%;right:1.65%}
+#pet #normal{transition:opacity .15s}
+.tools{left:2.8%;right:2.8%}
+.tools button{width:18.7%;border-radius:2.9cqw;font-size:3.13cqw;gap:.69cqw}
+.tools button svg{width:4.46cqw;height:4.46cqw}
+.tools button[aria-pressed=true]{color:#116252;background:linear-gradient(#fffee4,#cfeeb5);border-color:#45845b;box-shadow:inset 0 -.54cqw #b7dc95,0 .63cqw #4a824f}
+.tools button:disabled{opacity:.69}
+#track.compact{display:none}
+#streak{position:absolute;top:20.3%;left:3.8%;display:flex;justify-content:center;align-items:center;transform:rotate(-5deg);border:.5cqw solid #99432a;color:#853121;font-size:3.68cqw;line-height:1.25;background:linear-gradient(#fff4a9,#ffcf64);box-shadow:0 .6cqw #c98b31;padding:1cqw 2.35cqw;border-radius:4cqw;z-index:2;pointer-events:none}
+.party #streak{color:#fff9cd;background:linear-gradient(#fc8a39,#d94b38);text-shadow:0 1px #a33}
+.party .outlook{animation:partySky 2.4s ease-in-out alternate infinite}
+@keyframes partySky{from{filter:saturate(1.2) hue-rotate(-12deg)}to{filter:saturate(1.48) hue-rotate(24deg)}}
+.party .glints i{background:#fff8bb;width:8cqw;height:12cqw;animation-duration:.7s}
+.party .wood{background:radial-gradient(ellipse at 50% 30%,#fff1bd,#ffb887)}
+#game[data-theme="1"] .outlook{filter:hue-rotate(28deg) saturate(.95)}
+#game[data-theme="2"] .outlook{filter:hue-rotate(-28deg) saturate(1.2)}
+#game[data-theme="3"] .outlook{filter:sepia(.38) saturate(1.36) hue-rotate(-32deg)}
+#game[data-theme="4"] .outlook{filter:hue-rotate(85deg) brightness(.92)}
+#game[data-theme="4"] .wood{background:linear-gradient(#ffbc9c,#ffdda8)}
+#toast{position:absolute;bottom:14%;z-index:13;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;text-align:center;pointer-events:none;font-size:3.72cqw;box-shadow:0 .9cqw #47231526;background:#4e2c23f5;color:#fff7d4;padding:1.1cqh 3.7cqw;border-radius:5cqw}
+#popup~#toast{top:42%;bottom:auto}
+#popup[hidden]~#toast{top:65.65%;background:#fff5d7;color:#7c3516;font-weight:900;border:.4cqw solid #c57738}
+.sheet{scrollbar-color:#e89757 #ffefbc}
+.sheet .samples{width:22cqw;margin:2.5cqw auto}
+.sheet .samples svg{width:100%}
+.sheet .awardStars{display:flex;gap:1.1cqw;justify-content:center;padding:1.8cqw 0}
+.awardStars svg{width:10cqw;filter:drop-shadow(0 .39cqw #cf8249)}
+.awardStars svg:nth-child(2){width:12cqw;transform:translateY(-1.3cqw)}
+.awardStars .unlit{filter:grayscale(.96);opacity:.37}
+.sheet .tiny{font-weight:550}
+.sheet .chapter{display:flex;justify-content:space-between;align-items:center;gap:2cqw;font-size:4.1cqw}
+.chapter button{border-radius:50%;color:#fff9cd;background:#188e7f;width:9.6cqw;height:9.6cqw;box-shadow:0 .52cqw #0a5b56;font-size:7cqw;line-height:.97}
+.chapter button:disabled{opacity:.34;filter:grayscale(1)}
+.pages button.clear{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;gap:.7cqw}
+.pages small{color:#ffef77;line-height:1;font-size:2.44cqw}
+.clothes{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2cqw;margin:1.4cqw auto}
+.costume{font-size:3.63cqw;line-height:1.5;white-space:nowrap;color:#784323;min-width:0;padding:1.6cqw 1cqw 2cqw;background:#ffedbf;border:.5cqw solid #d69957;border-radius:3.4cqw}
+.costume.wearing{background:#deefca;border-color:#229980}
+.costume svg{width:100%;height:auto;margin-bottom:1.5cqw}
+.costume use[href="#cheekBase"]{fill:url(#cream)}
+.costume small{display:block;font-size:3.2cqw;font-weight:650;color:#a24a2b}
+.costume.wearing small{color:#006351}
+.ticket,.soundBlock,.foodHelp{padding:2.3cqw 3.6cqw;margin:3cqw 0;background:#fffcf1;border:.47cqw dashed #e1ae79;border-radius:3.5cqw}
+.ticket>div,.soundBlock>div,.soundBlock>label,.badge{display:flex;align-items:center;justify-content:space-between;text-align:left;line-height:1.45;padding:1.68cqw 0}
+.ticket>div+div,.badge+.badge{border-top:.39cqw solid #f2dfb8}
+.ticket span,.soundBlock span{font-weight:650;font-size:4cqw}
+.ticket b,.badge b{color:#0b6e5e;font-weight:900}
+.badge{text-align:left;gap:3cqw}
+.badge svg{width:8cqw;filter:grayscale(.9);opacity:.55}
+.badge.unlocked svg{filter:none;opacity:1}
+.badge span{flex:1}
+.badge small,.soundBlock small{display:block;font-weight:500;font-size:3.35cqw;color:#946040}
+.soundBlock button{font-weight:800;color:#fffef3;background:#946c56;min-width:15cqw;min-height:9.5cqw;line-height:1;border-radius:7cqw;border:.56cqw solid #754520}
+.soundBlock button[aria-checked=true]{background:#0a8b73;border-color:#186359}
+.soundBlock input{display:block;margin:0 0 2cqw;accent-color:#0b947c;width:100%;height:7.8cqw;cursor:pointer}
+.foodHelp{display:grid;grid-template-columns:10cqw 1fr;text-align:left;align-items:center;gap:2cqw;font-size:3.59cqw}
+.foodHelp svg{width:100%}
+@media(min-aspect-ratio:1/2) and (min-height:541px),(orientation:portrait) and (max-height:540px){
+ .dressed #bubble{top:11.8%;right:3%}
+ #progress{left:35.5%;font-size:3.9cqw;padding-inline:2.8cqw}
+ #greet{top:25.1%;height:34.2%}
+ .brand{top:10.6%}
+ .storefront{bottom:38%}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #popup[hidden]~#toast{top:33.3%;left:74.8%;font-size:2.05cqw;padding:1cqh 1.6cqw;max-width:46%}
+ .tools{left:105%;right:auto}
+ #home{width:100%;height:100%}
+ .shopbg{width:52%;height:165%;left:0}
+ .homeTop{position:absolute;left:56%;right:3.4%;top:4%}
+ .homeTop .round{width:6.6cqw;height:6.6cqw;font-size:2.8cqw;border-width:.35cqw}
+ .homeRow{gap:1.5cqw}
+ #wallet{font-size:2.65cqw;height:5.4cqw;min-width:11.3cqw;padding:0 1.4cqw 0 .5cqw;gap:.3cqw;border-width:.34cqw}
+ #wallet svg{width:4.6cqw;height:4.6cqw}
+ .brand{top:8.5%;left:2%;width:48%;height:28%}
+ .eyebrow{font-size:2.09cqw;letter-spacing:0;margin-bottom:.6cqw;border-width:.28cqw;padding:.4cqw 2cqw}
+ .brand h1{font-size:7.67cqw;letter-spacing:.7cqw;-webkit-text-stroke-width:.3cqw;text-shadow:0 .4cqw #9d492b;filter:drop-shadow(.36cqw 0 #78331d) drop-shadow(-.36cqw 0 #78331d) drop-shadow(0 -.4cqw #78331d) drop-shadow(0 .85cqw #78331d)}
+ #greet{left:0;width:52%;height:61%;top:32%}
+ .welcome{left:26%;top:89%;height:9%;font-size:1.9cqw}
+ .storefront{width:52%;bottom:.3%}
+ .sparkles{display:none}
+ .homeControls{top:26%;height:43%;left:55%;right:3%;gap:4.1cqh}
+ #play{font-size:3.3cqw;border-radius:3cqw;gap:1cqw;border-width:.34cqw}
+ #play svg{width:3cqw;height:3cqw}
+ #play small{padding:.62cqw .97cqw;font-size:1.92cqw;box-shadow:none}
+ .choice{gap:1.4cqw}
+ .choice button{font-size:2.14cqw;grid-template-columns:5.2cqw 1fr;border-radius:2cqw;column-gap:.45cqw;border-width:.4cqw}
+ .choice em{font-size:1.67cqw}
+ .dock{left:52%;height:24%;padding:.3cqw 1.2cqw}
+ .dock button{font-size:1.95cqw}
+ .dock svg{width:4.5cqw;height:4.5cqw}
+ .sheet{width:65%;padding:3cqw;font-size:2.35cqw}
+ .sheet .pages{grid-template-columns:repeat(5,1fr);gap:1cqw;margin:1.7cqw 0}
+ .pages button{aspect-ratio:2;border-radius:1.4cqw}
+ .pages button.clear{flex-direction:row;gap:.66cqw}
+ .pages small{font-size:1.5cqw}
+ .pages button.active{outline-width:.3cqw}
+ .sheet .modes{margin-bottom:2cqw}
+ .sheet .modes button{padding:1cqw 0}
+ .sheet .chapter{font-size:2.5cqw}
+ .chapter button{width:5cqw;height:5cqw;font-size:4cqw}
+ .soundBlock button{min-width:9cqw;min-height:5cqw}
+ .ticket>div,.badge,.soundBlock>div,.soundBlock>label{padding:.7cqw 0}
+ .ticket span,.soundBlock span,.foodHelp,.costume{font-size:2.2cqw}
+ .ticket,.soundBlock,.foodHelp,.clothes{margin:1cqw 0}
+ .clothes{grid-template-columns:repeat(5,1fr);gap:.9cqw}
+ .costume{font-size:1.78cqw;padding:.6cqw .25cqw;border-width:.28cqw;border-radius:1.2cqw}
+ .badge small,.soundBlock small,.costume small{font-size:1.7cqw}
+ .badge svg{width:4.2cqw}
+ .foodHelp{grid-template-columns:5cqw 1fr;gap:1.1cqw}
+ .sheet .samples{width:10cqw}
+ .soundBlock input{height:3.4cqw}
+ .awardStars svg{width:4.4cqw}
+ .awardStars svg:nth-child(2){width:5.3cqw}
+ .sheet .big{font-size:3cqw}
+ .sheet .awardStars{padding:.7cqw}
+ #toast{font-size:2.45cqw}
+ #streak{top:34%}
+ .dressed #pet{top:40%;height:55%}
+ .dressed #bubble{top:32.3%}
+}
 </style>
 </head>
 <body>
@@ -163,7 +350,7 @@ button:not(:disabled):active:not(#progress){translate:0 .51cqh;filter:brightness
     </g>
     <g id="base" stroke-linecap="round" stroke-linejoin="round">
       <use xlink:href="#ear"/><use xlink:href="#ear" transform="scale(-1 1)"/>
-      <path d="M-208 37C-218-73-143-168-49-170 Q-26-176-39-192Q-11-197 1-176 Q17-206 45-199 Q29-189 32-171 C139-167 212-81 211 42C209 134 107 148 0 147C-122 151-201 129-208 37Z" fill="url(#coat)" stroke="#552e27" stroke-width="10"/>
+      <path d="M-208 37C-218-73-143-168-49-170 Q-26-176-39-192Q-11-197 1-176 Q17-206 45-199 Q29-189 32-171 C139-167 212-81 211 42C209 134 107 148 0 147C-122 151-201 129-208 37Z" fill="url(#caramel)" stroke="#552e27" stroke-width="10"/>
       <path d="M-151-97Q-129-128-82-143 M-62-149l6-1" fill="none" stroke="#ffe3a0" stroke-width="10"/>
       <path d="M-27-169Q-27-117-6-117Q14-117 10-169Q-6-173-27-169M-69-161Q-68-132-54-133Q-45-133-48-166M29-169Q29-136 45-137 Q58-138 54-165" fill="#dd792a" opacity=".66"/>
       <use xlink:href="#clip" transform="translate(143 -134) rotate(41) scale(.92)"/>
@@ -315,10 +502,234 @@ button:not(:disabled):active:not(#progress){translate:0 .51cqh;filter:brightness
  <use href="#tent" transform="scale(3.8 1.46)"/>
 </g>
 
+<radialGradient id="caramel" cx=".38" cy=".14" r=".78"><stop stop-color="#ffe194"/><stop offset=".5" stop-color="#ffb459"/><stop offset="1" stop-color="#ec7936"/></radialGradient>
+<linearGradient id="sunCoin" x2="0" y2="1"><stop stop-color="#ffef86"/><stop offset="1" stop-color="#ff9b18"/></linearGradient>
+<linearGradient id="swirl" x2="1" y2=".9"><stop stop-color="#ff4d83"/><stop offset=".24" stop-color="#ffb12a"/><stop offset=".45" stop-color="#ffea65"/><stop offset=".62" stop-color="#51dbaf"/><stop offset=".85" stop-color="#74bcff"/><stop offset="1" stop-color="#ba7bfa"/></linearGradient>
+<linearGradient id="counter" x2=".03" y2="1"><stop stop-color="#fff5c7"/><stop offset=".21" stop-color="#ffd280"/><stop offset="1" stop-color="#ffb263"/></linearGradient>
+<linearGradient id="glass" x2=".2" y2="1"><stop stop-color="#8cdbdf"/><stop offset="1" stop-color="#fff2ca"/></linearGradient>
+<g id="freckles" fill="none" stroke-linecap="round">
+ <path d="M-160-65l17-10M-170-48l12-5M157-65l-13-8M162-47l9 5M80-130l8 3M-115-113l12-6" stroke="#ffe69d" stroke-width="7"/>
+ <path d="M-74-129l4 10M27-130l4 12M-140-37l7-5M135-40l12 5" stroke="#e9943f" stroke-width="5"/>
+</g>
+<g id="rainbow" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M-14-9L-27-13-26 10-16 7M14-9L27-12 26 11 18 8" stroke="#874276" stroke-width="2.8" fill="#ffa6c6"/>
+ <circle r="20.5" fill="url(#swirl)" stroke="#6e3858" stroke-width="2.7"/>
+ <path d="M-6-15Q5-3-4 2Q-10 5-16-1M15-7Q8 3-1 2M7 15Q-2 13-1 2" stroke="#fff8df" stroke-width="3" fill="none"/>
+ <circle r="2.5" cx="-11" cy="-7" fill="#fff"/>
+</g>
+<g id="ice" stroke-linejoin="round">
+ <rect x="-25" y="-25" width="50" height="50" rx="10" fill="#89e7ff" stroke="#247294" stroke-width="3"/>
+ <use href="#berry" transform="scale(.78)"/>
+ <path d="M-22-17V-21H22L-14 21H-22Z" fill="#deffff" opacity=".57"/>
+ <path d="M-18-5v-13h13M9 19h9v-9" stroke="white" stroke-linecap="round" stroke-width="3.3" fill="none"/>
+</g>
+<g id="gold" stroke="#814522" stroke-width="2.7" stroke-linejoin="round">
+ <path d="M9-26Q-27-9-18 14C-11 34 17 26 18 5Q19-9 9-26Z" fill="url(#sunCoin)"/>
+ <path d="M4-14Q-13-1-8 11M11-3Q11 11-2 19" fill="none" stroke="#fffcab" stroke-width="3.6" stroke-linecap="round"/>
+ <use href="#spark" transform="translate(17 -14) scale(.48)" fill="#fffca3" stroke-width="3"/>
+</g>
+<g id="coin" stroke="#9a531e" stroke-width="2.6" stroke-linejoin="round">
+ <circle cy="2" r="23" fill="#eb831b"/><circle cy="-1" r="22.5" fill="url(#sunCoin)"/>
+ <circle cy="-1" r="16" fill="#ffc133" stroke="#e99a22" stroke-width="2"/>
+ <path d="M0-13L4-5 13-4 6 2 8 11 0 7-8 11-6 2-13-4-4-5Z" fill="#fff7a6" stroke="#c47b20" stroke-width="1.8"/>
+ <path d="M-16-9Q-13-16-7-18" fill="none" stroke-linecap="round" stroke="#fffaac"/>
+</g>
+<g id="starArt" stroke="#a56222" stroke-linejoin="round">
+ <path d="M0-26Q3-26 10-11L26-8Q29-6 16 7L17 22Q16 26 0 17L-15 24Q-19 23-16 6L-27-6Q-28-10-10-11Z" fill="url(#sunCoin)" stroke-width="3"/>
+ <path d="M-6-6L0-17" stroke="#fff6b6" stroke-linecap="round" stroke-width="3.4"/>
+</g>
+<g id="dailyArt" stroke="#713b24" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+ <rect x="-24" y="-19" width="48" height="46" rx="8" fill="#eea259"/><rect x="-24" y="-22" width="48" height="45" rx="8" fill="#fffcde"/>
+ <path d="M-24-8v-7q0-7 7-7h34q7 0 7 7v7Z" fill="#ff775a"/>
+ <path d="M-12-27V-17M12-27V-17" stroke-width="5"/>
+ <use href="#starArt" transform="translate(0 7) scale(.5)"/>
+</g>
+<g id="endlessArt" stroke="#724128" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+ <path d="M-19-14H-27Q-30 3-14 6M19-14H27Q30 3 14 6" fill="none" stroke-width="4.5"/>
+ <path d="M-21-20H21Q20 2 6 9L5 18 14 21 15 26H-15L-14 21-5 18-6 9Q-20 2-21-20Z" fill="url(#sunCoin)"/>
+ <rect x="-24" y="-25" width="48" height="7" rx="3" fill="#fff094"/>
+ <path d="M-12-13L-9-4" stroke="#fff7b2" stroke-width="4"/>
+ <use href="#spark" transform="translate(20 -20) scale(.53)" fill="#fffddb"/>
+</g>
+<g id="mapArt" stroke="#70412a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M-27 21L-24-14-9-22 7-16 24-23 28 15 10 24-6 18Z" fill="#ffee9b"/>
+ <path d="M-9-19L-6 17M7-14L10 23" stroke="#e8a955"/>
+ <path d="M-18 12Q-20-4-5-1T12 7" stroke="#c47840" fill="none" stroke-dasharray="3 5"/>
+ <path d="M11 7Q-13-16 4-25Q13-31 22-22Q32-11 11 7" fill="#ff7054"/>
+ <circle cx="11" cy="-14" r="5" fill="#ffefc4" stroke="none"/>
+</g>
+<g id="dressArt" stroke="#714131" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M-11-22Q0-9 11-22L27-12 22 1 16-2 19 23H-19L-16-2-23 1-27-12Z" fill="#4fcaab"/>
+ <path d="M-11-21Q0 1 11-21" fill="#fff4b7"/>
+ <path d="M0 3C-11-6-14 9 0 14C14 9 11-6 0 3" fill="#fff7b8" stroke="#1e9076" stroke-width="2"/>
+</g>
+<g id="bookArt" stroke="#6c4228" stroke-width="3" stroke-linejoin="round">
+ <path d="M-21-14Q-21-22-12-22H19Q23-21 23-15V19Q23 25 16 25H-14Q-21 25-21 17Z" fill="#db7954"/>
+ <path d="M-21 17Q-21 11-13 11H22V21H-14Q-20 21-21 17" fill="#fff3cb"/>
+ <path d="M-12-20V11" stroke="#ffb25c"/>
+ <use href="#starArt" transform="translate(4 -6) scale(.47)"/>
+</g>
+<g id="receiptArt" stroke="#6e402c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+ <rect x="-22" y="-21" width="44" height="49" rx="6" fill="#efab5d"/>
+ <rect x="-17" y="-17" width="34" height="38" rx="4" fill="#fff9e1" stroke-width="2"/>
+ <rect x="-11" y="-26" width="22" height="12" rx="4" fill="#69c5b0"/>
+ <path d="M-10-5L-6-1 0-8M5-4H10M-10 8H7" stroke="#97613d"/>
+</g>
+<symbol id="settingsIcon" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.7">
+ <path d="M3 5H21M3 12H21M3 19H21"/>
+ <path d="M8 2.5V7.5M16 9.5V14.5M8 16.5V21.5" stroke-width="4.5"/>
+</symbol>
+<symbol id="note" viewBox="0 0 24 24" fill="currentColor"><path d="M8 4L21 1V16C21 21 13 22 13 17C13 14 16 13 18 13V6L10 8V18C10 23 2 24 2 19C2 16 5 15 7 15V5Q7 4 8 4"/></symbol>
+<symbol id="mutedNote" viewBox="0 0 24 24"><use href="#note"/><path d="M3 2L22 21" stroke="#fff0bb" stroke-width="6" stroke-linecap="round"/><path d="M3 2L22 21" stroke="#b2462e" stroke-width="3.1" stroke-linecap="round"/></symbol>
+<symbol id="playIcon" viewBox="0 0 24 24"><path d="M5 4Q5 1 8 2L21 10Q24 12 21 14L8 22Q5 23 5 20Z" fill="currentColor"/></symbol>
+<g id="hat1" stroke="#603628" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-8) translate(-18 -144)">
+ <path d="M-85-24C-128-20-133-90-80-88C-83-145-7-144 0-110C44-155 102-116 85-80C131-74 113-11 77-22L66 14H-69Z" fill="#fffdf1"/>
+ <path d="M-49-53L-44-30M3-67L3-29M49-51L45-29" stroke="#eacfaa" stroke-width="9"/>
+ <path d="M-78-22H79L68 11Q5 24-70 10Z" fill="#ee7453"/>
+ <path d="M-7-5Q-20-19-23-3Q-21 2-7 9Q15-3 4-10Z" fill="#fff6b4" stroke="none"/>
+</g>
+<g id="hat2" stroke="#613828" stroke-width="8" stroke-linejoin="round" transform="translate(-19 -141) rotate(-6)">
+ <path d="M-135-2Q-114-111-18-108Q81-104 116-6Z" fill="#ff7580"/>
+ <path d="M-68-110Q-54-141-28-115Q-11-156 4-119Q42-145 46-102L8-99 5-75-19-90-42-77-39-99Z" fill="#7ec462"/>
+ <path d="M-131-14Q-39-32 122-12L112 10Q6 1-129 14Z" fill="#ffb4af"/>
+ <path d="M-49-65l-2 9M0-54l4 7M54-59l1 8M-92-48l2 7" stroke="#fff3ad" stroke-linecap="round" stroke-width="10"/>
+</g>
+<g id="hat3" stroke="#543124" stroke-width="8" stroke-linejoin="round" transform="translate(-12 -143) rotate(7)">
+ <path d="M70-7 C73-122-72-179-185-58Q-145-68-126-49Q-103-21-91 0Z" fill="#6578bd"/>
+ <path d="M-110-24Q-44-39 78-17L83 11Q-45-8-111 9Z" fill="#e4e9ff"/>
+ <circle cx="-179" cy="-49" r="23" fill="#fff3bb"/>
+ <use href="#starArt" transform="translate(-38 -71) scale(.93) rotate(18)"/>
+ <path d="M16-55l9 7M-96-78l-6 9" stroke="#f6e89d" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g id="hat4" stroke="#653121" stroke-width="8" stroke-linejoin="round" transform="translate(-18 -151) rotate(-6)">
+ <path d="M-89-1L-110-89-39-52 0-119 40-52 107-88 83-1Z" fill="url(#sunCoin)"/>
+ <path d="M-89-20H87L80 7H-85Z" fill="#fc9c24"/>
+ <circle cx="-108" cy="-87" r="13" fill="#ffe978"/>
+ <circle cy="-119" r="13" fill="#ffe978"/><circle cx="107" cy="-87" r="13" fill="#ffe978"/>
+ <path d="M0-70L24-46 0-20-24-46Z" fill="#38c8ac"/>
+</g>
+<g id="homeBasket" stroke="#944b25" stroke-width="2.8" stroke-linejoin="round">
+ <path d="M-56 1Q0-79 55 1" stroke="#bd6b32" stroke-width="8" fill="none"/>
+ <use href="#berry" transform="translate(-33 -14) rotate(-13) scale(.94)"/>
+ <use href="#berry" transform="translate(-3 -35) rotate(29) scale(1.02)"/>
+ <use href="#berry" transform="translate(31 -17) rotate(-15) scale(.92)"/>
+ <use href="#berry" transform="translate(0 -5) rotate(6) scale(.97)"/>
+ <path d="M-54-4H54L39 30H-39Z" fill="#e99542"/><path d="M-38 7H38M-33 19H33M-26 2L-23 30M26 2L21 30M-9 0L-8 28M8 0L8 28" stroke="#ffd483" stroke-width="4"/>
+ <rect x="-58" y="-10" width="116" height="13" rx="6" fill="#ffbb61"/>
+</g>
+<g id="homeJar" stroke="#86502c" stroke-width="2.8" stroke-linejoin="round">
+ <rect x="-33" y="-49" width="66" height="81" rx="17" fill="#d2f1e3"/>
+ <path d="M-26-13L24-21V22H-26Z" fill="#feb95a" stroke="none"/>
+ <use href="#nut" transform="translate(-15 -17) scale(.61)"/>
+ <use href="#nut" transform="translate(10 -25) rotate(25) scale(.63)"/>
+ <use href="#nut" transform="translate(19 9) rotate(-23) scale(.58)"/>
+ <use href="#nut" transform="translate(-11 11) rotate(-64) scale(.63)"/>
+ <rect x="-30" y="-62" width="60" height="19" rx="5" fill="#54b5a2"/>
+ <path d="M-22-38H-16M-25-27V-12" stroke="#fffbf5" stroke-width="5" stroke-linecap="round"/>
+ <rect x="-25" y="-9" width="50" height="25" rx="6" fill="#fff7c8"/>
+ <use href="#starArt" transform="translate(0 3) scale(.39)"/>
+</g>
+<pattern id="shelfCloth" width="52" height="52" patternUnits="userSpaceOnUse"><rect width="26" height="52" fill="#fff6cf" opacity=".2"/><rect height="26" width="52" fill="#fff6cf" opacity=".2"/></pattern>
+<g id="shopScene">
+ <rect width="440" height="870" fill="url(#cafe)"/>
+ <rect x="4" y="39" width="432" height="496" rx="51" fill="#fff5ce" stroke="#9d6039" stroke-width="5"/>
+ <rect x="16" y="51" width="408" height="456" rx="43" fill="url(#glass)" stroke="#f1b282" stroke-width="4"/>
+ <circle cx="360" cy="230" r="46" fill="#ffeca1" opacity=".66"/>
+ <g opacity=".9"><use href="#cloud" transform="translate(97 230) scale(.79)"/><use href="#cloud" transform="translate(344 252) scale(1.03)"/></g>
+ <path d="M17 325Q74 249 192 327Q333 236 423 315V453H17Z" fill="#a9d990"/>
+ <path d="M17 359Q106 262 258 348Q346 287 423 357V458H17Z" fill="#82c59a"/>
+ <g fill="#fff0bc">
+  <rect x="34" y="305" width="54" height="61" rx="2"/><rect x="373" y="322" width="45" height="46"/>
+  <path d="M25 306L60 273 96 306ZM365 323L394 299 423 323Z" fill="#ec9364"/>
+  <path d="M55 337v-20h12v20M387 351v-15h10v15" fill="#8db7a4"/>
+ </g>
+ <path d="M103 72V437M340 69V437M17 264H424" stroke="#fff7d7" stroke-width="12" fill="none"/>
+ <path d="M95 411L326 67H370L139 411ZM21 323V290L173 63H197Z" fill="#fffbd2" opacity=".23"/>
+ <rect x="4" y="381" width="432" height="37" rx="9" fill="#ffc57d" stroke="#d47a49" stroke-width="3"/>
+ <use href="#sprig" transform="translate(18 421) scale(.86) rotate(12)"/><use href="#sprig" transform="translate(419 404) rotate(-15) scale(-.88 .88)"/>
+ <path d="M0 396H54L46 461H0ZM440 386H388L392 460H440Z" fill="#f89562" stroke="#b86843" stroke-width="4"/>
+ <path d="M0 394H51M390 388H440" stroke="#ffd78a" stroke-width="12" stroke-linecap="round"/>
+ <rect y="447" width="440" height="423" fill="url(#counter)"/>
+ <path d="M0 446H440" stroke="#9f592b" stroke-width="5"/>
+ <path d="M0 491H440M0 539H440M0 704H440M0 775H440" stroke="#ecad5d" stroke-width="2"/>
+ <path d="M0 540H440" stroke="#fff4c0" stroke-width="4"/>
+ <path d="M0 554H440V870H0Z" fill="#ffbe66"/>
+ <path d="M0 554H440V870H0Z" fill="url(#shelfCloth)"/>
+ <use href="#lamp" transform="translate(40 129) scale(.33)"/>
+ <use href="#lamp" transform="translate(399 129) scale(.33)"/>
+ <use href="#tent" transform="scale(1 1.52)"/>
+ <path d="M85 32Q220 91 355 32" stroke="#7a452f" stroke-width="2.3" fill="none"/>
+ <g fill="#fff8ba" stroke="#a06137" stroke-width="1.5">
+  <circle cx="106" cy="42" r="5"/><circle cx="150" cy="55" r="5"/><circle cx="196" cy="62" r="5"/><circle cx="244" cy="62" r="5"/><circle cx="290" cy="55" r="5"/><circle cx="334" cy="42" r="5"/>
+ </g>
+</g>
+
 </defs></svg>
 <div class="world" aria-hidden="true"><svg width="100%" height="100%" viewBox="0 0 1600 920" preserveAspectRatio="xMidYMid slice"><use href="#village"/></svg></div>
 <main id="game" aria-label="再塞一颗">
-<section class="inside" id="board">
+<section id="home" class="inside" aria-label="点心铺首页">
+ <div class="shopbg" aria-hidden="true">
+  <svg width="100%" height="100%" viewBox="0 0 440 870" preserveAspectRatio="none"><use href="#shopScene"/></svg>
+ </div>
+ <div class="homeTop">
+  <button id="wallet" data-op="wardrobe" aria-label="金币和装扮"><svg viewBox="-28 -28 56 56"><use href="#coin"/></svg><b id="money">0</b></button>
+  <div class="homeRow">
+   <button class="round" id="musicHome" aria-label="切换配乐" data-op="music"><svg><use href="#mutedNote"/></svg></button>
+   <button class="round" id="settings" data-op="settings" aria-label="声音与设置"><svg><use href="#settingsIcon"/></svg></button>
+  </div>
+ </div>
+ <div class="brand">
+  <div class="eyebrow"><i></i>囤半边的点心铺<i></i></div>
+  <h1>再塞<span>一</span>颗</h1>
+ </div>
+ <button id="greet" aria-label="摸摸半半" data-op="pat">
+  <svg class="buddy" viewBox="-301 -295 602 536">
+   <ellipse cy="195" rx="188" ry="24" fill="#ad6128" opacity=".32"/>
+   <g id="breatheHome">
+    <use href="#body"/>
+    <g id="bob">
+     <use href="#base"/>
+     <path d="M-198-53 Q-263-6-220 86 Q-187 147-46 131 Q-7 145 42 132 Q205 168 248 79 Q288-17 199-57 Q140-5 80-15 Q0-53-95-11 Q-151-3-198-53Z" fill="url(#cream)"/>
+     <path d="M-198-53 Q-263-6-220 86 Q-187 147-46 131 Q-7 145 42 132 Q205 168 248 79 Q288-17 199-57" fill="none" stroke="#542d27" stroke-width="10" stroke-linecap="round"/>
+     <use href="#freckles"/>
+     <use href="#blush" x="-145" y="23"/><use href="#blush" x="154" y="23"/>
+     <g class="openEyes"><use href="#eye" x="-81" y="-30"/><use href="#eye" x="81" y="-30"/>
+      <path d="M-102-75q18-12 35-5M68-80q23-6 34 6" stroke="#a4532c" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+     <path class="closedEyes" d="M-111-18Q-85-55-53-21M111-18Q85-55 53-21" stroke="#512928" fill="none" stroke-linecap="round" stroke-width="12"/>
+     <use href="#muzzle" y="8"/>
+     <g id="homeHat"></g>
+    </g>
+    <g class="homePaws">
+     <use href="#berry" transform="translate(2 132) rotate(-7) scale(3.05)"/>
+     <use href="#paw" x="-25"/><use href="#paw" x="-25" transform="scale(-1 1)"/>
+    </g>
+   </g>
+  </svg>
+ </button>
+ <div class="storefront" aria-hidden="true">
+  <svg viewBox="0 0 440 118" preserveAspectRatio="xMidYMax meet">
+   <use href="#homeBasket" x="32" y="78"/><use href="#homeJar" x="391" y="68"/>
+   <use href="#grain" transform="translate(110 87) rotate(-55) scale(.16)"/>
+   <use href="#nut" transform="translate(330 92) rotate(34) scale(.65)"/>
+  </svg>
+ </div>
+ <div class="sparkles" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+ <div class="welcome" id="hello" role="status">就再塞一颗！</div>
+ <div class="homeControls">
+  <button id="play" class="go" data-op="play"><svg><use href="#playIcon"/></svg><span>开始营业</span><small id="continueAt"></small></button>
+  <div class="choice">
+   <button data-op="daily"><svg viewBox="-32 -32 64 64"><use href="#dailyArt"/></svg><span>每日挑战</span><em id="dailyHint">每天一单</em></button>
+   <button data-op="endless"><svg viewBox="-32 -32 64 64"><use href="#endlessArt"/></svg><span>无尽挑战</span><em id="record">挑战纪录</em></button>
+  </div>
+ </div>
+ <div class="dock">
+  <button data-op="menu"><svg viewBox="-32 -32 64 64"><use href="#mapArt"/></svg>选关</button>
+  <button data-op="wardrobe"><svg viewBox="-32 -32 64 64"><use href="#dressArt"/></svg>衣橱</button>
+  <button data-op="album"><svg viewBox="-32 -32 64 64"><use href="#bookArt"/></svg>成就</button>
+  <button data-op="report"><svg viewBox="-32 -32 64 64"><use href="#receiptArt"/></svg>日报</button>
+ </div>
+</section>
+<section class="inside" id="board" hidden>
 <div class="outlook" aria-hidden="true">
 <svg width="100%" height="100%" viewBox="0 0 440 500" preserveAspectRatio="none"><use href="#window"/></svg>
 </div>
@@ -331,14 +742,16 @@ button:not(:disabled):active:not(#progress){translate:0 .51cqh;filter:brightness
 </div>
 <button id="progress" aria-label="当前关卡和目标，点此选关"><span id="title"></span><span class="split"></span><svg viewBox="-30 -30 60 60"><use href="#bag"/></svg><span id="count"></span><span id="track"></span></button>
 <div id="bubble"><span>下一颗</span><svg id="next" viewBox="-30 -30 60 60"></svg></div>
+<div id="streak" aria-live="polite" hidden></div>
 <div class="glints" aria-hidden="true"><i></i><i></i><i></i></div>
-<div id="pet">
+<button id="pet" aria-label="摸摸半半" data-op="pat">
  <svg viewBox="-330 -243 660 470" width="100%" height="100%" aria-hidden="true">
   <ellipse cx="0" cy="187" rx="210" ry="26" fill="#aa4a1d" opacity=".18"/>
   <g id="breath">
    <use href="#body"/>
    <g id="head">
     <use href="#base"/>
+    <use href="#freckles"/>
     <path id="puff" fill="url(#cream)" stroke="none"/>
     <path id="puffLine" stroke="#542d27" stroke-linecap="round" stroke-width="9" fill="none"/>
     <use id="redL" href="#blush" y="27"/><use id="redR" href="#blush" y="27"/>
@@ -356,6 +769,7 @@ button:not(:disabled):active:not(#progress){translate:0 .51cqh;filter:brightness
       </g>
     </g>
     <path id="sweat" d="M-239-169Q-292-95-239-92Q-196-92-239-169Z" fill="#7adfdc" stroke="#326961" stroke-width="8"/>
+    <g id="hat"></g>
    </g>
    <g id="arms">
     <g transform="translate(0 119) scale(2.68)"><g id="current"></g></g>
@@ -363,7 +777,7 @@ button:not(:disabled):active:not(#progress){translate:0 .51cqh;filter:brightness
    </g>
   </g>
  </svg>
-</div>
+</button>
 <div id="trays">
   <button class="tray" id="left" aria-label="左脸"></button>
   <button class="tray" id="right" aria-label="右脸"></button>
@@ -381,6 +795,7 @@ button:not(:disabled):active:not(#progress){translate:0 .51cqh;filter:brightness
  <button id="hint" title="提示（H）"><svg><use href="#bulb"/></svg>提示</button>
  <button id="help" title="玩法"><svg><use href="#question"/></svg>玩法</button>
  <button id="sound" aria-pressed="true"><svg><use href="#speaker"/></svg><span>音效</span></button>
+ <button id="bgm" data-op="music" aria-pressed="false"><svg><use href="#mutedNote"/></svg><span>配乐</span></button>
 </div>
 </section>
 <div class="layer" id="fx" aria-hidden="true"></div>
@@ -390,147 +805,131 @@ button:not(:disabled):active:not(#progress){translate:0 .51cqh;filter:brightness
   <div id="dialog"></div>
  </div>
 </div>
+<div id="toast" hidden role="status"></div>
 </main>
-<script>'use strict';
-const names={berry:'草莓',seed:'瓜子',nut:'花生',blue:'蓝莓',leaf:'茶叶'};
+<script>
+'use strict';
+// 食物在存档里均为单字符。彩虹糖替代缺少的同类，冰莓先占格，黄金瓜子按普通瓜子装袋。
+const names={berry:'草莓',seed:'瓜子',nut:'花生',blue:'蓝莓',leaf:'茶叶',rainbow:'彩虹糖',ice:'冰莓',gold:'黄金瓜子'};
 const foods=Object.keys(names);
-const labels=['左','右'];
-const board=document.getElementById('board');
-const pet=document.getElementById('pet');
-const fx=document.getElementById('fx');
-const popup=document.getElementById('popup');
-const dialog=document.getElementById('dialog');
-const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-const KEY='banban.shop.v1';
-const EMPTY={done:[],best:0,sound:true,daily:'',last:1};
-let profile={...EMPTY}, saved=true, audio, game, modal='', busy=false, serial=0, noteTimer, lastFocus;
-const trays=[document.getElementById('left'),document.getElementById('right')];
-const buttons=[document.getElementById('goL'),document.getElementById('goR')];
-const levels=['草莓开张','花生搭档','先看一眼','最后两格','早班订单','蓝莓来啦','两头忙','打包带走','午后点心','小小仓管','抹茶时间','周末集市','满嘴香','分分合合','茶歇派对','晚高峰','双份惊喜','果园专送','堆成小山','今日特供','深夜加单','甜品快递','零食节','最后一单','准时下班'];
-// 按固定编号访问本页控件，所有标识均来自随包界面。
-function el(id){return document.getElementById(id)}
-// 日挑战按设备本地日期固定题目，跨午夜仍允许完成原先那一局。
-function dateKey(){
- const now=new Date();
- return String(now.getFullYear())+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
-}
-// 只保存通关记录、上次关卡和声音偏好，不保存临时撤回栈。
-function save(){
- if(!saved)return;
- try{localStorage.setItem(KEY,JSON.stringify(profile))}
- catch{saved=false;console.warn('本次无法保存进度',{事件:'存档写入失败'})}
-}
-// 校验本地数据，识别无效记录时安全返回初始状态。
-function restore(){
- try{
-  const record=JSON.parse(localStorage.getItem(KEY));
-  if(!record)return;
-  let unlocked=1;
-  while(unlocked<=levels.length && Array.isArray(record.done) && record.done.includes(unlocked))unlocked++;
-  profile.done=[];
-  for(let n=1;n<unlocked;n++)profile.done.push(n);
-  if(Number.isSafeInteger(record.best)&&record.best>=0)profile.best=record.best;
-  if(typeof record.sound==='boolean')profile.sound=record.sound;
-  if(typeof record.daily==='string'&&/^\d{8}$/.test(record.daily))profile.daily=record.daily;
-  if(Number.isInteger(record.last)&&record.last>0&&record.last<=Math.min(unlocked,levels.length))profile.last=record.last;
- }catch{saved=false;console.warn('本次使用临时进度',{事件:'存档不可用'})}
-}
-// 根据按键和结果合成短音，不读取网络音频；设备禁止时静默继续。
-function tone(type){
- if(!profile.sound)return;
- try{
-  if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();
-  if(audio.state==='suspended')audio.resume();
-  const notes={take:[470,620],right:[530,704],bag:[660,830,988],win:[523,659,784,1047,1318],lost:[392,330,262],undo:[588,440],tap:[780],warn:[240]}[type]||[620];
-  for(let i=0;i<notes.length;i++){
-   const o=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime+i*(type==='win'?.104:.07);
-   o.type='sine';o.frequency.setValueAtTime(notes[i],t);
-   o.frequency.exponentialRampToValueAtTime(notes[i]*1.04,t+.05);
-   gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.085,t+.009);
-   gain.gain.exponentialRampToValueAtTime(.0001,t+.19);
-   o.connect(gain);gain.connect(audio.destination);o.start(t);o.stop(t+.2);
-  }
- }catch{profile.sound=false;displaySound();console.warn('已切换为静音',{事件:'音效不可用'})}
-}
-// 对一侧执行一次合法落子。空值表示该侧已满，凑齐三颗的瞬间先清除。
+const levels=['草莓开张','花生搭档','先看一眼','最后两格','一颗彩虹','蓝莓来啦','黄金时刻','打包带走','午后点心','小小仓管',
+ '等冰融化','周末集市','满嘴香','分分合合','茶歇派对','晚高峰','双份惊喜','果园专送','堆成小山','今日特供',
+ '抹茶茶会','甜品快递','零食节','最后一单','准时下班','晨光小巷','月牙饼干','松果快车','莓莓刨冰','甜蜜拼盘',
+ '闪光柜台','一勺花生','雨后彩虹','双层果篮','转角小店','半半的假日','傍晚野餐','装满口袋','迷你糖罐','一口松饼',
+ '灯火街市','金色麦田','深夜烘焙','彩色夹心','客人来啦','忙里偷闲','快递列车','零食大赏','压轴甜点','满星掌柜'];
+const chapters=['暖阳小铺','冰莓工坊','林间茶会','落日晚市','星光庆典'];
+// 同一侧只有四格。按普通品种依次配对，优先消耗真实食物，避免多个通配候选的歧义。
 function place(side,food){
  if(side.length>=4)return null;
- const pressed=side+food;
- const rest=pressed.replaceAll(food,'');
- return pressed.length-rest.length===3?rest:pressed;
+ const items=side+food,wild=[];
+ const groups=[[],[],[],[],[]];
+ for(let j=0;j<items.length;j++){
+  const v=items[j];
+  if(v==='5')wild.push(j);
+  else if(v!=='6')groups[v==='7'?1:Number(v)].push(j);
+ }
+ let best=[];
+ for(const group of groups)if(group.length>best.length)best=group;
+ if(best.length+wild.length<3)return {side:items,cleared:false};
+ const eaten=best.concat(wild).slice(0,3);
+ let rest='',gold=0,rainbow=false;
+ for(let k=0;k<items.length;k++){
+  if(!eaten.includes(k)){rest+=items[k];continue}
+  if(items[k]==='7')gold++;
+  if(items[k]==='5')rainbow=true;
+ }
+ return {side:rest.replaceAll('6','0'),cleared:true,eaten,gold,rainbow,thaw:rest.includes('6')};
 }
-// 搜索从当前盘面到达目标的第一步，同侧顺序与左右镜像等价，可合并失败状态。
+// 对左右格子的所有合法选择做记忆化搜索，保留库存中的特殊物品状态。按操作数计连击，不影响可解性。
 function solve(stage,a,b,i,goal){
  const tried=new Set();
- // 每层处理一颗。剩余食物数量不足或盘面已满时及时剪枝。
+ // 同侧换序和左右镜像的可解性一致。只合并失败状态，返回的通关路线依然是实际的左右方向。
  function visit(left,right,pos,remain){
   if(remain<=0)return '';
   if(pos===stage.length||left.length+right.length===8||left.length+right.length+stage.length-pos<3*remain)return null;
   const first=left.split('').sort().join(''),second=right.split('').sort().join('');
   const id=pos+'|'+(first<second?first+'-'+second:second+'-'+first);
   if(tried.has(id))return null;
-  const f=stage[pos];
-  const x=place(left,f),y=place(right,f);
-  // 优先立刻装袋或放在同类旁边，提示更贴近日常直觉。
-  const pref=y!==null && (x===null||right.split(f).length>left.split(f).length);
+  const f=stage[pos],x=place(left,f),y=place(right,f);
+  const pref=y && (!x||(!x.cleared&&(y.cleared||right.split(f).length>left.split(f).length)));
   for(let n=0;n<2;n++){
-   const dir=pref?1-n:n;
-   const picked=dir?y:x;
-   if(picked===null)continue;
-   const cleared=picked.length<(dir?right:left).length;
-   const tail=visit(dir?left:x,dir?y:right,pos+1,remain-Number(cleared));
+   const dir=pref?1-n:n,move=dir?y:x;
+   if(!move)continue;
+   const tail=visit(dir?left:move.side,dir?move.side:right,pos+1,remain-Number(move.cleared));
    if(tail!==null)return String(dir)+tail;
   }
   tried.add(id);return null;
  }
  return visit(a,b,i,goal);
 }
-// 固定关、每日题、无尽订单共用可复现的序列，只有可达标的题目才会入选。
+// 学习关固定序列。后三章经过同一规则求解后再上架，日期和无尽模式使用独立随机种子。
 function createOrder(mode,no,day,seed){
  const intro=[
   ['00','2','022111',3],
   ['11','22','10200',3],
   ['0','1','0102122',3],
   ['112','220','01',1],
-  ['001','223','021313',4],
+  ['00','22','52111',3],
   ['33','11','30120202',4],
-  ['002','331','032121',4],
-  ['01','23','02024131434',5]
+  ['11','33','73002202',4],
+  ['01','23','02023131500',5],
+  ['11','33','27002302225',5],
+  ['00','17','51232323000',5],
+  ['61','22','11200',3],
+  ['62','13','22110330000',5]
  ];
  if(mode==='normal' && no<=intro.length){
-  const [l,r,q,goal]=intro[no-1];
-  return {l,r,q,goal}
+  const [l,r,q,goal]=intro[no-1];return {l,r,q,goal};
  }
  let state=(mode==='normal'?no*3037+97:mode==='daily'?Number(day)*11:seed+no*7907)>>>0;
- // 独立伪随机数流避免音效和粒子消耗打乱题目。
+ // 生成一局专用的可重现随机序列，和动画、音乐互不干扰。
  function rand(n){
   state=(Math.imul(state,1664525)+1013904223)>>>0;
   return Math.floor(n*state/4294967296);
  }
- const level=mode==='daily'?18:mode==='normal'?no:Math.min(25,4+no*2);
- const types=level<6?3:level<=10?4:5;
- const goal=3+Math.floor(level/4);
- for(let attempt=0;attempt<320;attempt++){
+ const level=mode==='daily'?29:mode==='normal'?no:Math.min(50,3+no*3);
+ const types=level<10?3:level<=20?4:5;
+ const goal=Math.min(10,4+Math.floor(level/7));
+ for(let attempt=0;attempt<360;attempt++){
   let pool='';
   const start=rand(types);
   for(let j=0;j<goal;j++)pool+=String((j+start)%types).repeat(3);
-  let q='';
-  // 局部打乱可以留下交错的三连，不必依赖盲猜很远的未来。
+  let raw='';
   while(pool){
-   const p=rand(Math.min(pool.length,5+Math.floor(level/5)));
-   q+=pool[p];pool=pool.slice(0,p)+pool.slice(p+1);
+   const p=rand(Math.min(pool.length,5+Math.floor(level/10)));
+   raw+=pool[p];pool=pool.slice(0,p)+pool.slice(p+1);
   }
-  const l=q.slice(0,2),r=q.slice(2,4);
-  if(l===r||l[0]===r[0]||l[0]===r[1]||l[1]===r[0]||l[1]===r[1])continue;
-  q=q.slice(4);
+  // 前四颗是预装库存。避免左右一开始就把有限的同类拆开。
+  if(raw[0]===raw[2]||raw[0]===raw[3]||raw[1]===raw[2]||raw[1]===raw[3])continue;
+  const pieces=raw.split('');
+  if(level>=7&&raw.includes('1'))pieces[raw.indexOf('1')]='7';
+  if(level>=11&&level%3!==1&&raw.includes('0'))pieces[raw.indexOf('0')]='6';
+  if(level>=5&&level%4!==2){
+   for(let j=0;j<(level>=26?2:1);j++){
+    const slot=4+rand(raw.length-4);
+    if(Number(pieces[slot])<5)pieces[slot]='5';
+   }
+  }
+  if(level>32&&level%2===0&&raw.indexOf('0',raw.indexOf('0')+1)!==-1){
+   const second=raw.indexOf('0',raw.indexOf('0')+1);
+   if(pieces[second]==='0')pieces[second]='6';
+  }
+  const list=pieces.join(''),l=list.slice(0,2),r=list.slice(2,4),q=list.slice(4);
   if(solve(q,l,r,0,goal)!==null)return {l,r,q,goal};
  }
- // 分成两条各自可消除的队列再交织，保持至少一条通路，避免重试超时。
+ // 每侧独立交织，其原始序列都能逐组三消，因此即使随机搜索超时也能通关。
  const offset=rand(types);
  let x='',y='',q='';
- for(let i=0;i<goal;i++){
-  const item=String((i+offset)%types).repeat(3);
-  if(i%2)y+=item;else x+=item;
+ for(let i=0;i<goal;i+=2){
+  const a=String((i+offset)%types),b=String((i+offset+1)%types);
+  if(i===0&&i+1<goal){
+   x+=a+b+a+a+b+b;
+   continue;
+  }
+  if(i+1<goal){
+   const section=a+b+b+(b==='1'?'7':b)+a+(i===2?'5':a);
+   if(i%4)y+=section;else x+=section;
+  }else if(i%4)y+=a.repeat(3);else x+=a.repeat(3);
  }
  const l=x.slice(0,2),r=y.slice(0,2);
  x=x.slice(2);y=y.slice(2);
@@ -540,24 +939,311 @@ function createOrder(mode,no,day,seed){
  }
  return {l,r,q,goal};
 }
+
+'use strict';
+// 《半半的午后》为四拍、每分钟 96 拍。每组八小节，四段依次呈现、变化、对答、再现。
+// 旋律记号是小节内的十六分音符位置、音名与八度、延音格数。空小节给操作提示留出听觉空间。
+const songBars=[
+ ['F2','A3 C4 E4 G4','2:A4:2 5:C5:2 8:D5:3 12:C5:2 14:A4:2'],
+ ['D2','F3 A3 C4 E4','0:G4:3 4:F4:5 11:A4:2 14:C5:2'],
+ ['G2','F3 Bb3 D4 A4','0:Bb4:3 4:A4:2 7:G4:4 12:D5:2'],
+ ['C2','E3 Bb3 D4 G4','0:C5:5 8:G4:3 12:E4:2'],
+ ['A2','G3 C4 E4 A4','2:A4:2 5:C5:2 8:E5:3 12:D5:2 14:C5:2'],
+ ['D2','F3 A3 C4 E4','0:A4:4 6:G4:2 8:F4:5'],
+ ['G2','F3 Bb3 C4 D4','0:G4:2 3:A4:2 6:Bb4:4 11:A4:2 14:G4:2'],
+ ['C2','E3 G3 Bb3 D4','0:E4:5 8:C4:4'],
+ ['F2','A3 C4 E4 G4','2:A4:2 5:C5:2 8:D5:3 11:F5:2 14:E5:2'],
+ ['A2','G3 C4 E4 A4','0:C5:6 9:A4:2 12:G4:3'],
+ ['Bb2','F3 A3 C4 D4','0:Bb4:2 3:A4:2 6:F4:2 8:D4:4 14:F4:2'],
+ ['C2','E3 G3 Bb3 D4','0:G4:5 8:E4:3 12:C4:2'],
+ ['D2','F3 A3 C4 E4','0:F4:2 3:G4:2 6:A4:3 10:C5:2 12:D5:3'],
+ ['A2','G3 C4 E4 A4','0:E5:4 6:C5:2 8:A4:4'],
+ ['Bb2','F3 A3 C4 D4','2:Bb4:2 4:G4:2 7:F4:4 12:D4:3'],
+ ['C2','F3 G3 Bb3 D4','0:E4:5 7:G4:2 10:C5:4'],
+ ['Bb2','F3 A3 C4 D4','0:D5:5 7:Bb4:2 10:F4:3'],
+ ['A2','F3 A3 C4 E4','0:C5:3 4:A4:2 7:F4:4'],
+ ['G2','F3 Bb3 D4 A4','1:D4:3 5:F4:2 8:G4:3 12:A4:2 14:Bb4:2'],
+ ['C2','E3 G3 Bb3 D4','0:G4:6 12:E4:3'],
+ ['Bb2','F3 A3 C4 D4','0:D5:4 7:C5:3 12:Bb4:2'],
+ ['A2','G3 C4 E4 A4','0:A4:5 8:G4:3 13:E4:2'],
+ ['G2','F3 Bb3 D4 A4','0:F4:4 7:G4:2 10:Bb4:3'],
+ ['C2','E3 Bb3 D4 G4','0:G4:4 8:C5:3 12:E5:2'],
+ ['F2','A3 C4 E4 G4','2:A4:2 5:C5:2 8:D5:3 12:C5:2 14:A4:2'],
+ ['D2','F3 A3 C4 E4','0:G4:3 4:F4:5 10:A4:2 12:C5:2 14:D5:2'],
+ ['G2','F3 Bb3 D4 A4','0:Bb4:4 6:A4:2 8:G4:3 12:D5:3'],
+ ['C2','E3 Bb3 D4 G4','0:C5:6 9:G4:2 12:E4:3'],
+ ['A2','G3 C4 E4 A4','0:A4:2 3:C5:2 6:E5:3 10:D5:2 12:C5:3'],
+ ['D2','F3 A3 C4 E4','0:A4:3 4:G4:2 8:F4:5'],
+ ['G2','F3 Bb3 D4 A4','0:D4:2 3:F4:2 6:G4:4 11:A4:2 14:G4:2'],
+ ['C2','E3 G3 Bb3 D4','0:E4:3 4:C4:3 8:G4:3 14:E4:1']
+];
+const beat=60/96,barTime=beat*4,songLength=barTime*songBars.length;
+let songBuffer=null,songTask=null,musicSource=null,musicMix=null,songOffset=0,songStart=0,mutedByPage=false,hasGesture=false;
+// 解析乐谱音名，升降音高沿用十二平均律，所有波形均在本机合成。
+function pitch(name){
+ const degree={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[name[0]];
+ return 440*2**(((Number(name.at(-1))+1)*12+degree-(name.includes('b')?1:0)-69)/12);
+}
+// 直接写入立体声采样，避免离线音频图同时管理数千个振荡器。每四小节让出主线程供触屏交互。
+async function renderSong(){
+ const hz=24000,pre=barTime*2,total=Math.round((pre+songLength)*hz);
+ const left=new Float32Array(total),right=new Float32Array(total);
+ const patches={
+  wood:[[1,1,1],[2,.19,.6],[3.98,.112,.29],[6.01,.03,.15]],
+  keys:[[1,1,1],[2,.21,.49],[3,.075,.3]],
+  bass:[[1,1,1],[2,.33,.52],[3,.1,.38]],
+  pluck:[[1,1,1],[2,.32,.45],[3,.15,.38],[4,.055,.17]],
+  bell:[[1,1,1],[2.995,.15,.43],[4.11,.056,.28]],
+  tap:[[1,1,1],[1.61,.26,.55]]
+ };
+// 用二阶递推生成正弦波；各泛音只在起音和衰减阶段更新包络，避免逐采样调用三角函数。
+ function play(kind,frequency,t,len,level,pan){
+  const theta=(1+pan)*Math.PI/4,l=Math.cos(theta),r=Math.sin(theta);
+  const attack=Math.round((kind==='keys'?.025:kind==='bass'?.019:kind==='tap'?.003:.008)*hz);
+  const offset=Math.round(t*hz);
+  for(const [mul,ratio,decay] of patches[kind]){
+   const phase=2*Math.PI*frequency*mul/hz,coef=2*Math.cos(phase);
+   const frames=Math.min(total-offset,Math.round(len*decay*hz));
+   const max=level*ratio,fall=Math.exp(Math.log(.000012/max)/Math.max(1,frames-attack));
+   let a=-Math.sin(phase),b=0,env=0;
+   for(let j=0;j<frames;j++){
+    env=j<attack?max*j/attack:j===attack?max:env*fall;
+    const sample=b*env;
+    left[offset+j]+=l*sample;right[offset+j]+=r*sample;
+    const next=coef*b-a;a=b;b=next;
+   }
+  }
+ }
+ // 固定种子的轻刷噪声，每次打开都与独立试听文件保持相同的节奏和力度。
+ const data=new Float32Array(Math.ceil(.15*hz));
+ let rng=9031,previous=0;
+ for(let j=0;j<data.length;j++){
+  rng=(1664525*rng+1013904223)>>>0;
+  const raw=rng/2147483648-1;
+  data[j]=(raw-previous)*.48*Math.min(1,j/130)*Math.exp(-j/570);
+  previous=raw;
+ }
+ // 沙锤使用同一段经高通处理的轻刷声，左右声道等量混合。
+ function shake(t,level){
+  const offset=Math.round(t*hz);
+  for(let i=0;i<data.length&&offset+i<total;i++){
+   left[offset+i]+=data[i]*level*.45;right[offset+i]+=data[i]*level*.45;
+  }
+ }
+ // 保证首次合成时可在主线程响应关闭、暂停或切换页面。
+ function yieldAudio(done){setTimeout(done,0)}
+ for(let b=-2;b<songBars.length;b++){
+  if(b>=0&&b%4===0)await new Promise(yieldAudio);
+  const n=(b+songBars.length)%songBars.length,[base,harmony,melody]=songBars[n];
+  const now=pre+b*barTime,root=pitch(base),chord=harmony.split(' '),bridge=n>=16&&n<24;
+  // 八分音符采用轻微摇摆。落拍和切分处力度不同，不依赖浏览器主线程计时。
+  function timeAt(step){return now+step*beat/4+(step%4===2?.038:step%4===3?.013:0)}
+  play('bass',root,now,1.95,.191,-.03);
+  play('bass',root*(n%4===3?2:1.5),timeAt(8),1.39,.117,.03);
+  if(n%4===1||n%4===3)play('bass',root*2,timeAt(14),.65,.077,0);
+  for(let k=0;k<4;k++){
+   play('keys',pitch(chord[k]),now+.015*k,3.1,.065,-.37+k*.21);
+   if(n%2===0)play('keys',pitch(chord[k]),timeAt(10)+.018*k,1.17,.038,-.1+k*.09);
+  }
+  const pick=bridge?[0,6,9,12]:[2,6,10,14];
+  for(let j=0;j<pick.length;j++){
+   const k=[1,3,2,0][(j+n%2)%4];
+   play('pluck',pitch(chord[k])*(bridge?2:1),timeAt(pick[j])+.011,.91,bridge?.054:.056,j%2?.42:-.42);
+  }
+  for(const event of melody.split(' ')){
+   const [slot,toneName,units]=event.split(':'),s=Number(slot),t=timeAt(s);
+   const length=.8+Number(units)*.17;
+   play(bridge?'keys':'wood',pitch(toneName),t,length,bridge?.183:.167,(n%2?-.075:.065));
+   if((n>=8&&n<=11||n>=24)&&s%4===0&&s<9)play('bell',pitch(toneName)*2,t+.026,length+.62,.026,.28);
+  }
+  if(n%4===3&&n!==31)play('bell',pitch(chord[2])*2,timeAt(14),1.5,.049,-.22);
+  if(n!==31){
+   for(let j=0;j<4;j++){
+    if(!bridge||j%2===0)shake(timeAt(4*j+2),j%2?.034:.023);
+    if(j%2===1&&!bridge)play('tap',672,timeAt(j*4),.14,.044,-.14);
+    if(j%2===0&&n>1)play('tap',108,timeAt(j*4),.39,.057,.08);
+   }
+  }
+ }
+ const length=Math.round(songLength*hz),begin=total-length;
+ const loop=new AudioBuffer({numberOfChannels:2,length,sampleRate:hz});
+ const l=loop.getChannelData(0),r=loop.getChannelData(1);
+ // 借用末尾两个小节作为预卷，三个短反射在循环边缘与旋律连续。
+ let L=0,R=0;
+ for(let i=0;i<total;i++){
+  L+=.78*(left[i]-L);R+=.78*(right[i]-R);
+  left[i]=L;right[i]=R;
+  if(i<begin)continue;
+  const j=i-begin;
+  l[j]=.57*(L+.086*right[i-2112]+.044*left[i-3672]+.04*right[i-11280]);
+  r[j]=.57*(R+.043*right[i-2112]+.078*left[i-3672]+.034*left[i-11280]);
+ }
+ return loop;
+}
+// 音乐与操作音共用一个输出设备，使用独立增益，不因关闭其中一个而中断另一个。
+function soundContext(){
+ if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();
+ if(audio.state==='suspended')audio.resume().catch(audioBlocked);
+ return audio;
+}
+// 个别浏览器拒绝自动恢复，保留用户的偏好，下一次手势可再次尝试。
+function audioBlocked(){console.warn('等待下一次交互激活声音',{事件:'音频暂挂'})}
+// 背景切换或暂停时记录播放位置，手动关停与重新进入游戏都有短淡出，避免音量突变。
+function stopMusic(){
+ if(!musicSource||!audio)return;
+ const t=audio.currentTime;
+ songOffset=(songOffset+Math.max(0,t-songStart))%songLength;
+ musicMix.gain.cancelScheduledValues(t);musicMix.gain.setTargetAtTime(0,t,.038);
+ musicSource.stop(t+.24);musicSource=null;musicMix=null;
+}
+// 异步合成完成后重新检查当前意图，防止快速开关或退到后台时音乐突然响起。
+async function updateMusic(){
+ const allowed=profile.music&&hasGesture&&!mutedByPage&&!document.hidden&&!paused;
+ if(!allowed){stopMusic();return}
+ try{
+  const engine=soundContext();
+  if(musicSource)return;
+  if(!songBuffer){
+   if(!songTask)songTask=renderSong();
+   songBuffer=await songTask;
+   if(!profile.music||document.hidden||mutedByPage||paused||musicSource)return;
+  }
+  musicSource=engine.createBufferSource();musicSource.buffer=songBuffer;musicSource.loop=true;
+  musicMix=engine.createGain();musicMix.gain.value=0;musicSource.connect(musicMix);musicMix.connect(engine.destination);
+  songStart=engine.currentTime;
+  musicMix.gain.setTargetAtTime(profile.volume/100,songStart,.17);
+  musicSource.start(songStart,songOffset);
+ }catch{
+  songTask=null;musicSource=null;profile.music=false;displaySound();
+  console.warn('配乐未能播放',{事件:'设备音频能力不足'});
+  toast('浏览器暂时无法播放配乐');
+ }
+}
+// 仅在玩家主动触摸或按键后激活已保存的配乐选项，首页加载时不抢占音频。
+function gesture(event){
+ if(event.type==='keydown'&&(event.repeat||event.metaKey||event.ctrlKey))return;
+ hasGesture=true;mutedByPage=false;
+ if(profile.music&&(!musicSource||audio?.state==='suspended'))updateMusic();
+}
+// 硬件按键、首页与游戏内入口共享同一音乐开关。
+function music(){
+ profile.music=!profile.music;save();displaySound();updateMusic();
+}
+// 调整独立的配乐音量，并实时平滑地过渡到目标值。
+function volumeChange(event){
+ if(event.target.id!=='volume')return;
+ profile.volume=Number(event.target.value);
+ if(musicMix)musicMix.gain.setTargetAtTime(profile.volume/100,audio.currentTime,.04);
+ el('volumeText').textContent=profile.volume+'%';save();
+}
+
+'use strict';
+const labels=['左','右'];
+const board=document.getElementById('board');
+const pet=document.getElementById('pet');
+const fx=document.getElementById('fx');
+const popup=document.getElementById('popup');
+const dialog=document.getElementById('dialog');
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+const KEY='banban.shop.v2';
+const profile={done:[],stars:{},best:0,sound:true,music:false,volume:54,daily:'',last:1,coins:0,owned:[0],wear:0,days:0,record:{},stats:{},pat:0};
+let saved=true,audio,game=null,modal='',busy=false,serial=0,noteTimer,lastFocus;
+let onHome=true,paused=false,volBus,menuPage=0,petTimer;
+const home=document.getElementById('home');
+const trays=[document.getElementById('left'),document.getElementById('right')];
+const buttons=[document.getElementById('goL'),document.getElementById('goR')];
+// 按固定编号访问本页控件，所有标识均来自随包界面。
+function el(id){return document.getElementById(id)}
+// 日挑战按设备本地日期固定题目，跨午夜仍允许完成原先那一局。
+function dateKey(){
+ const now=new Date();
+ return String(now.getFullYear())+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
+}
+// 只写入本版本的本地数据，不存储用户身份、撤回栈和设备信息。
+function save(){
+ if(!saved)return;
+ try{localStorage.setItem(KEY,JSON.stringify(profile))}
+ catch{saved=false;console.warn('本次无法保存进度',{事件:'存档写入失败'})}
+}
+// 所有计数都必须是非负安全整数，避免错误本地记录影响奖励和页面渲染。
+function amount(v,limit=1e9){
+ return Number.isSafeInteger(v)&&v>=0&&v<=limit?v:0;
+}
+// 对本机统计使用白名单，跨天更新时独立重置每日记录，日界线以完成订单时为准。
+function cleanStats(s){
+ const data={};
+ for(const k of ['starts','moves','hints','undos','wins','misses','bags','earned','combo','rescues','perfect','retries','duration','tapTime','firstTaps','frenzy','gold'])data[k]=amount(s?.[k]);
+ return data;
+}
+// 本地旧版本只读继承一次，拒绝非预期字段；不更改旧存档以便随时回到原版。
+function restore(){
+ try{
+  const latest=localStorage.getItem(KEY);
+  const record=JSON.parse(latest||localStorage.getItem('banban.shop.v1'));
+  if(!record)return;
+  let unlocked=1;
+  while(unlocked<=levels.length && Array.isArray(record.done) && record.done.includes(unlocked))unlocked++;
+  for(let n=1;n<unlocked;n++){
+   profile.done.push(n);
+   profile.stars[n]=Math.max(1,amount(record.stars?.[n],3));
+  }
+  for(const k of ['best','days','coins','pat'])profile[k]=amount(record[k]);
+  for(const k of ['sound','music'])if(typeof record[k]==='boolean')profile[k]=record[k];
+  if(typeof record.daily==='string'&&/^\d{8}$/.test(record.daily))profile.daily=record.daily;
+  if(amount(record.last,Math.min(unlocked,levels.length)))profile.last=record.last;
+  if(Number.isInteger(record.volume)&&record.volume>=1&&record.volume<=100)profile.volume=record.volume;
+  if(Array.isArray(record.owned))for(let i=1;i<5;i++)if(record.owned.includes(i))profile.owned.push(i);
+  if(profile.owned.includes(record.wear))profile.wear=record.wear;
+  profile.stats=cleanStats(record.stats);
+  if(record.record?.day===dateKey())profile.record={...cleanStats(record.record),day:dateKey()};
+  if(!latest){
+   profile.coins=profile.done.length*12;
+   console.info('已继承本机旧版进度',{完成关卡:profile.done.length});
+  }
+ }catch{saved=false;console.warn('本次使用临时进度',{事件:'存档不可用'})}
+}
+// 根据按键和结果合成短音，不读取网络音频；设备禁止时静默继续。
+function tone(type){
+ if(!profile.sound||mutedByPage||document.hidden||!hasGesture||paused)return;
+ try{
+  soundContext();
+  if(!volBus){volBus=audio.createGain();volBus.connect(audio.destination)}
+  volBus.gain.setTargetAtTime(.77,audio.currentTime,.01);
+  const notes={take:[440,523],right:[523,659],bag:[698,880,1047],win:[523,659,784,1047,1318],lost:[392,330,262],undo:[588,440],tap:[780],warn:[240],combo:[784,1046,1318,1568],party:[698,880,1047,1397,1760],pet:[880,784,1047],gold:[1047,1318,1568]}[type]||[620];
+  for(let i=0;i<notes.length;i++){
+   const o=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime+i*(type==='win'?.104:.07);
+   o.type='sine';o.frequency.setValueAtTime(notes[i],t);
+   o.frequency.exponentialRampToValueAtTime(notes[i]*1.04,t+.05);
+   gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.085,t+.009);
+   gain.gain.exponentialRampToValueAtTime(.0001,t+.19);
+   o.connect(gain);gain.connect(volBus);o.start(t);o.stop(t+.2);
+  }
+ }catch{profile.sound=false;displaySound();console.warn('已切换为静音',{事件:'音效不可用'})}
+}
 // 以游戏自己的短编号生成食物图标，不接受外部标记。
 function icon(n){
  return '<svg aria-hidden="true" viewBox="-30 -30 60 60"><use href="#'+foods[n]+'"/></svg>';
 }
-// 初始化一局。无尽模式的下一张订单保留累计成绩，同局重试沿用相同种子。
+// 初始化一局。无尽模式续单时保留累计成绩，重玩普通及每日模式时维持题目不变。
 function start(mode='normal',no=1,seed=Math.floor(Math.random()*1e8),prior=0,day=dateKey()){
- cancelFx();dismiss();
+ if(mode==='normal'&&(no>profile.done.length+1||no>levels.length||no<1))return;
+ const retry=game&&game.mode===mode&&game.no===no&&game.status==='lost';
+ cancelFx();hideToast();dismiss();onHome=false;paused=false;home.hidden=true;board.hidden=false;board.inert=false;
  const order=createOrder(mode,no,day,seed);
- game={mode,no,seed,day,order,prior,sides:[order.l,order.r],i:0,bags:0,history:[],status:'play',used:0,hinted:0};
- if(mode==='normal'){profile.last=no;save()}
+ game={mode,no,seed,day,order,prior,sides:[order.l,order.r],i:0,bags:0,history:[],status:'play',used:0,hinted:0,
+  combo:0,chain:0,lastBag:-10,rescues:0,frenzy:0,bonus:0,gold:0,burst:0,tries:0,prize:0,earnedStars:0,firstTap:false,played:0,started:performance.now(),inTime:true};
+ countStat('starts');if(retry)countStat('retries');
+ if(mode==='normal')profile.last=no;
+ el('game').dataset.theme=mode==='normal'?Math.floor((no-1)/10):mode==='daily'?4:2;
  console.info('订单开始',{模式:mode,关卡:no,目标:order.goal});
- draw();
+ equip();draw();save();updateMusic();wake();
+ if(mode==='normal'&&[5,7,11].includes(no)&&!profile.done.includes(no))introduce(no);
 }
 // 取消尚未结束的移动反馈，切换页面或撤回后旧的异步回调不再结算。
 function cancelFx(){
  serial++;busy=false;fx.replaceChildren();clearTimeout(noteTimer);
  el('current').style.opacity=1;
- pet.classList.remove('eating','happy');
+ pet.classList.remove('eating','happy','panic','napping');
  for(const anim of pet.getAnimations())anim.cancel();
 }
 // 用独立左右曲线表现装入数量，头部倾向更重的一边。
@@ -579,12 +1265,16 @@ function draw(){
  el('count').textContent=bags+' / '+order.goal+' 袋';
  el('track').innerHTML='<i class="yes"></i>'.repeat(bags)+'<i></i>'.repeat(order.goal-bags);
  el('track').classList.toggle('many',order.goal>6);
+ el('track').classList.toggle('compact',mode!=='normal'||order.goal>8);
  el('progress').setAttribute('aria-label',el('title').textContent+'，已装 '+bags+' 袋，共 '+order.goal+' 袋，选择模式和关卡');
  el('current').innerHTML=n!==undefined?'<use href="#'+foods[n]+'"/>':'';
  el('next').innerHTML=next!==undefined?'<use href="#'+foods[next]+'"/>':'';
  el('bubble').style.visibility=next!==undefined?'visible':'hidden';
  el('bubble').setAttribute('aria-label',next!==undefined?'下一颗是'+names[foods[next]]:'没有下一颗');
  face(sides[0].length,sides[1].length);
+ el('streak').hidden=game.chain<2&&game.frenzy<1;
+ el('streak').textContent=game.frenzy?'狂欢 '+game.frenzy+' 步':game.chain+' 连击';
+ board.classList.toggle('party',game.frenzy>0);
  for(let d=0;d<2;d++){
   let cells='',desc='';
   const full=sides[d].length===4;
@@ -611,6 +1301,10 @@ function draw(){
  else if(mode==='normal'&&no===1&&i===1&&sides[0]==='')line='两颗花生都放右边，就能再装一袋';
  if(mode==='endless'&&active)line='累计 '+(prior+bags)+' 袋 · 纪录 '+profile.best+' 袋';
  if(active&&n===next&&mode==='normal'&&no===1&&i===3&&bags===2)line='三颗瓜子放同一边，马上就能下班';
+ if(active&&n==='5')line='彩虹糖能替任意一颗，优先配最多的同类';
+ if(active&&n==='6')line='冰莓先占一格，同侧装袋后解冻';
+ if(active&&n==='7')line='当瓜子用，装袋后通关多得 3 金币';
+ if(active&&order.l.includes('6')&&i===0)line='同侧先装一袋，冰莓就会化成草莓';
  game.tip=line;
  message('');
 }
@@ -630,20 +1324,33 @@ function clearMessage(){
 function hint(){
  if(busy||modal||game.mode==='endless'||game.status!=='play')return;
  const path=solve(game.order.q,...game.sides,game.i,game.order.goal-game.bags);
- game.hinted++;
+ game.hinted++;countStat('hints');save();
  tone('tap');
  if(!path){message('这一局面已经无解，撤回几步再试',4200);return}
  const d=Number(path[0]);
  buttons[d].classList.add('cue');
  message('这颗放'+labels[d]+'边，后面还有解！',3200);
 }
-// 角标切换和本地偏好使用同一个声音状态。
+// 首页、声音面板与游戏中可分开控制音效和音乐。文字标识确保静音时仍能看出状态。
 function displaySound(){
- el('sound').innerHTML='<svg><use href="#'+(profile.sound?'speaker':'silent')+'"/></svg><span>'+(profile.sound?'音效':'静音')+'</span>';
- el('sound').setAttribute('aria-pressed',String(profile.sound));
- el('sound').title=profile.sound?'关闭音效':'开启音效';
+ const audible=profile.sound,bgm=profile.music;
+ el('sound').innerHTML='<svg><use href="#'+(audible?'speaker':'silent')+'"/></svg><span>音效</span>';
+ el('sound').setAttribute('aria-pressed',String(audible));
+ el('sound').title=audible?'关闭操作音效（M）':'打开操作音效（M）';
+ for(const target of [el('musicHome'),el('bgm')]){
+  target.innerHTML='<svg><use href="#'+(bgm?'note':'mutedNote')+'"/></svg>'+(target.id==='bgm'?'<span>配乐</span>':'');
+  target.setAttribute('aria-pressed',String(bgm));
+  target.setAttribute('aria-label',bgm?'关闭配乐':'开启配乐');
+  target.title=bgm?'关闭配乐（B）':'开启配乐（B）';
+ }
+ for(const id of ['musicSwitch','effectSwitch']){
+  const node=el(id);
+  if(!node)continue;
+  const on=id==='musicSwitch'?bgm:audible;
+  node.setAttribute('aria-checked',String(on));
+  node.textContent=on?'开':'关';
+ }
 }
-
 // 采用浏览器动画时间线，用户开启减弱动态效果时跳过位移动画。
 function animate(node,frames,time,easing='ease-out'){
  if(reduced.matches||!node.animate)return null;
@@ -665,20 +1372,21 @@ function floatNode(node,x,y,frames,ms){
  effect.onfinish=recycle;effect.oncancel=recycle;
 }
 // 三颗食物从格子汇拢、星屑飞散，并让计数器跳动。
-function celebrate(d,old,food){
+function celebrate(d,old,move){
  const target=center(trays[d]),ui=center(el('progress'));
  const r=trays[d].clientWidth*.5;
  const cells=trays[d].children;
  for(let k=0;k<old.length;k++){
-  if(old[k]!==food)continue;
+  if(!move.eaten.includes(k))continue;
   const from=center(cells[k]),piece=document.createElement('span');
-  piece.className='fly';piece.style.width=(r*.43)+'px';piece.innerHTML=icon(food);
+  piece.className='fly';piece.style.width=(r*.43)+'px';piece.innerHTML=icon(old[k]);
   floatNode(piece,from.x,from.y,[
    {transform:'translate(-50%,-50%) scale(1.12)'},
    {transform:'translate(calc(-50% + '+(target.x-from.x)+'px),calc(-50% - '+(r*.5)+'px)) scale(.4)',opacity:0}
   ],325);
  }
- const pop=document.createElement('div');pop.className='pop';pop.textContent='+1 袋';
+ const pop=document.createElement('div');pop.className='pop';
+ pop.textContent=move.thaw?'解冻！':move.gold?'金瓜子！':move.rainbow?'彩虹配对':game.chain>1?game.chain+' 连击！':'+1 袋';
  floatNode(pop,target.x,target.y-r*.3,[
   {transform:'translate(-50%,0) scale(.5)',opacity:0},
   {transform:'translate(-50%,-125%) scale(1.12)',opacity:1,offset:.25},
@@ -692,8 +1400,9 @@ function celebrate(d,old,food){
   {transform:'translate(-50%,-170%) rotate(-15deg) scale(1.2)',offset:.34},
   {transform:'translate(calc(-50% + '+(ui.x-target.x)+'px),calc(-50% + '+(ui.y-target.y)+'px)) rotate(10deg) scale(.35)',opacity:.15}
  ],610);
- for(let k=0;k<13;k++){
-  const a=2*Math.PI*k/13,dist=r*(.44+Math.random()*.53);
+ const particles=game.frenzy?26:game.chain>1?19:13;
+ for(let k=0;k<particles;k++){
+  const a=2*Math.PI*k/particles,dist=r*(.44+Math.random()*.53);
   const dot=document.createElement('i');dot.className='dot';
   const size=r*(.06+Math.random()*.09);
   dot.style.cssText='width:'+size+'px;height:'+size+'px;border-radius:'+(k%2?'50%':'22%')+';background:'+['#ff6933','#fffbbd','#ffb400','#3bc89c'][k%4];
@@ -705,14 +1414,20 @@ function celebrate(d,old,food){
 }
 // 仅给首颗位移一个短输入锁。动作落定后允许立刻连续操作，关卡切换会使旧事件失效。
 function drop(d){
- if(modal||busy||game.status!=='play')return;
+ if(onHome||modal||busy||game.status!=='play')return;
  const {sides,order,i,mode}=game,food=order.q[i];
- const old=sides[d],side=place(old,food);
- if(side===null){tone('warn');message(labels[d]+'边满了，换一边试试');return}
- const cleared=side.length<old.length;
+ const old=sides[d],move=place(old,food);
+ if(!move){tone('warn');message(labels[d]+'边满了，换一边试试');return}
+ const {side,cleared}=move;
+ wake();
+ if(!game.firstTap){
+  game.firstTap=true;countStat('firstTaps');
+  countStat('tapTime',Math.round(game.played+performance.now()-game.started));
+ }
  const id=++serial;
  busy=true;
- if(mode!=='endless')game.history.push({sides:sides.slice(),i,bags:game.bags});
+ // 撤回要原子恢复连击、奖励和狂欢时间，不允许用同一颗金瓜子刷奖励。
+ if(mode!=='endless')game.history.push({sides:sides.slice(),i,bags:game.bags,combo:game.combo,chain:game.chain,lastBag:game.lastBag,bonus:game.bonus,frenzy:game.frenzy,gold:game.gold,burst:game.burst,rescues:game.rescues});
  const from=center(el('current')),to=center(trays[d].children[old.length]);
  const travel=document.createElement('div');travel.className='fly';travel.innerHTML=icon(food);
  const radius=trays[d].clientWidth*.31;
@@ -730,12 +1445,24 @@ function drop(d){
  // 输入锁期间允许暂停；已确认的这一步照常落定，结算界面待恢复后再显示。
  function land(){
   if(id!==serial)return;
-  game.i++;game.sides[d]=side;
+  const nearFull=sides[0].length+sides[1].length===7;
+  game.i++;game.sides[d]=side;countStat('moves');
+  const fever=game.frenzy>0;
+  if(fever)game.frenzy--;
   if(cleared){
-   game.bags++;celebrate(d,old+food,food);pet.classList.add('happy');
-   if(!modal)tone('bag');
+   game.bags++;game.chain=game.i-game.lastBag<=3?game.chain+1:1;
+   game.lastBag=game.i;game.combo=Math.max(game.chain,game.combo);
+   game.gold+=move.gold;
+   if(nearFull)game.rescues++;
+   game.bonus+=move.gold*3+(fever?3:0);
+   if(game.chain%3===0&&game.bags<order.goal){
+    game.burst++;game.frenzy=6;
+    if(!modal)toast('零食狂欢！接下来 6 步每袋多 3 金币');
+   }
+   celebrate(d,old+food,move);pet.classList.add('happy');
+   if(!modal)tone(game.chain%3===0?'party':move.gold?'gold':game.chain>1?'combo':'bag');
    if(mode==='endless'&&game.prior+game.bags>profile.best){profile.best=game.prior+game.bags;save()}
-  }
+  }else if(game.i-game.lastBag>=3)game.chain=0;
   pet.classList.remove('eating');el('current').style.opacity=1;
   // 必须等同类装袋并腾出空间再判断，最后一颗完成订单时优先判胜。
   if(game.bags===order.goal)game.status='won';
@@ -749,16 +1476,9 @@ function drop(d){
    if(cleared)setTimeout(endSmile,410);
    return;
   }
-  if(game.status==='won'){
-   if(mode==='normal'){
-    if(!profile.done.includes(game.no))profile.done.push(game.no);
-    profile.last=Math.min(levels.length,game.no+1);
-   }
-   if(mode==='daily')profile.daily=game.day;
-   save();
-  }
+  settle();
   console.info('订单结算',{模式:mode,关卡:game.no,结果:game.status,装袋:game.bags,提示:game.hinted,撤回:game.used});
-  setTimeout(finish,reduced.matches?20:cleared?765:465);
+  setTimeout(finish,reduced.matches?20:cleared?920:830);
  }
  // 连续放置时旧动作不能覆盖新表情。
  function endSmile(){if(id===serial)pet.classList.remove('happy')}
@@ -770,89 +1490,357 @@ function drop(d){
 function undo(){
  if(busy||game.mode==='endless'||!game.history.length||game.status==='won')return;
  if(modal&&modal!=='lost')return;
- cancelFx();dismiss();
+ cancelFx();hideToast();dismiss();
  const snapshot=game.history.pop();
  Object.assign(game,snapshot);game.status='play';game.used++;
+ countStat('undos');save();wake();setTimer(true);
  tone('undo');draw();message('撤回了一颗，再想想看');
 }
-// 所有弹层共用焦点与键盘管理，背景操作在弹层存在时暂停。
+// 弹层打开时暂停统计和背景交互，避免键盘穿透。暂停标志在子页打开时继续生效。
 function show(name,html,locked=false){
  if(!modal)lastFocus=document.activeElement;
- modal=name;board.inert=true;
+ hideToast();
+ setTimer(false);
+ modal=name;board.inert=true;home.inert=true;
  popup.hidden=false;popup.querySelector('.close').hidden=locked;
  dialog.innerHTML=html;
  popup.querySelector('.sheet').scrollTop=0;
- const toFocus=dialog.querySelector('.ok, .active')||dialog.querySelector('button:not(:disabled)');
+ const toFocus=dialog.querySelector('.active, .ok')||dialog.querySelector('button:not(:disabled)');
  if(toFocus)toFocus.focus({preventScroll:true});
 }
-// 关闭对话框并恢复原来的焦点，鼠标或方向键均可继续操作。
+// 退出所有弹层并恢复游戏计时。继续播放配乐前仍需核验玩家偏好和页面可见性。
 function dismiss(){
  if(!modal)return;
- modal='';popup.hidden=true;board.inert=false;dialog.replaceChildren();
+ modal='';popup.hidden=true;board.inert=false;home.inert=false;dialog.replaceChildren();paused=false;
  if(lastFocus&&lastFocus.isConnected&&!lastFocus.disabled)lastFocus.focus({preventScroll:true});
+ setTimer(true);updateMusic();wake();
 }
-// 结算不可直接关掉，确保看到当前结果后再开始下一局。
+// 从设置或关卡页返回暂停界面，结算后禁止空白退出。
 function resume(){
  if(!modal||modal==='won'||modal==='lost')return;
- dismiss();if(game.status!=='play')result();
+ if(paused&&modal!=='pause'){pause(true);return}
+ if(modal==='stats'){report();return}
+ if(!onHome&&game?.status!=='play'){result(false);return}
+ dismiss();
 }
 // 生成仅含固定操作名和本地文案的弹层按钮。
 function control(op,label,primary=false){
  return '<button class="'+(primary?'ok':'cream')+'" data-op="'+op+'">'+label+'</button>';
 }
-// 展示游戏模式和已经解锁的订单，所有数字均由本机记录推导。
-function menu(){
- let html='<h2 id="heading">半半的点心铺</h2><div class="modes"><button data-op="daily">每日挑战<small>'+(profile.daily===dateKey()?'今天已完成':'每天一份新订单')+'</small></button><button data-op="endless">无尽挑战<small>纪录 '+profile.best+' 袋</small></button></div>';
- html+='<div>经典闯关 · 已完成 '+profile.done.length+' / '+levels.length+'</div><div class="pages">';
- for(let k=1;k<=levels.length;k++){
+// 每页十关，选关、每日、无尽共享同一个入口，隐藏尚未解锁的关卡内容。
+function menu(page){
+ menuPage=Number.isInteger(page)?page:Math.floor(((game?.mode==='normal'?game.no:profile.last)-1)/10);
+ const begin=menuPage*10+1;
+ let html='<h2 id="heading">点心铺订单</h2><div class="modes"><button data-op="daily">每日挑战<small>'+(profile.daily===dateKey()?'今天已完成':'每天一份新订单')+'</small></button><button data-op="endless">无尽挑战<small>纪录 '+profile.best+' 袋</small></button></div>';
+ html+='<div class="chapter"><button data-op="previous" aria-label="上一章" '+(menuPage?'':'disabled')+'>‹</button>第 '+(menuPage+1)+' 章 · '+chapters[menuPage]+'<button data-op="after" aria-label="下一章" '+(menuPage===4?'disabled':'')+'>›</button></div><div class="pages">';
+ for(let k=begin;k<begin+10;k++){
   const locked=k>profile.done.length+1;
-  html+='<button data-op="level" data-num="'+k+'" class="'+(profile.done.includes(k)?'clear ':'')+(game.mode==='normal'&&game.no===k?'active':'')+'" title="'+levels[k-1]+'" aria-label="第'+k+'关，'+levels[k-1]+'" '+(locked?'disabled':'')+'>'+(locked?'<svg><use href="#lock"/></svg>':k)+'</button>';
+  html+='<button data-op="level" data-num="'+k+'" class="'+(profile.done.includes(k)?'clear ':'')+(k===(game?.mode==='normal'?game.no:profile.last)?'active':'')+'" title="'+levels[k-1]+'" aria-label="第'+k+'关，'+levels[k-1]+'" '+(locked?'disabled':'')+'>'+(locked?'<svg><use href="#lock"/></svg>':k+(profile.stars[k]?'<small>'+'★'.repeat(profile.stars[k])+'</small>':''))+'</button>';
  }
- html+='</div><p class="tiny">'+(saved?'进度保存在本机浏览器 · 选关会重新开局':'存储受限，本次进度仅保留至关闭页面')+'</p>';
- if(game.status==='play')html+=control('close','继续当前订单',true);
+ html+='</div><p class="tiny">已完成 '+profile.done.length+' / '+levels.length+' 关 · 共 '+starTotal()+' 颗星</p>';
+ if(!onHome&&game.status==='play')html+='<p class="tiny">选择其他订单会重新开局</p>'+control('close','返回当前订单',true);
+ html+=control('home','回到首页',onHome||game?.status!=='play');
  show('menu',html);
 }
-// 手绘示意与文字同时说明槽位、三消、失误和键盘操作。
+// 玩法说明同时列出特殊食物、失败条件以及新增独立音频快捷键。
 function help(){
  const guide=icon(0).repeat(3)+'<span> → </span><svg viewBox="-30 -30 60 60"><use href="#bag"/></svg>';
  show('help','<h2 id="heading">怎么装袋？</h2><div class="guide">'+guide+'</div>'+
- '<p class="rule">半半手里的是当前这颗，右上角预告下一颗。点下方按钮或格子，选一边塞进去。</p>'+
- '<p class="rule">左右脸各有 4 格。同一边凑齐 3 颗一样的就装袋，不用挨在一起。完成上方袋数就过关。</p>'+
- '<p class="rule">两边都满了，或食物用完还没完成目标，这一单就失败。经典和每日可以反复撤回、查看提示。无尽模式一局到底。</p>'+
- '<p class="tiny">电脑用 A / D 或 ← / → 选边，Z 撤回，H 提示，空格暂停或继续，M 切换音效。</p>'+control('close','知道啦',true));
+ '<p class="rule">把手里的食物放到左边或右边。每边 4 格，同侧 3 颗一样的就装袋，不用相邻。右上角预告下一颗。</p>'+
+ '<p class="rule">先完成目标袋数就过关。双侧都满了，或食物用完还没达标，这一单就失败。无尽挑战不能提示或撤回。</p>'+
+ '<div class="foodHelp">'+icon(5)+'<span>彩虹糖能补同类，优先配数量最多的那种。</span>'+icon(6)+'<span>冰莓先占一格，同侧装袋后变成草莓。</span>'+icon(7)+'<span>黄金瓜子当瓜子用，装袋过关多得 3 金币。</span></div>'+
+ '<p class="rule">每 3 步内再装一袋可续连击。每满 3 连击进入 6 步狂欢，每袋额外奖励 3 金币。慢慢想，不限时。</p>'+
+ '<p class="tiny">A / D 或方向键选边，Z 撤回，H 提示，空格暂停，M 切换音效，B 切换配乐。</p>'+control('close','知道啦',true));
 }
-// 暂停页只暂停游戏输入，不改变订单或进度。
-function pause(){
- if(modal||game.status!=='play')return;
+// 暂停同时静音并冻结计时，返回子菜单时保留暂停状态。
+function pause(back=false){
+ if(!game||onHome||(!back&&modal)||game.status!=='play')return;
+ paused=true;stopMusic();silenceEffects();
  const desc=game.mode==='normal'?'第 '+game.no+' 关 · '+levels[game.no-1]:game.mode==='daily'?'每日挑战':'无尽挑战 · 第 '+game.no+' 单';
- show('pause','<h2 id="heading">歇一小会儿</h2><p>'+desc+'</p>'+control('close','继续装袋',true)+'<div class="duo">'+control('again','重新开始')+control('menu','选择关卡')+'</div>'+control('help','玩法说明'));
+ show('pause','<h2 id="heading">歇一小会儿</h2><p>'+desc+'</p>'+control('close','继续装袋',true)+'<div class="duo">'+control('again','重新开始')+control('menu','选择关卡')+'</div><div class="duo">'+control('help','玩法说明')+control('settings','声音设置')+'</div>'+control('home','结束并回到首页'));
 }
-// 按模式显示结算，失败后仍能撤回造成死局的多步操作。
-function result(){
+// 按模式展示结算，回看时不重复发奖或重复播放提示音。
+function result(first=true){
  const {mode,no,bags,prior,status,order}=game;
  const win=status==='won',endless=mode==='endless',all=mode==='normal'&&no===levels.length;
- let title=win?(all?'准时下班啦！':endless?'下一单来啦！':mode==='daily'?'今日挑战完成！':'装袋成功！'):(game.i>=order.q.length?'还差一点点':'哎呀，塞满啦！');
+ const title=win?(all?'准时下班啦！':endless?'下一单来啦！':mode==='daily'?'今日挑战完成！':'装袋成功！'):(game.i>=order.q.length?'还差一点点':'哎呀，塞满啦！');
  let html='<h2 id="heading">'+title+'</h2>';
- if(win)html+='<svg class="mascot" viewBox="-300 -230 600 460"><use href="#laugh"/></svg>';
- html+='<div class="big">'+(endless?'累计 '+(prior+bags)+' 袋 · 纪录 '+profile.best+' 袋':'已装 '+bags+' / '+order.goal+' 袋')+'</div>';
  if(win){
-  html+='<p>'+(all?'25 关全完成，半半送你一朵小红花！':mode==='daily'?'明天再来看看新的订单吧。':endless?'下一单继续累计，失误就得从头再来。':game.hinted||game.used?'多试几次，找到办法啦！':'一次装好，漂亮！')+'</p>';
-  if(!endless)html+='<div class="label">'+(game.used||game.hinted?'撤回 '+game.used+' 次 · 提示 '+game.hinted+' 次':'独立完成 · 零撤回')+'</div>';
-  if(mode==='daily'||all)html+=control('menu','返回点心铺',true)+control('again','再玩一次');
-  else html+=control('next',endless?'继续接单':'第 '+(no+1)+' 关 · '+levels[no],true)+'<div class="duo">'+control('menu','选关')+control('again',endless?'从头挑战':'再玩一次')+'</div>';
+  html+='<svg class="mascot" viewBox="-310 -300 620 530"><use href="#laugh"/>'+hatArt(profile.wear)+'</svg>';
+  if(mode==='normal')html+='<div class="awardStars" aria-label="'+game.earnedStars+' 颗星">'+stars(game.earnedStars)+'</div>';
+  html+='<div class="big">'+(endless?'已装 '+(prior+bags)+' 袋':'装好 '+bags+' 袋')+' · +'+game.prize+' 金币</div>';
+  html+='<p>'+(all?'50 关全完成！皇冠也为你准备好了。':mode==='daily'?'明天再来看看新的订单吧。':endless?'下一单继续累计，失误就得从头再来。':game.hinted||game.used?'不看提示、不撤回就能拿到三星。':'一次装好，漂亮！')+'</p>';
+  html+='<span class="label">最高 '+game.combo+' 连击　·　极限救场 '+game.rescues+' 次</span>';
+  if(mode==='daily'||all)html+=control('home','返回点心铺',true)+control('again','再玩一次');
+  else html+=control('next',endless?'继续接单':'第 '+(no+1)+' 关 · '+levels[no],true)+'<div class="duo">'+control('home','回到首页')+control('again',endless?'从头挑战':'再玩一次')+'</div>';
  }else{
-  html+='<p>'+(game.i>=order.q.length?'零食发完了，同一种尽量放在同一边。':'左右脸都满了。试着给下一颗留个空位。')+'</p>';
+  html+='<div class="big">'+(endless?'累计 '+(prior+bags)+' 袋 · 纪录 '+profile.best+' 袋':'已装 '+bags+' / '+order.goal+' 袋')+'</div>';
+  html+='<p>'+(game.i>=order.q.length?'零食发完了。同一种尽量放在同一边。':'左右脸都满了。试着给下一颗留个空位。')+'</p>';
   if(!endless)html+=control('undo','撤回一步',true);
-  html+=control('again',endless?'再挑战一次':'重新开始',endless)+control('menu','返回点心铺');
+  html+=control('again',endless?'再挑战一次':'重新开始',endless)+control('home','返回点心铺');
  }
- show(status,html,true);tone(win?'win':'lost');
+ show(status,html,true);
+ if(first)tone(win?'win':'lost');
 }
-// 统一处理界面交互，键盘与点击使用同一套判定。
+
+'use strict';
+const clothes=[['经典半半',0],['小小厨师',35],['草莓店长',75],['深夜摸鱼',130],['金牌掌柜',230]];
+let toastTimer,patTimer;
+const sayings=['就再塞一颗！','别挠啦，痒！','瓜子要掉了！','你也来摸鱼呀？','左边还放得下！','今天准时下班！'];
+const dishIntro={
+ 5:['彩虹糖','它会替你补上一颗缺少的食物。优先凑同侧数量最多的那一种。','左边有两颗草莓，把彩虹糖塞过去试试。'],
+ 7:['黄金瓜子','和普通瓜子一起装袋，成功过关时每颗多得 3 金币。','金灿灿的瓜子来了，瞄一眼左边！'],
+ 11:['冰莓','它会先占用一个格子。等同一侧的其他食物装完一袋，冰块就会化成草莓。','先在左边凑齐三颗瓜子，帮它解冻。']
+};
+// 每日统计在本地午夜更新，所有汇总都留在当前浏览器，不产生网络请求。
+function today(){
+ const day=dateKey();
+ if(profile.record.day!==day)profile.record={...cleanStats(),day};
+ return profile.record;
+}
+// 当日与累计数据同步增加，操作次数与通关计数分开记录。
+function countStat(k,amountToAdd=1){
+ const record=today();
+ for(const row of [record,profile.stats])row[k]=(row[k]||0)+amountToAdd;
+}
+// 只统计活跃对局时间，不计首页、暂停、隐藏标签及对话框停留时间。
+function setTimer(active){
+ if(!game)return;
+ const shouldRun=active&&game.status==='play'&&!onHome&&!document.hidden&&!modal;
+ if(game.inTime&&!shouldRun){
+  const elapsed=Math.max(0,Math.round(performance.now()-game.started));
+  game.played+=elapsed;countStat('duration',elapsed);
+  game.inTime=false;
+ }else if(!game.inTime&&shouldRun){
+  game.started=performance.now();game.inTime=true;
+ }
+}
+// 只在成功装袋后统一发放奖励。撤销失败一步不会重复记录失败和发奖。
+function settle(){
+ setTimer(false);
+ if(game.status==='lost'){
+  if(!game.tries)countStat('misses');
+  game.tries++;spill();save();return;
+ }
+ const {mode,no,bags,combo,burst,used,hinted,day}=game;
+ const fresh=mode==='normal'&&!profile.done.includes(no);
+ game.earnedStars=1+Number(used===0)+Number(hinted===0);
+ game.prize=2*bags+game.bonus+(fresh?10:0);
+ if(mode==='normal'){
+  if(fresh)profile.done.push(no);
+  const original=profile.stars[no]||0;
+  profile.stars[no]=Math.max(original,game.earnedStars);
+  game.prize+=Math.max(0,game.earnedStars-original)*2;
+  profile.last=Math.min(levels.length,no+1);
+  if(no===levels.length&&!profile.owned.includes(4))profile.owned.push(4);
+ }else if(mode==='daily'&&profile.daily!==day){
+  profile.daily=day;game.prize+=30;profile.days++;
+ }
+ profile.coins+=game.prize;
+ countStat('wins');countStat('bags',bags);countStat('earned',game.prize);countStat('gold',game.gold);
+ countStat('rescues',game.rescues);countStat('frenzy',burst);
+ if(used===0&&hinted===0)countStat('perfect');
+ for(const row of [today(),profile.stats])row.combo=Math.max(row.combo,combo);
+ save();
+}
+// 展示当次的爆仓回弹，动画只读取袋中物品，不修改撤销用的库存。
+function spill(){
+ pet.classList.add('panic');
+ animate(pet,[{transform:'rotate(-4deg)'},{transform:'rotate(5deg) scale(1.08,.94)'},{transform:'rotate(-5deg)'},{transform:'scale(.93,1.04)'},{transform:'none'}],550);
+ const source=center(el('head')),r=trays[0].clientWidth;
+ for(let d=0;d<2;d++){
+  let k=0;
+  for(const f of game.sides[d]){
+   const piece=document.createElement('div'),dir=d?1:-1;
+   piece.className='fly';piece.style.width=r*.21+'px';piece.innerHTML=icon(f);
+   const dx=dir*r*(.31+.155*k),dy=r*(.51+.14*k);
+   floatNode(piece,source.x+dir*.29*r,source.y+r*.14,[
+    {transform:'scale(.45)',opacity:0},
+    {transform:'translate('+dx*.65+'px,'+(-r*(.31+.19*k))+'px) rotate('+(dir*152)+'deg)',opacity:1,offset:.39},
+    {transform:'translate('+dx+'px,'+dy+'px) rotate('+(dir*311)+'deg)',opacity:0}
+   ],685);
+   k++;
+  }
+ }
+}
+// 将通关星数按每关最高纪录累计，重玩同关不会多记星星。
+function starTotal(){return Object.values(profile.stars).reduce(sumStars,0)}
+// 累加经过校验的本地星级。
+function sumStars(sum,n){return sum+n}
+// 三个槽位保持固定位置，未拿到的星星用暗色表示。
+function stars(n){
+ let html='';
+ for(let i=1;i<=3;i++)html+='<svg class="'+(i<=n?'lit':'unlit')+'" viewBox="-31 -31 62 62"><use href="#starArt"/></svg>';
+ return html;
+}
+// 显示短时非阻塞状态；为配乐与连击使用相同的提示位置。
+function toast(text){
+ clearTimeout(toastTimer);const box=el('toast');
+ box.textContent=text;box.hidden=false;toastTimer=setTimeout(hideToast,1850);
+}
+// 页面切换时清理短时反馈，避免悬挂在新关上。
+function hideToast(){el('toast').hidden=true}
+// 给原画添加选定头饰，角色的青瓜子发夹仍保留为固定标志。
+function hatArt(id){return id?'<use href="#hat'+id+'"/>':''}
+// 首页、关卡与结算页根据同一穿戴记录同步形象。
+function equip(){
+ el('homeHat').innerHTML=hatArt(profile.wear);
+ el('hat').innerHTML=hatArt(profile.wear);
+ document.getElementById('game').classList.toggle('dressed',profile.wear!==0);
+}
+// 首页只取本机进度。页内切换不保留上一局的动画、撤回记录和输入锁。
+function lobby(){
+ setTimer(false);cancelFx();game=null;onHome=true;dismiss();
+ home.hidden=false;board.hidden=true;board.inert=true;home.inert=false;paused=false;
+ el('game').dataset.theme='home';
+ el('money').textContent=profile.coins;
+ el('dailyHint').textContent=profile.daily===dateKey()?'今日已完成':'每天一单';
+ el('record').textContent='纪录 '+profile.best+' 袋';
+ el('play').querySelector('span').textContent=profile.done.length?'继续营业':'开始营业';
+ el('continueAt').textContent='第 '+profile.last+' 关';
+ el('hello').textContent=profile.done.length?'回来啦，小掌柜！':'就再塞一颗！';
+ hideToast();equip();displaySound();wake();updateMusic();
+}
+// 第一次碰到特殊食物时用原画说明，避免只看色彩无法理解规则。
+function introduce(n){
+ const [label,desc,example]=dishIntro[n];
+ show('intro','<h2 id="heading">'+label+'登场</h2><div class="samples">'+icon(n===5?5:n===7?7:6)+'</div><p>'+desc+'</p><p class="tiny">'+example+'</p>'+control('close','我来试试',true));
+}
+// 无任务时会打盹；任意操作重新计时，帮助和暂停画面不触发。
+function wake(){
+ clearTimeout(petTimer);clearTimeout(patTimer);
+ el('greet').classList.remove('napping','tickle');pet.classList.remove('napping','tickle');
+ if(onHome)el('hello').textContent='就再塞一颗！';
+ if(!modal&&!document.hidden)petTimer=setTimeout(nap,17000);
+}
+// 空闲进入闭眼动画，不改变手中食物或影响关卡。
+function nap(){
+ if(modal||document.hidden||busy)return;
+ (onHome?el('greet'):pet).classList.add('napping');
+ if(onHome)el('hello').textContent='呼……呼……';
+}
+// 抚摸仓鼠时短暂回弹，页面切换或连续点击只保留最近一次反馈。
+function pat(){
+ if(busy||modal||(!onHome&&game?.status!=='play'))return;
+ wake();
+ const node=onHome?el('greet'):pet;
+ node.classList.add('tickle');
+ profile.pat++;save();
+ const words=sayings[profile.pat%sayings.length];
+ if(onHome)el('hello').textContent=words;
+ else message(words,1350);
+ animate(node,[{transform:'scale(1)'},{transform:'scale(1.06,.91)'},{transform:'translateY(-3%) scale(.96,1.05)'},{transform:'scale(1)'}],420);
+ tone('pet');patTimer=setTimeout(wake,1550);
+}
+// 每套装扮都用同一角色模板试穿，以便购买前预览。价格只消耗关内金币。
+function wardrobe(){
+ let cards='';
+ for(let i=0;i<clothes.length;i++){
+  const [label,cost]=clothes[i],owned=profile.owned.includes(i);
+  const status=profile.wear===i?'穿戴中':owned?'穿上':cost+' 金币';
+  cards+='<button class="costume '+(profile.wear===i?'wearing':'')+'" data-op="wear" data-num="'+i+'" aria-label="'+label+'，'+status+'"><svg viewBox="-262 -305 524 485"><use href="#body"/><use href="#base"/><use href="#cheekBase"/><use href="#eye" x="-76" y="-28"/><use href="#eye" x="76" y="-28"/><use href="#blush" x="-137" y="22"/><use href="#blush" x="137" y="22"/><use href="#muzzle" y="22"/><use href="#hands"/>'+hatArt(i)+'</svg>'+label+'<small>'+status+'</small></button>';
+ }
+ show('wardrobe','<h2 id="heading">半半的衣橱</h2><div class="label">钱包里有 '+profile.coins+' 金币</div><div class="clothes">'+cards+'</div><p class="tiny">装袋过关赚金币，通关 50 关还可免费领取皇冠。</p>'+control('close','换好啦',true));
+}
+// 未购买的装扮必须先确认，余额不足时不改变钱包。
+function wear(i,confirmed=false){
+ const [label,cost]=clothes[i];
+ if(!profile.owned.includes(i)){
+  if(profile.coins<cost){toast('还差 '+(cost-profile.coins)+' 金币，先去装袋吧');return}
+  if(!confirmed){
+   show('buy','<h2 id="heading">解锁装扮</h2><p>花 '+cost+' 金币换上「'+label+'」？</p><p class="tiny">来自游戏内的金币，换好后还剩 '+(profile.coins-cost)+' 枚。</p>'+control('buy'+i,'确认换装',true)+control('wardrobe','再看看'));
+   return;
+  }
+  profile.coins-=cost;profile.owned.push(i);
+  console.info('解锁新装扮',{名称:label,金币:cost});
+ }
+ profile.wear=i;save();equip();tone('tap');el('money').textContent=profile.coins;wardrobe();
+}
+// 本地成就均有明确的数据条件，不伪造其他玩家进度。
+function album(){
+ const s=profile.stats;
+ const badges=[
+  ['第一天开张',profile.done.length,1,'完成经典关卡'],
+  ['半半的朋友',profile.pat,10,'摸摸半半'],
+  ['零食狂欢',s.combo,3,'单局连击'],
+  ['绝处逢生',s.rescues,3,'成功救场'],
+  ['完美仓管',s.perfect,10,'独立完成订单'],
+  ['金瓜子收藏家',s.gold,10,'装袋黄金瓜子'],
+  ['天天见',profile.days,3,'完成每日挑战'],
+  ['满星掌柜',starTotal(),150,'累计星星']
+ ];
+ let list='';
+ for(const [title,now,goal,what] of badges){
+  const ok=now>=goal;
+  list+='<div class="badge '+(ok?'unlocked':'')+'"><svg viewBox="-31 -31 62 62"><use href="#starArt"/></svg><span>'+title+'<small>'+what+'</small></span><b>'+(ok?'达成':now+' / '+goal)+'</b></div>';
+ }
+ show('album','<h2 id="heading">我的成就</h2>'+list+control('close','收好啦',true));
+}
+// 日报按当天已完成订单统计，避免将失败的尝试或撤回记录变成可重复收益。
+function report(){
+ const s=today(),d=s.day;
+ let badge=s.wins===0?'今日准备营业':s.combo>=5?'连击大明星':s.rescues>0?'救场小能手':s.wins>=3?'金牌仓管':'点心小掌柜';
+ const date=d.slice(0,4)+' 年 '+Number(d.slice(4,6))+' 月 '+Number(d.slice(-2))+' 日';
+ const rows=[['成功订单',s.wins+' 单'],['装袋零食',s.bags+' 袋'],['最高连击',s.combo+' 连击'],['极限救场',s.rescues+' 次'],['触发狂欢',s.frenzy+' 次'],['今日收获',s.earned+' 金币']];
+ let html='<h2 id="heading">半半的打工日报</h2><p class="tiny">'+date+'</p><span class="label">'+badge+'</span><div class="ticket">';
+ for(const [label,value] of rows)html+='<div><span>'+label+'</span><b>'+value+'</b></div>';
+ show('report',html+'</div><p class="tiny">只统计今天成功交付的订单</p>'+control('stats','查看本机统计')+control('close','收工啦',true));
+}
+// 只展示本机真实统计，避免将独立设备误读为平台用户的留存率。
+function stats(){
+ const s=profile.stats;
+ const rows=[['开始订单',s.starts],['完成订单',s.wins],['发生失败的订单',s.misses],['有效放置',s.moves],['使用提示',s.hints],['撤回食物',s.undos],['累计装袋',s.bags],['无辅助完成',s.perfect],['首次落子平均用时',s.firstTaps?(s.tapTime/1000/s.firstTaps).toFixed(1)+' 秒':'暂无'],['游戏时长',Math.floor(s.duration/60000)+' 分 '+Math.floor(s.duration%60000/1000)+' 秒']];
+ let html='<h2 id="heading">本机统计</h2><div class="ticket">';
+ for(const [label,value] of rows)html+='<div><span>'+label+'</span><b>'+value+'</b></div>';
+ show('stats',html+'</div><p class="tiny">仅统计这台设备上的新版游戏。失败后撤回通关的订单同时计入失败与完成。数据不上传。</p>'+control('close','返回日报',true));
+}
+
+// 音乐、操作音效分开设置，音量滑块只影响配乐，暂停期间调整偏好不会恢复播放。
+function settings(){
+ const volume=profile.volume;
+ show('settings','<h2 id="heading">声音设置</h2><div class="soundBlock">'+
+ '<div><span>背景音乐<small>《半半的午后》</small></span><button id="musicSwitch" role="switch" aria-label="背景音乐" data-op="music"></button></div>'+
+ '<label for="volume">配乐音量 <b id="volumeText">'+volume+'%</b></label><input id="volume" type="range" min="1" max="100" value="'+volume+'">'+
+ '<div><span>操作音效<small>装袋、落子与通关声</small></span><button role="switch" id="effectSwitch" aria-label="操作音效" data-op="effects"></button></div></div>'+
+ '<p class="tiny">'+(paused?'游戏已暂停，继续时按设置播放。':'配乐默认关闭，打开后在本机循环播放。')+'</p>'+
+ '<p class="tiny">'+(saved?'设置与进度保存在本机浏览器。':'当前浏览器无法保存，关闭页面后进度会丢失。')+'</p>'+
+ control('close','完成',true));
+ displaySound();
+}
+// 音量滑落可避免切后台、关闭音效和暂停时有未完的提示音漏出。
+function silenceEffects(){
+ if(volBus&&audio){volBus.gain.cancelScheduledValues(audio.currentTime);volBus.gain.setTargetAtTime(0,audio.currentTime,.012)}
+}
+// 切换游戏短音偏好，不影响持续播放的背景音乐。
+function sound(){
+ profile.sound=!profile.sound;displaySound();
+ if(profile.sound)tone('tap');else silenceEffects();
+ save();
+}
+// 点击分发与结算校验集中处理，避免快速点击跨页触发下一步。
 function route(op,node){
  if(op==='close'){resume();return}
+ if(op==='home'){lobby();return}
+ if(op==='pat'){pat();return}
  if(op==='menu'){menu();return}
+ if(op==='previous'){menu(Math.max(0,menuPage-1));return}
+ if(op==='after'){menu(Math.min(4,menuPage+1));return}
  if(op==='help'){help();return}
  if(op==='undo'){undo();return}
+ if(op==='settings'){settings();return}
+ if(op==='music'){
+  music();
+  if(!modal)toast(profile.music?'配乐已开启 · 半半的午后':'配乐已关闭');
+  return;
+ }
+ if(op==='effects'){sound();return}
+ if(op==='wardrobe'){wardrobe();return}
+ if(op==='album'){album();return}
+ if(op==='wear'){wear(Number(node.dataset.num));return}
+ if(/^buy[1-4]$/.test(op)){wear(Number(op.slice(-1)),true);return}
+ if(op==='report'){report();return}
+ if(op==='stats'){stats();return}
+ if(op==='play'){start('normal',profile.last);return}
  if(op==='daily'||op==='endless'){start(op);return}
  if(op==='level'){start('normal',Number(node.dataset.num));return}
  if(op==='again'){
@@ -864,15 +1852,13 @@ function route(op,node){
   start(game.mode,game.no+1,game.seed,game.mode==='endless'?game.prior+game.bags:0);
  }
 }
-// 切换音效时立即保存选择，仅在打开时播放提示音。
-function sound(){
- profile.sound=!profile.sound;displaySound();tone('tap');save();
-}
-// 主面板采用点击事件，避免触摸后的合成鼠标事件重复放置。
+// 使用原生点击合并触摸与鼠标事件，非活动面板不会响应用户操作。
 function click(event){
  const node=event.target.closest('button');
  if(!node||node.disabled)return;
- if(modal){if(node.dataset.op)route(node.dataset.op,node);return}
+ if(modal&&!popup.contains(node))return;
+ if(node.dataset.op){route(node.dataset.op,node);return}
+ if(modal||onHome)return;
  if(node.id==='goL'||node.id==='left'){drop(0);return}
  if(node.id==='goR'||node.id==='right'){drop(1);return}
  if(node.id==='sound'){sound();return}
@@ -882,15 +1868,21 @@ function click(event){
  if(node.id==='menu'||node.id==='progress'){menu();return}
  if(node.id==='help')help();
 }
-// 屏蔽长按连发和页面滚动，弹层内保留原生按钮的回车和空格行为。
+// 快捷键不抢占原生音量滑块，暂停状态仅允许恢复、切换声音和弹层操作。
 function keys(event){
- if(event.altKey||event.ctrlKey||event.metaKey||event.isComposing)return;
+ if(event.altKey||event.ctrlKey||event.metaKey||event.isComposing||event.target?.tagName==='INPUT')return;
  const key=event.key.toLowerCase();
  if(event.repeat){if(key===' ')event.preventDefault();return}
- if(key==='escape'){event.preventDefault();if(modal)resume();else pause();return}
+ if(key==='escape'){event.preventDefault();if(modal)resume();else if(!onHome)pause();return}
+ if(key==='b'){music();if(!modal)toast(profile.music?'已开启配乐':'已关闭配乐');return}
+ if(key==='m'){sound();if(!modal)toast(profile.sound?'已开启音效':'已关闭音效');return}
  if(modal){
   if(key===' '&&modal==='pause'){event.preventDefault();resume()}
   if(key==='z'&&modal==='lost'){event.preventDefault();undo()}
+  return;
+ }
+ if(onHome){
+  if((key==='enter'||key===' ')&&!event.target.closest('button')){event.preventDefault();start('normal',profile.last)}
   return;
  }
  if(key===' '){event.preventDefault();pause();return}
@@ -898,17 +1890,25 @@ function keys(event){
  else if(key==='arrowright'||key==='d'){event.preventDefault();drop(1)}
  else if(key==='z')undo();
  else if(key==='h')hint();
- else if(key==='m')sound();
 }
-// 离开窗口后暂停已开始的订单，初次预览保持无弹窗。
-function away(){if(game&&game.status==='play'&&(busy||game.i>0))pause()}
-// 移动端可能只派发可见性事件，不触发失焦。
-function visibility(){if(document.hidden)away()}
-restore();displaySound();start('normal',profile.last);
+// 切后台保留偏好和播放进度。没有用户新手势时不主动恢复背景音乐。
+function away(){
+ mutedByPage=true;stopMusic();silenceEffects();setTimer(false);clearTimeout(petTimer);
+ if(game?.status==='play'&&!onHome&&!modal)pause();
+ save();
+}
+// 部分移动端只派发页面可见性事件。
+function visibility(){if(document.hidden)away();else if(!modal)wake()}
+restore();profile.stats=cleanStats(profile.stats);today();lobby();save();
+document.addEventListener('pointerdown',gesture,true);
 document.addEventListener('click',click);
+document.addEventListener('keydown',gesture,true);
 document.addEventListener('keydown',keys);
+document.addEventListener('input',volumeChange);
 window.addEventListener('blur',away);
+window.addEventListener('pagehide',away);
 document.addEventListener('visibilitychange',visibility);
+
 </script>
 </body>
 </html>
