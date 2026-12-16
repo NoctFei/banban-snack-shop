@@ -1,0 +1,27 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:light;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-synthesis:weight;--ink:#163e3d;--paper:#fff8e5;--pine:#166453;--warm:#df763d;--edge:#6a4930}
+body{margin:0;color:var(--ink);overscroll-behavior:none}
+button,a{font:inherit;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none;color:inherit;text-decoration:none}
+button{background:none;border:none;padding:0}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid #ffc240;outline-offset:4px}
+[hidden]{display:none!important}
+.park-icon{width:1.48em;height:1.48em;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;overflow:visible}
+.p-button,.p-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:6px;color:var(--ink);background:var(--paper);box-shadow:0 3px 0 #d5bd90,0 5px 11px #19373126,inset 0 1.5px 0 #fffdf6;font-size:14px;border-radius:999px;font-weight:800;letter-spacing:.04em;position:relative}
+.p-button{width:44px;height:44px}
+.p-link{padding:0 16px}
+.p-button:active,.p-link:active{translate:0 2px;box-shadow:0 1px 0 #d5bd90,0 4px 11px #19373126}
+.p-button[data-audio=music][aria-pressed=false]:after{content:"";position:absolute;top:24%;left:48%;border-radius:4px;width:2.4px;height:53%;background:#a6432b;transform:rotate(-40deg);box-shadow:0 0 0 1.5px var(--paper)}
+.p-button[data-audio=fx][aria-pressed=false]{color:#a6432b}
+.p-actions{display:flex;gap:10px;align-items:center}
+.p-green{background:#176453;color:#fff8e6;box-shadow:0 3px 0 #0c4438,0 6px 15px #1c3c3633,inset 0 2px 0 #ffffff35}
+.p-green:active{box-shadow:0 1px 0 #0c4438}
+.p-dialog{color:var(--ink);font:inherit;width:min(380px,92vw);max-height:88vh;max-height:88dvh;overflow:auto;border:0;border-radius:24px;background:var(--paper);padding:24px 22px;box-shadow:0 6px 0 #b7996d,0 14px 60px #102d4073;overscroll-behavior:contain}
+.p-dialog::backdrop{background:#09272070;backdrop-filter:blur(4px)}
+.p-dialog h2,.p-dialog p{margin:0}
+.p-dialog h2{font-size:22px;letter-spacing:.04em}
+.p-dialog p{font-size:14px;line-height:1.65;color:#5b5a42}
+.p-row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.p-row .p-button{background:#efe2c5;box-shadow:none}
+@media(max-height:460px){.p-dialog{max-height:94dvh;padding:14px 18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:0s!important;transition:none!important;scroll-behavior:auto!important}}

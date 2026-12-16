@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#64ccce">
+<meta name="description" content="上车装货，试试能不能扛住第六件后的急刹。或者去点心铺帮仓鼠半半上一回夜班。">
+<meta name="referrer" content="no-referrer">
+<title>半半游乐场 · 海岛营业中</title>
+<link rel="icon" href="art/banban.png">
+<link rel="stylesheet" href="park.css">
+<style>
+body{background:#59c2ce;overflow:hidden}
+#park{width:100vw;height:100vh;height:100dvh;min-height:255px;position:relative;isolation:isolate;overflow:hidden}
+#shore{position:absolute;inset:0;overflow:hidden;z-index:0;--u:min(7.7vw,4.04vh)}
+#world{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(23.4 * var(--u));height:calc(31.2 * var(--u));pointer-events:none}
+#world img{width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+#shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#154f642e,transparent 20%,transparent 79%,#19697c1f);box-shadow:inset 0 0 65px #19627c1a}
+#logo{margin:0;position:absolute;top:max(calc(env(safe-area-inset-top) + 21px),4.2%);left:50%;transform:translateX(-50%) rotate(-3deg);color:#fff7d8;white-space:nowrap;text-align:center;pointer-events:none;z-index:2;filter:drop-shadow(0 4px 0 #0d5c56) drop-shadow(0 7px 8px #194f573b);font-weight:1000;line-height:1;letter-spacing:.035em;font-size:clamp(25px,min(8.2vw,4.12dvh),55px);-webkit-text-stroke:.12em #195b50;paint-order:stroke fill}
+#logo span{display:inline-block;color:#ffce62;transform:rotate(-4deg)}
+#logo:before,#logo:after{content:"";position:absolute;top:18%;width:.31em;height:.43em;background:#ffe2a0;clip-path:polygon(50% 0,68% 34%,100% 50%,66% 63%,50% 100%,31% 66%,0 50%,32% 35%)}
+#logo:before{left:-.51em}
+#logo:after{right:-.44em;top:27%}
+#top{position:absolute;top:max(16px,calc(env(safe-area-inset-top) + 12px));left:max(15px,env(safe-area-inset-left));right:max(15px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:flex-start;z-index:3;pointer-events:none}
+#top>*{pointer-events:auto}
+#passport{position:relative;display:grid;justify-items:center;align-content:center;background:#fff6dc;color:#225247;width:55px;min-height:57px;border-radius:19px;box-shadow:0 3px #e7bb7c,0 7px 14px #144f533d,inset 0 2px #fff;font-size:11px;font-weight:800;padding-top:2px;gap:2px}
+#passport .park-icon{width:25px;height:25px;color:#a75332;transform:rotate(-8deg)}
+#passport:active{translate:0 2px}
+#passport i{font:800 10px/18px Arial,sans-serif;position:absolute;right:-6px;top:-5px;background:#c9522d;color:white;min-width:24px;padding-inline:4px;border-radius:12px}
+#top .p-actions{flex-direction:column;gap:11px}
+.dest{position:absolute;z-index:2;display:flex;justify-content:center;align-items:flex-end;left:calc(50% + var(--x)*var(--u));top:calc(50% + var(--y)*var(--u));transform:translate(-50%,-100%);width:max-content;min-width:calc(4.25 * var(--u));height:calc(5.42*var(--u));outline-offset:3px;border-radius:24px}
+.dest:before{content:"";position:absolute;inset:-.7em -.45em 25%;border-radius:32%}
+#cafe{--x:-2.41;--y:-2.46}
+#night{--x:2.37;--y:3.04}
+#cargo{--x:-1.55;--y:9.39}
+.tag{position:relative;display:flex;align-items:center;gap:.24em;padding:.57em .72em .58em .93em;color:#234a3e;background:linear-gradient(#fffbed,#fff3d7);border:1px solid #fffbec;border-radius:4em;box-shadow:0 .22em 0 #d9b47a,0 .46em .91em #45351a3e;font-size:clamp(14px,min(4.12vw,2.34dvh),21px);font-weight:850;white-space:nowrap;transition:translate .2s ease}
+.tag:before{content:"";width:1.01em;height:.61em;background:#fffbed;position:absolute;bottom:98%;left:calc(50% - .51em);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.tag .park-icon{height:1.04em;width:1.04em;stroke-width:2.6}
+.tag dd,.tag dt{margin:0}
+.tag dt{font-size:1em;line-height:1.24;letter-spacing:.04em}
+.tag dd{font-size:clamp(10.5px,.69em,14px);line-height:1.34;text-align:center;color:#76573b;font-weight:600;margin-top:.16em}
+.tag dl{margin:0}
+#night .tag{color:#233e5a}
+#cargo .tag{background:linear-gradient(#ffe598,#ffca68);border-color:#fff3b6;box-shadow:0 .22em 0 #c97f38,0 .46em .91em #45351a3e;color:#5f3419}
+#cargo .tag:before{background:#ffe799}
+#cargo .tag dd{color:#764523}
+.dest:active .tag{translate:0 .21em}
+@media(hover:hover){.dest:hover .tag{translate:0 -.41em}.p-link:hover,.p-button:hover,#passport:hover{filter:brightness(1.045)}}
+.seal{height:1.46em;width:1.46em;border-radius:50%;border:2px solid #edfbcd;background:#1b7c61;color:white;display:grid;place-items:center;position:absolute;top:-.25em;right:-.52em;transform:rotate(8deg);box-shadow:0 2px 3px #17372836}
+.seal .park-icon{stroke-width:3.5}
+#hint{margin:0;position:absolute;bottom:max(calc(18px + env(safe-area-inset-bottom)),3.7%);left:50%;transform:translateX(-50%);font-size:clamp(12px,1.65dvh,16px);font-weight:650;line-height:1.5;background:#105254bd;border:1px solid #dbfff03d;box-shadow:0 4px 18px #185b5f21;color:#fffdf1;letter-spacing:.08em;padding:.52em 1.28em;border-radius:40px;white-space:nowrap;z-index:1;pointer-events:none}
+#spark{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#spark i{position:absolute;width:12px;height:12px;background:#f8fff3;clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%);animation:glimmer 3s ease-in-out infinite;opacity:0}
+@keyframes glimmer{0%,55%,100%{opacity:0;transform:scale(.38)}78%{opacity:.95;transform:scale(1.05)}}
+#book h2{line-height:1.25}
+#book .p-row{margin-bottom:10px}
+#book nav{margin:17px 0;display:grid;gap:9px}
+#book nav a{display:flex;align-items:center;padding:12px 10px;gap:12px;background:#f2e7cb;border-radius:14px}
+#book nav a:active{filter:brightness(.95)}
+#book nav i{display:grid;place-items:center;color:#817359;border:1.8px dashed currentColor;width:43px;aspect-ratio:1;border-radius:50%;transform:rotate(-8deg);font-size:14px;font-style:normal;font-weight:800;flex:none}
+#book nav a.got i{color:#ac4e2b;border:3px double currentColor;font-size:13px}
+#book nav small{display:block;color:#705637;font-size:12px;margin-top:3px}
+#book nav [data-icon]{margin-left:auto}
+#book nav .park-icon{width:17px}
+#book .note{font-size:12px;line-height:1.55}
+#book .p-green{width:100%;margin-top:15px}
+@media(min-aspect-ratio:21/20){
+ #world{width:calc(39*var(--u));height:calc(21*var(--u))}
+ #shore{--u:min(4.02vw,5.91vh)}
+ #cafe{--x:-7.23;--y:1.53}
+ #night{--x:7.2;--y:1.37}
+ #cargo{--x:.05;--y:6.6}
+ #logo{font-size:clamp(28px,min(5.3vw,6.6dvh),64px);top:max(calc(16px + env(safe-area-inset-top)),4.9%)}
+ #top{top:max(20px,env(safe-area-inset-top));left:max(3vw,env(safe-area-inset-left));right:max(3vw,env(safe-area-inset-right))}
+ #top .p-actions{flex-direction:row;gap:12px}
+ .tag{font-size:clamp(14px,min(2.14vw,2.9dvh),22px)}
+ #hint{display:none}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #top{top:10px}
+ #logo{top:12px;font-size:clamp(21px,6.5dvh,31px)}
+ #passport{min-height:46px;width:49px;border-radius:15px}
+ #passport .park-icon{height:21px}
+ .tag{font-size:13px;padding:.68em .69em .67em .8em}
+ .tag dd{display:none}
+ .dest{min-width:0;min-height:79px}
+ #cargo{--y:6.99}
+}
+@media(max-height:590px) and (orientation:portrait){#hint{bottom:10px;font-size:11px}#top .p-actions{gap:8px}#logo{font-size:24px}}
+@media(max-aspect-ratio:21/20) and (min-aspect-ratio:4/5){
+ #logo{top:2.5%;font-size:min(4.3dvh,5.2vw)}
+ #hint{bottom:2.5%}
+}
+@media(min-aspect-ratio:12/5){
+ #world{mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent)}
+}
+</style>
+</head>
+<body>
+<main id="park" aria-label="半半游乐场地图">
+ <section id="shore" aria-label="点建筑进入游戏">
+  <picture id="world"><source media="(min-aspect-ratio:21/20)" srcset="art/coast.webp"><img src="art/island.webp" alt="草莓小铺、海边摩天轮、深夜点心铺和装货码头，沿木桥相连" fetchpriority="high"></picture>
+  <div id="shade"></div><div id="spark" aria-hidden="true"></div>
+  <a class="dest" id="cafe" href="../index.html"><div class="tag"><dl><dt>再塞一颗</dt><dd>经典 · 50 关</dd></dl><span data-icon="next"></span><i class="seal" data-icon="tick" hidden></i></div></a>
+  <a class="dest" id="night" href="night/index.html"><div class="tag"><dl><dt>深夜点心铺</dt><dd>解谜 · 3 单</dd></dl><span data-icon="next"></span><i class="seal" data-icon="tick" hidden></i></div></a>
+  <a class="dest" id="cargo" href="cargo/index.html"><div class="tag"><dl><dt>半半别掉下去</dt><dd>装到 6 件，扛住急刹</dd></dl><span data-icon="next"></span><i class="seal" data-icon="tick" hidden></i></div></a>
+ </section>
+ <h1 id="logo"><span>半半</span>游乐场</h1>
+ <nav id="top" aria-label="游园工具">
+  <button id="passport" aria-label="查看集章册" aria-haspopup="dialog"><span data-icon="book"></span>集章册<i>0/3</i></button>
+  <div class="p-actions">
+   <button class="p-button" data-audio="music" aria-label="开启配乐"></button>
+   <button class="p-button" data-audio="fx" aria-label="关闭音效"></button>
+  </div>
+ </nav>
+ <p id="hint">点一座建筑，开玩</p>
+</main>
+<dialog id="book" class="p-dialog" aria-labelledby="album">
+ <div class="p-row"><h2 id="album">半半的集章册</h2><button class="p-button" data-icon="close" aria-label="关闭"></button></div>
+ <p id="book-note"></p>
+ <nav aria-label="集章项目">
+  <a href="../index.html"><i></i><span><b>草莓章</b><small></small></span><span data-icon="next"></span></a>
+  <a href="night/index.html"><i></i><span><b>月牙章</b><small></small></span><span data-icon="next"></span></a>
+  <a href="cargo/index.html"><i></i><span><b>码头章</b><small></small></span><span data-icon="next"></span></a>
+ </nav>
+ <p id="saved" class="note"></p>
+ <button id="back" class="p-link p-green">继续逛逛</button>
+</dialog>
+<script src="theme.js"></script>
+<script src="park.js"></script>
+<script>
+'use strict';
+const shore=document.getElementById('shore'),album=document.getElementById('book'),pass=document.getElementById('passport');
+const wide=matchMedia('(min-aspect-ratio:21/20)');
+// 入口坐标以建模时的正交镜头为准。切换画幅时只改变世界单位，标签与建筑共用缩放比例。
+function resize(){
+ const w=shore.clientWidth,h=shore.clientHeight;
+ const unit=wide.matches?Math.max(h/21,Math.min(w/24.6,h/16.4),Math.min(w/39,h/15.9)):Math.max(w/23.4,Math.min(h/31.2,w/10),Math.min(w/11.9,h/24.6));
+ shore.style.setProperty('--u',unit+'px');
+}
+resize();window.addEventListener('resize',resize);wide.addEventListener('change',resize);
+// 恢复浏览器缓存页面时同步各项目成绩，旧版玩家完成的经典关也算数。
+function renew(){
+ const r=Park.progress();
+ pass.querySelector('i').textContent=r.total+'/3';
+ pass.setAttribute('aria-label','集章册，已获得 '+r.total+' 枚，共 3 枚');
+ document.getElementById('book-note').textContent=r.total===3?'三枚齐了！今天可以准时下班。':'集齐三枚岛章 · 已收集 '+r.total+' / 3';
+ const des=[r.classicDone?'再塞一颗 · 已通过第一关':'再塞一颗 · 通过第一关','深夜点心铺 · 已完成 '+r.sealed+' / 3 单','半半别掉下去 · 过急刹，最高 '+r.best+' 件'];
+ const rows=album.querySelectorAll('nav a'),pins=shore.querySelectorAll('.seal');
+ for(let i=0;i<rows.length;i++){
+  const ok=r.stamps[i];pins[i].hidden=!ok;
+  rows[i].querySelector('small').textContent=des[i];
+  rows[i].classList.toggle('got',ok);rows[i].querySelector('i').textContent=ok?'已集':'0'+(i+1);
+ }
+ document.querySelector('#cargo dd').textContent=r.best>0?'装车纪录 · '+r.best+' 件':'装到 6 件，扛住急刹';
+ document.querySelector('#night dd').textContent=r.sealed>0?'夜班 · '+r.sealed+' / 3 单':'解谜 · 3 单';
+ document.querySelector('#cafe dd').textContent=r.classicDone?'经典 · 第 '+r.last+' 关':'经典 · 50 关';
+ document.getElementById('saved').textContent=Park.saved?'集章只在同一浏览器中保存。经典版有独立的声音开关。':'浏览器限制本地保存，离开页面后可能丢失进度。';
+ document.getElementById('hint').textContent=r.total===3?'三枚岛章已集齐':'点一座建筑，开玩';
+}
+// 打开本机集章册，无需登录；关闭后焦点返回地图。
+function openBook(){renew();Park.sound('stamp');album.showModal()}
+// 弹窗只在玩家明确关闭或点击遮罩外侧时收起。
+function closeBook(e){
+ if(e.target===album){
+  const r=album.getBoundingClientRect();
+  if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)return;
+ }
+ album.close();
+}
+renew();window.addEventListener('pageshow',renew);
+window.addEventListener('storage',renew);pass.addEventListener('click',openBook);
+album.querySelector('.p-button').addEventListener('click',closeBook);
+album.addEventListener('click',closeBook);document.getElementById('back').addEventListener('click',closeBook);
+// 围绕海岸增加微小反光，减少动态效果模式下保持静止。
+for(const [x,y] of [[6,17],[29,11],[69,19],[95,49],[9,72],[64,91],[84,85],[46,50],[23,39]]){
+ const dot=document.createElement('i');
+ dot.style.cssText='left:'+x+'%;top:'+y+'%;animation-delay:-'+(x%23)/7+'s';
+ document.getElementById('spark').append(dot);
+}
+</script>
+</body>
+</html>

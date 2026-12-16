@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#152635">
+<meta name="description" content="半半的深夜点心铺开门了。看清整队点心，每单只有一次移到队尾的机会。">
+<meta name="referrer" content="no-referrer">
+<title>深夜点心铺 · 半半游乐场</title>
+<link rel="icon" href="../art/banban.png">
+<link rel="stylesheet" href="../park.css">
+<style>
+  #bb-night-shop .bb-game{--bb-paper:#f7eddb;--bb-ink:#3d3025;--bb-quiet:#765e4d;--bb-mint:#216458;--bb-alert:#a84226;--bb-plate:#256354;--bb-shadow:#45291c28;--bb-tint:#e8d6b8;--bb-outline:#b3a086;--bb-accent:#154f44;--bb-onaccent:#fff6e1;--bb-tile:66%;position:relative;isolation:isolate;width:min(100%,366px);container-type:inline-size;overflow:hidden;border-radius:22px;font:500 14px/1.4 "PingFang SC","Microsoft YaHei",sans-serif;color:var(--bb-ink);background:var(--bb-paper);box-shadow:0 14px 30px -11px #1017184f,0 0 0 1px #493d321f;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+  #bb-night-shop .bb-game *{box-sizing:border-box}
+  #bb-night-shop .bb-game [hidden]{display:none}
+  #bb-night-shop .bb-symbols{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+  #bb-night-shop .bb-sky{position:relative;width:100%;aspect-ratio:400/158;isolation:isolate;overflow:hidden}
+  #bb-night-shop .bb-sky>svg{display:block;width:100%;height:100%}
+  #bb-night-shop .bb-brand{position:absolute;top:14%;left:6.5%;line-height:1;color:#ffe5b3}
+  #bb-night-shop .bb-brand h2{font:900 9.35cqw/1.16 "STSong","Songti SC","SimSun","Microsoft YaHei",serif;letter-spacing:.2cqw;color:#fff1cd;transform:skewX(-6deg);text-shadow:1px 2px #382821;margin:1.65cqw 0 2cqw}
+  #bb-night-shop .bb-open{color:#afdbc6;display:flex;align-items:center;gap:6px;font-size:max(11px,3cqw);letter-spacing:.12em}
+  #bb-night-shop .bb-open i{width:6px;height:6px;border-radius:50%;background:#9fe5bf;box-shadow:0 0 10px #7cddb5}
+  #bb-night-shop .bb-strap{display:flex;align-items:center;gap:9px;font-size:max(11px,3cqw);color:#ffb777;letter-spacing:.14em}
+  #bb-night-shop .bb-strap:after{content:"";width:13cqw;border-top:1px solid #ffd88782}
+  #bb-night-shop .bb-counter{padding:0 5cqw 4.8cqw;background-image:repeating-linear-gradient(100deg,transparent,transparent 4px,#c58b3f06 5px,transparent 6px)}
+  #bb-night-shop .bb-score{display:flex;align-items:center;justify-content:space-between;height:12.2cqw;font-size:clamp(13px,3.9cqw,15px);font-variant-numeric:tabular-nums;font-weight:700}
+  #bb-night-shop .bb-score small{font-size:12px;font-weight:500;color:var(--bb-quiet);margin-left:8px}
+  #bb-night-shop .bb-goal{display:flex;align-items:center;gap:6px;color:var(--bb-mint)}
+  #bb-night-shop .bb-goal svg{width:17px;height:17px}
+  #bb-night-shop .bb-trays{display:grid;grid-template-columns:1fr 1fr;gap:3.8cqw}
+  #bb-night-shop button{border:0;font:inherit;color:inherit;background:none;display:flex;justify-content:center;align-items:center;gap:6px;min-width:0;min-height:44px;padding:0;touch-action:manipulation}
+  #bb-night-shop .bb-tray{display:grid;aspect-ratio:1.12;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1.3cqw;padding:2.3cqw 3.3cqw;border-radius:5.8cqw;background:linear-gradient(152deg,#ffffff1c,transparent 68%),var(--bb-plate);box-shadow:0 1.3cqw 0 #103e37,0 2cqw 2cqw var(--bb-shadow),inset 0 2px 0 #b7d8bdbd,inset 0 0 0 1px #19483b;position:relative;transition:translate .14s ease,box-shadow .14s ease}
+  #bb-night-shop .bb-tray:active:not(:disabled){translate:0 1cqw}
+  #bb-night-shop .bb-hover{translate:0 -1cqw;box-shadow:0 1.1cqw #174d41,0 0 0 1cqw #d8a554,inset 0 2px 0 #c4edcf}
+  #bb-night-shop .bb-pocket{display:grid;align-items:center;justify-items:center;aspect-ratio:1.08;width:100%;border-radius:50%;background:radial-gradient(ellipse at 50% 130%,#46786999,#153c3285);box-shadow:inset 0 1.3cqw 1.8cqw #09251d50,0 1px #e5fbd238}
+  #bb-night-shop .bb-pocket:empty{box-shadow:inset 0 .8cqw 1.8cqw #09251d52,0 1px #e5fbd230}
+  #bb-night-shop .bb-pocket:empty:after{content:"";width:20%;aspect-ratio:1;opacity:.47;background:linear-gradient(#d2e9d6,#d2e9d6) center/100% 2px no-repeat,linear-gradient(#d2e9d6,#d2e9d6) center/2px 100% no-repeat}
+  #bb-night-shop .bb-pocket svg{display:block;width:var(--bb-tile);height:auto;transform:scale(1.29);filter:drop-shadow(0 2px 2px #17211866)}
+  #bb-night-shop .bb-rule{display:flex;align-items:center;justify-content:center;margin-top:2.2cqw;min-height:10.5cqw;text-align:center;font-size:max(12px,3.65cqw);line-height:1.3;font-weight:600;color:var(--bb-quiet)}
+  #bb-night-shop .bb-game[data-error] .bb-rule{color:var(--bb-alert)}
+  #bb-night-shop .bb-hand{height:21.5cqw;position:relative;display:flex;justify-content:center;align-items:center;gap:7cqw;touch-action:pan-y}
+  #bb-night-shop .bb-token{width:21cqw;height:21cqw;display:grid;place-items:center;flex-shrink:0;position:relative;border-radius:50%;background:radial-gradient(circle at 42% 38%,#fff9ea 40%,#e5cba4 78%);box-shadow:0 0 0 1px #b5976c,0 .75cqw 0 #b6966b,0 1.2cqw 2.5cqw var(--bb-shadow),inset 0 0 0 1cqw #fffcf2,inset 0 0 0 1.45cqw #b39463;touch-action:none;z-index:1;cursor:grab}
+  #bb-night-shop .bb-token:active{cursor:grabbing}
+  #bb-night-shop .bb-token svg{width:78%;display:block;filter:drop-shadow(0 .55cqw .5cqw #5f280836);pointer-events:none}
+  #bb-night-shop .bb-pointer{width:14cqw;color:var(--bb-quiet);opacity:.74;pointer-events:none}
+  #bb-night-shop .bb-pointer svg{display:block;width:100%}
+  #bb-night-shop .bb-reflect{transform:scaleX(-1)}
+  #bb-night-shop .bb-line{display:flex;gap:1.8cqw;align-items:center;height:11.6cqw;margin:3.8cqw 0 3.1cqw;padding:0 1.8cqw 0 2.6cqw;border-radius:2.5cqw;background:color-mix(in srgb,var(--bb-tint) 66%, transparent);color:var(--bb-quiet);font-size:max(11px,3.3cqw);white-space:nowrap}
+  #bb-night-shop .bb-next{display:flex;flex:1;min-width:0;align-items:center;gap:.4cqw}
+  #bb-night-shop .bb-next svg{width:8.3cqw;min-width:0;flex-shrink:1;max-height:8.2cqw;filter:drop-shadow(0 1px .5px #76533024)}
+  #bb-night-shop .bb-tools{display:grid;grid-template-columns:1fr 1.67fr;gap:2.5cqw}
+  #bb-night-shop .bb-tools button,#bb-night-shop .bb-end button{border:1px solid var(--bb-outline);border-radius:3.2cqw;font-size:max(13px,3.9cqw);font-weight:600}
+  #bb-night-shop .bb-tools svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+  #bb-night-shop .bb-tools button:last-child,#bb-night-shop .bb-end button{background:var(--bb-accent);color:var(--bb-onaccent);border:0}
+  #bb-night-shop .bb-tools button:disabled{opacity:.46}
+  #bb-night-shop .bb-tools button:not(:disabled):active,#bb-night-shop .bb-end button:active{transform:translateY(2px)}
+  #bb-night-shop .bb-tools b{padding-left:7px;margin-left:2px;border-left:1px solid currentColor;font-size:12px;font-weight:500}
+  #bb-night-shop .bb-end{display:flex;position:absolute;inset:0;gap:3cqw;align-items:center;justify-content:center;z-index:2;background:var(--bb-paper);font-size:4.4cqw;font-weight:700}
+  #bb-night-shop .bb-end button{padding-inline:4.5cqw}
+  #bb-night-shop .bb-flying{position:absolute;pointer-events:none;z-index:5;filter:drop-shadow(0 .8cqw .9cqw #19382c4a)}
+  #bb-night-shop .bb-tip{position:absolute;z-index:7;top:18%;left:50%;line-height:1.65;padding:0 4cqw;background:#fff4ce;color:#244d41;border-radius:99px;font-size:4cqw;white-space:nowrap;pointer-events:none;box-shadow:0 .6cqw 1.4cqw #0c23194a;font-weight:700}
+  @media(prefers-reduced-motion:reduce){#bb-night-shop .bb-tray{transition:none}}
+
+:root{background:#13242f;color:#ffecc3}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;position:relative;isolation:isolate;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(13px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:radial-gradient(ellipse at 25% 28%,#465b61,transparent 64%),linear-gradient(168deg,#112234 12%,#254056 51%,#956656 73%,#1a2a32 74%)}
+body:before,body:after{content:"";inset:0;position:fixed;pointer-events:none;z-index:-2}
+body:before{background:radial-gradient(circle at 19% 27%,#ffe3a280 1px,transparent 1.6px) 10px 12px / 131px 97px,radial-gradient(circle at 3% 6%,#ffefb96e 1px,transparent 1.7px) 0 0/85px 163px,linear-gradient(transparent 40%,#243346);opacity:.8}
+body:after{top:55%;background:repeating-linear-gradient(90deg,transparent 0 11px,#132330 11px 30px),repeating-linear-gradient(0deg,#132330 0 24px,#ffdf9b61 24px 36px);clip-path:polygon(0 16%,5% 16%,5% 26%,10% 26%,10% 8%,16% 8%,16% 34%,25% 34%,25% 14%,31% 14%,31% 38%,52% 38%,52% 22%,70% 22%,70% 9%,79% 9%,79% 25%,89% 25%,89% 16%,94% 16%,94% 0,100% 0,100% 100%,0 100%);opacity:.72}
+#hall{--bw:min(100%,430px,calc((100vh - 136px)/1.5));--bw:min(100%,430px,calc((100dvh - 136px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/1.5));width:max(270px,var(--bw));max-width:100%}
+#night-tools{margin-bottom:15px;display:flex;justify-content:space-between;align-items:center;gap:9px}
+#night-tools .p-link{padding:0 13px}
+#night-tools .p-actions{gap:8px}
+#night-tools .p-button,#night-tools .p-link{color:#f8e9c9;--paper:#263d46;background:var(--paper);border:1px solid #f2dda43a;box-shadow:0 2px 6px #0b1f2439;font-size:13px}
+#night-tools [data-audio][aria-pressed=false],#night-tools .p-button{color:#ffdf9a}
+#night-tools .p-button:after{background:#ffb67a}
+#rules{font-size:18px!important}
+#bb-night-shop .bb-game{width:100%;box-shadow:0 15px 45px #05182267,0 0 0 1px #f6cf9c3d}
+#bb-night-shop .bb-brand h2{font-size:8cqw}
+#bb-night-shop .bb-line{background-color:#e9dabb}
+#bb-night-shop .bb-next svg{height:8cqw}
+#bb-night-shop .bb-rule{font-size:max(11.5px,3.55cqw)}
+#bb-night-shop .bb-game[data-error] .bb-rule{font-size:max(11px,3.4cqw)}
+.bb-window,.bb-board{container-type:inline-size;min-width:0}
+.instructions{display:none}
+#manual p{margin:10px 0}
+#manual .p-green{width:100%;margin-top:9px}
+#notice{font-size:12px;color:#8f4527}
+.bb-store{font-size:12px;font-weight:600;letter-spacing:.08em;color:#b1d4bf}
+@media(min-width:800px) and (min-aspect-ratio:11/10), (min-width:515px) and (max-height:550px) and (orientation:landscape){
+ #hall{--panel:min(448px,45vw,calc((100dvh - 148px)/1.09));width:calc(var(--panel)*2);max-width:100%}
+ #bb-night-shop .bb-game{display:grid;grid-template-columns:1fr 1fr;background:#192e34}
+ .bb-window{grid-column:1;grid-row:1;align-self:start}
+ .bb-board{grid-column:2;grid-row:1;background:var(--bb-paper)}
+ .instructions{display:grid;gap:4.2cqw;padding:7.4cqw 8cqw 3cqw;color:#ebd6b5;font-size:clamp(12px,3.55cqw,16px);line-height:1.65}
+ .instructions h3,.instructions p{margin:0}
+ .instructions h3{font-size:5.5cqw;color:#fff1cd;letter-spacing:.08em}
+ .instructions footer{border-top:1px dashed #a5c6b85e;padding-top:4cqw;color:#a8d2be;font-size:3.3cqw;line-height:2}
+ .instructions b{color:#ffbd78}
+}
+@media(max-height:550px) and (orientation:landscape) and (min-width:515px){
+ #hall{--panel:min(405px,47vw,calc((100dvh - 75px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/1.09));--panel-min:min(235px,47vw);width:calc(max(var(--panel),var(--panel-min))*2);position:relative}
+ #night-tools{position:absolute;left:0;bottom:0;width:50%;margin:0;padding:0 10px 11px;z-index:3}
+ #night-tools .p-link{padding:0;width:42px}
+ #night-tools .p-link span:last-child{display:none}
+ #night-tools .p-actions{gap:5px}
+ #night-tools .p-button{width:40px}
+ .instructions{padding:4cqw 7cqw;gap:2cqw;font-size:max(11px,3.8cqw)}
+ .instructions h3{font-size:5.5cqw}
+ .instructions footer{display:none}
+ #bb-night-shop .bb-tools button,#bb-night-shop .bb-end button{font-size:12px}
+ #bb-night-shop .bb-tray{aspect-ratio:1.18}
+ #bb-night-shop .bb-rule{min-height:11cqw;font-size:max(11px,3.5cqw)}
+ #bb-night-shop .bb-game[data-error] .bb-rule{font-size:10.5px}
+}
+@media(max-height:365px) and (orientation:landscape){
+ .instructions h3{display:none}
+ #bb-night-shop .bb-tools button{gap:4px}
+ #bb-night-shop .bb-tools b{font-size:10.5px;padding-left:4px}
+}
+</style>
+</head>
+<body>
+<main id="hall" aria-label="深夜点心铺">
+<nav id="night-tools" aria-label="夜班工具">
+ <a class="p-link" href="../index.html" aria-label="返回游乐场"><span data-icon="map"></span><span>游乐场</span></a>
+ <div class="p-actions">
+  <button id="rules" class="p-button" aria-haspopup="dialog" aria-label="查看规则">?</button>
+  <button class="p-button" data-audio="music" aria-label="开启配乐"></button>
+  <button class="p-button" data-audio="fx" aria-label="关闭音效"></button>
+ </div>
+</nav>
+<div id="bb-night-shop">
+  <section class="bb-game" aria-label="半半的三份夜班订单">
+    <svg class="bb-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="bb-red" x2=".36" y2="1"><stop stop-color="#ff9a7c"/><stop offset=".35" stop-color="#ff604e"/><stop offset="1" stop-color="#bf2134"/></linearGradient>
+        <radialGradient id="bb-tangerine" cx=".33" cy=".25" r=".74"><stop stop-color="#ffe392"/><stop offset=".52" stop-color="#ffb838"/><stop offset="1" stop-color="#e46c13"/></radialGradient>
+        <radialGradient id="bb-blue" cx=".28" cy=".22" r=".76"><stop stop-color="#aeb7fa"/><stop offset=".55" stop-color="#7886d7"/><stop offset="1" stop-color="#404497"/></radialGradient>
+        <linearGradient id="bb-tea" x2=".55" y2=".9"><stop stop-color="#daeb85"/><stop offset="1" stop-color="#92bd49"/></linearGradient>
+        <symbol id="bb-food0" viewBox="0 0 64 64">
+          <g transform="rotate(13 32 32)">
+            <path d="M32 59C23 59 8 39 8 25Q8 9 32 12Q56 9 56 25C56 39 40 59 32 59" fill="url(#bb-red)" stroke="#a0292b" stroke-width="1.8"/>
+            <path d="M16 36Q8 11 32 14Q13 18 16 36" fill="#ffb092"/>
+            <path d="M14 15Q16 10 26 11L22 4Q32 4 34 11Q40 5 47 6L42 13Q48 13 51 19L38 17L33 25L27 17L15 20Z" fill="#508744" stroke="#386535" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M21 14L31 14L26 9M38 14L45 9" stroke="#b2c858" stroke-width="2" fill="none"/>
+            <path d="M22 26l1 2m9 3v2m10-7-1 2M18 34l1 2m8 3 1 2m9-2-1 2m9-6-1 2M32 48v2" stroke="#ffe8b4" stroke-linecap="round" stroke-width="2.6"/>
+          </g>
+        </symbol>
+        <symbol id="bb-food1" viewBox="0 0 64 64">
+          <path d="M32 14C65 8 66 56 34 58C0 60-4 10 32 14" fill="url(#bb-tangerine)" stroke="#bd5a12" stroke-width="1.7"/>
+          <path d="M17 24Q11 29 14 37" fill="none" stroke="#fff2b8" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M22 18q9 6 16 1" stroke="#d67d1c" fill="none" stroke-width="2.3"/>
+          <path d="M31 19Q39 0 53 8Q50 22 31 19" fill="#578944" stroke="#446936" stroke-width="1.5"/>
+          <path d="M33 17L47 10" stroke="#b4ce69" stroke-width="2"/>
+          <path d="M31 18L27 8" stroke="#67552e" stroke-linecap="round" stroke-width="3"/>
+          <path d="M39 48h.1M44 44h.1M46 39h.1M34 50h.1M39 41h.1" stroke="#dd6718" stroke-linecap="round" stroke-width="2"/>
+        </symbol>
+        <symbol id="bb-food2" viewBox="0 0 64 64">
+          <circle cx="32" cy="33" r="25" fill="url(#bb-blue)" stroke="#373779" stroke-width="1.7"/>
+          <path d="M15 25Q12 30 14 35" fill="none" stroke="#d4dcff" stroke-linecap="round" stroke-width="3.8"/>
+          <path d="M20 45Q27 56 43 47" stroke="#5660b9" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <ellipse cx="37" cy="22" rx="13" ry="10" transform="rotate(16 37 22)" fill="#656dc6"/>
+          <path d="M28 14L36 18L44 13L43 21L51 25L42 26L38 33L32 25L24 24L30 20Z" fill="#36306f"/>
+          <ellipse cx="37" cy="23" rx="4" ry="3" fill="#514c9a"/>
+        </symbol>
+        <symbol id="bb-food3" viewBox="0 0 64 64">
+          <path d="M8 21L30 9L56 18L56 46L36 58L8 49Z" fill="#699438" stroke="#476627" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M9 22L36 31V57L9 48Z" fill="#a3c869"/>
+          <path d="M9 29L36 38L55 27V33L36 44L9 35ZM9 41L36 50L55 39V43L36 54L9 45Z" fill="#fff0bd"/>
+          <path d="M8 20L29 9L56 18L36 31Z" fill="url(#bb-tea)" stroke="#698b37" stroke-width="1.5"/>
+          <path d="M20 20L27 17M32 24L40 20M28 20L36 16" stroke="#7da93f" stroke-linecap="round" stroke-width="2"/>
+          <path d="M29 16Q25 6 34 6Q43 5 39 13Q39 17 29 16" fill="#fff9e2" stroke="#8fa056" stroke-width="1.3"/>
+        </symbol>
+      </defs>
+    </svg>
+    <div class="bb-window">
+    <div class="bb-sky">
+      <svg viewBox="0 0 400 158" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="bb-twilight" x2=".16" y2="1"><stop stop-color="#192337"/><stop offset=".43" stop-color="#29465d"/><stop offset=".72" stop-color="#976967"/><stop offset="1" stop-color="#ffac65"/></linearGradient>
+          <linearGradient id="bb-near" x2=".9" y2=".2"><stop stop-color="#111f28"/><stop offset=".5" stop-color="#152730" stop-opacity=".88"/><stop offset="1" stop-color="#162c37" stop-opacity="0"/></linearGradient>
+          <linearGradient id="bb-fur" x2=".25" y2="1"><stop stop-color="#ffd493"/><stop offset=".65" stop-color="#e19757"/><stop offset="1" stop-color="#b56739"/></linearGradient>
+          <radialGradient id="bb-glow"><stop stop-color="#ffc075" stop-opacity=".57"/><stop offset="1" stop-color="#ffc075" stop-opacity="0"/></radialGradient>
+          <pattern id="bb-flats" width="22" height="24" patternUnits="userSpaceOnUse"><path d="M4 2h4v6H4zM14 14h4v5h-4z" fill="#ffdaa0" opacity=".54"/><path d="M15 2h4v6h-4z" fill="#84b3be" opacity=".6"/></pattern>
+          <g id="bb-lamp">
+            <circle r="23" fill="url(#bb-glow)"/><path d="M-5-6h10l4 15h-18Z" fill="#ffc57b"/><path d="M-8 6H8" stroke="#fdf7bc" stroke-width="3"/><rect x="-4" y="-10" width="8" height="5" rx="1" fill="#382f2a"/>
+          </g>
+        </defs>
+        <rect width="400" height="158" fill="url(#bb-twilight)"/>
+        <circle cx="316" cy="35" r="58" fill="url(#bb-glow)" opacity=".55"/>
+        <circle cx="316" cy="35" r="13.8" fill="#fce9b4"/>
+        <path d="M301 16h2M278 37h1M230 15h1M344 28h1M360 13h1M261 26h2M203 43h1M348 13h1" stroke="#ffe4aa" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M170 108V77h30V65h24v22h22V65h25V46h17V81h30V65h24V45h29v17h18V43h22v88H170Z" fill="#415065" opacity=".82"/>
+        <path d="M190 139V73h23V57h18V44h4v13h11v38h29V80h20v21h39V68h15V56h6v12h12V52h36v87Z" fill="#263848"/>
+        <path d="M196 139V73h19V59h28v39h35V80h15v51h45V70h27V56h38v83Z" fill="url(#bb-flats)"/>
+        <path d="M180 87H400M185 90H400M208 88V133M352 88V133" stroke="#202f36" stroke-width="2"/>
+        <path d="M186 0V138M377 0V138" stroke="#152831" stroke-width="7"/>
+        <rect width="310" height="145" fill="url(#bb-near)"/>
+        <path d="M0 0H400V6H0ZM0 10H185V14H0Z" fill="#111d23"/>
+        <path d="M25 0v18M200 0v19M360 0v23" stroke="#2f2824" stroke-width="1.8"/>
+        <use href="#bb-lamp" x="200" y="26"/>
+        <use href="#bb-lamp" x="360" y="31"/>
+        <rect x="0" y="130" width="400" height="28" fill="#694b39"/>
+        <path d="M0 134h400v16H0Z" fill="#97613f"/>
+        <path d="M0 132h400M10 143h101m34-4h184m-208 7h78m138 0h63" stroke="#ffc787" stroke-width="1.5" opacity=".65"/>
+        <path d="M0 150H400v8H0Z" fill="#432d28"/>
+        <g class="bb-clerk">
+          <ellipse cx="283" cy="138" rx="61" ry="6" fill="#3e2a21" opacity=".58"/>
+          <path d="M247 135Q243 87 284 87Q323 88 322 135Z" fill="#477b70" stroke="#382826" stroke-width="2"/>
+          <g stroke="#452e25" stroke-width="2.5">
+            <circle cx="240" cy="63" r="17" fill="#e79a59"/><circle cx="321" cy="62" r="17" fill="#ebad65"/>
+            <circle cx="240" cy="63" r="10" fill="#ca7058"/><circle cx="321" cy="62" r="10" fill="#ca7058"/>
+            <path d="M232 81Q245 43 275 50Q274 45 269 42Q281 40 286 48Q315 47 325 80C351 94 332 124 311 124H251C228 124 207 98 232 81Z" fill="url(#bb-fur)"/>
+          </g>
+          <path d="M229 88Q241 102 267 93Q275 90 286 94Q316 104 330 87C343 107 324 123 303 122H253Q218 119 229 88Z" fill="#fff0d1"/>
+          <path d="M266 52q4 15 7 0M288 51q2 13 6 0" stroke="#bf6c39" stroke-width="3" fill="none"/>
+          <g fill="#392727">
+            <path d="M249 82q0 12 9 0M295 82q0 12 9 0"/>
+            <path d="M248 82h12m33 0h13M275 94v4m-6 1q4-2 11 0" fill="none" stroke="#392727" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M271 93Q270 90 275 90Q281 90 279 93Q276 98 271 93"/>
+          </g>
+          <path d="M241 92h6m57 0h6" stroke="#df845c" stroke-width="3.1" stroke-linecap="round"/>
+          <path d="M300 54Q324 47 321 69Q301 68 300 54" fill="#5dafa0" stroke="#244f4c" stroke-width="2.5"/>
+          <path d="M306 57L317 65" stroke="#c2e7bf" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M240 130Q246 112 258 124L261 135H239Z" fill="#ffebc3" stroke="#573927" stroke-width="2"/>
+          <path d="M306 133Q299 123 311 120Q324 119 325 135H306Z" fill="#ffebc3" stroke="#573927" stroke-width="2"/>
+          <path d="M292 116q18-5 13 8q-2 5-11 5" stroke="#edd7a6" fill="none" stroke-width="4"/>
+          <path d="M260 111H297L293 135Q277 139 264 135Z" fill="#e4c492" stroke="#705238" stroke-width="1.7"/>
+          <path d="M261 114h35" stroke="#386052" stroke-width="4"/>
+          <path d="M269 121q7 5 16 0" stroke="#765232" stroke-width="1.7" fill="none"/>
+          <path d="M267 107q4-5 0-7t1-7m15 14q4-4 1-8t1-6" fill="none" stroke="#fff9de" stroke-opacity=".72" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(364 105)">
+          <path d="M0 27L-4-16M5 26L6-21M10 25L13-13" stroke="#deb78d" stroke-width="3"/>
+          <path d="M-8 0H17L15 28H-6Z" fill="#294c45" stroke="#202b28" stroke-width="2"/><path d="M-6 4H15" stroke="#6b9781" stroke-width="2"/>
+        </g>
+      </svg>
+
+      <div class="bb-brand"><div class="bb-open"><i></i>半半值夜班</div><h2>深夜点心铺</h2><div class="bb-strap">限 定 三 单</div></div>
+    </div>
+    <section class="instructions">
+      <h3>打烊前的最后三单</h3>
+      <p>把手上的点心放进左盘或右盘。<br>同盘凑齐三个就装袋，四格都占满就卡住了。</p>
+      <p>队伍已经排好。每单只有<b>一次机会</b>，可以把手里的点心送到队尾。</p>
+      <footer>← → 选盘　 ↓ 移到队尾　 Z 撤回<br><span class="bb-store">完成三单，集一枚月牙章</span></footer>
+    </section>
+    </div>
+    <div class="bb-board">
+    <div class="bb-counter">
+      <div class="bb-score">
+        <span class="bb-order"></span>
+        <span class="bb-goal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7zm3 0V5a4 4 0 0 1 8 0v2m-8 5q4 5 8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="bb-count"></span></span>
+      </div>
+      <div class="bb-trays">
+        <button type="button" class="bb-tray" data-move="L" aria-label="左盘"></button>
+        <button type="button" class="bb-tray" data-move="R" aria-label="右盘"></button>
+      </div>
+      <div class="bb-rule" aria-live="polite"></div>
+      <div class="bb-hand">
+        <div class="bb-pointer"><svg viewBox="0 0 64 28"><path d="M61 24Q31 24 6 5M6 5l5 13M6 5l16-1" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="bb-token" role="img" aria-label="手中的点心"></div>
+        <div class="bb-pointer bb-reflect"><svg viewBox="0 0 64 28"><path d="M61 24Q31 24 6 5M6 5l5 13M6 5l16-1" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="bb-end" hidden><div></div><button type="button" data-move="N"></button></div>
+      </div>
+      <div class="bb-line"><span>后续</span><div class="bb-next"></div></div>
+      <div class="bb-tools">
+        <button type="button" data-move="U"><svg viewBox="0 0 24 24"><path d="M4 9h10a6 6 0 0 1 0 12H9M9 4L4 9l5 5"/></svg>撤回</button>
+        <button type="button" data-move="T"><svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-2 8M20 4v6h-6"/></svg><span>移到队尾</span><b></b></button>
+      </div>
+    </div>
+
+    </div>
+  </section>
+</div>
+</main>
+<dialog id="manual" class="p-dialog" aria-labelledby="how">
+ <div class="p-row"><h2 id="how">夜班怎么接单</h2><button class="p-button" data-icon="close" aria-label="关闭"></button></div>
+ <p>点左盘或右盘，也可以把手里的点心往一边滑。同一个盘里凑够三块相同的点心，就能装成一袋。装满五袋，交单。</p>
+ <p>任一盘占满四格还没装袋，或剩下的同类点心已经不够两盘分别凑齐，就会卡住。可以撤回重新想。</p>
+ <p>“后续”里是全部剩余点心，从左到右依次出场。每单可将手上的点心移到队尾一次。完成三单即可集到月牙章。</p>
+ <p>电脑用 ← → 或 A、D 选盘，↓ 移到队尾，Z 撤回。</p>
+ <p id="notice" hidden>当前浏览器无法保存，离开页面可能丢失进度。</p>
+ <button class="p-link p-green">回到柜台</button>
+</dialog>
+<script src="../theme.js"></script>
+<script src="../park.js"></script>
+<script>
+'use strict';
+{
+  const wrapper=document.getElementById('bb-night-shop');
+  const shop=wrapper.querySelector('.bb-game');
+  const trays=Array.from(shop.querySelectorAll('.bb-tray'));
+  const order=shop.querySelector('.bb-order'), count=shop.querySelector('.bb-count');
+  const hand=shop.querySelector('.bb-hand'), chip=shop.querySelector('.bb-token');
+  const line=shop.querySelector('.bb-next'), rule=shop.querySelector('.bb-rule');
+  const end=shop.querySelector('.bb-end'), proceed=end.querySelector('button');
+  const undo=shop.querySelector('[data-move="U"]'), defer=shop.querySelector('[data-move="T"]');
+  const foods=['草莓','橘子','蓝莓','抹茶糕'];
+  // 每单恰好十五块点心。所有未上盘的点心按顺序明示，队尾操作每单只允许一次。
+  const menu=[
+    ['001','002','022133013'],
+    ['011','002','120300233'],
+    ['00','01','03203101232']
+  ];
+  let stage=0,played='',current,drag=null;
+  const soft=window.matchMedia('(prefers-reduced-motion: reduce)');
+  // 图标仅由关卡中的四种合法食物产生，读屏名称由容器提供。
+  function icon(n){
+    return '<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#bb-food'+n+'"/></svg>';
+  }
+  // 校验局面。盘满无法再投入点心，分散后没有足够同类补齐的局面也不必强迫玩家走到最后。
+  function deadEnd(sides,queue){
+    const full=sides.findIndex(isFull);
+    if(full>=0)return (full===0?'左盘':'右盘')+'已满，没法再凑三颗';
+    for(let i=0;i<foods.length;i++){
+      const a=sides[0].split(i).length-1,b=sides[1].split(i).length-1;
+      if(a&&b&&a+b+queue.split(i).length-1<6)return foods[i]+'分在两盘，剩下的不够凑两组';
+    }
+    return '';
+  }
+  // 四格都在用、且没有同类被消去时才代表塞满。
+  function isFull(side){return side.length===4}
+  // 从最多十二步的操作串恢复局面。撤回和重新进入时无需单独维护分数、次数和队列三份历史。
+  function simulate(index,history){
+    const [l,r,initial]=menu[index],sides=[l,r];
+    let queue=initial,used=false,bags=0,error='',bag=false;
+    for(const move of history){
+      if(!queue||error)return null;
+      const item=queue[0];bag=false;
+      if(move==='T'){
+        if(used||queue.length<2)return null;
+        used=true;queue=queue.slice(1)+item;continue;
+      }
+      if(move!=='L'&&move!=='R')return null;
+      const which=move==='L'?0:1;
+      queue=queue.slice(1);sides[which]+=item;
+      if(sides[which].split(item).length===4){
+        bag=true;bags++;
+        sides[which]=sides[which].split(item).join('');
+      }
+      error=deadEnd(sides,queue);
+    }
+    return {sides,queue,used,bags,error,bag,win:bags===5};
+  }
+  // 所有画面和读屏状态都使用同一个推演结果，失败时保留出错的盘面。
+  function draw(){
+    current=simulate(stage,played);
+    const {sides,queue,used,bags,error,win}=current;
+    const finished=win||!!error;
+    shop.toggleAttribute('data-error',!!error);
+    order.innerHTML='第 0'+(stage+1)+' 单<small>共 3 单</small>';
+    count.textContent=bags+' / 5 袋';
+    for(let d=0;d<2;d++){
+      const pieces=sides[d],tray=trays[d];
+      let html='',description='';
+      for(let j=0;j<4;j++){
+        const n=pieces[j];
+        html+='<span class="bb-pocket">'+(n?icon(n):'')+'</span>';
+        if(n)description+=foods[n]+'、';
+      }
+      tray.innerHTML=html;
+      tray.disabled=finished;
+      tray.setAttribute('aria-label',(d?'右盘':'左盘')+'，'+description+'剩 '+(4-pieces.length)+' 格'+(finished?'':'，放入'+foods[queue[0]]));
+    }
+    rule.textContent=error||(win?(stage===2?'三单都完成了，月牙章已到手':'两盘已清空，5 袋全部交付'):'点任一盘放入 · 同盘凑三装袋，满四就输');
+    chip.innerHTML=!finished?icon(queue[0]):'';
+    chip.setAttribute('aria-label',finished?'本单已结束':'手里是'+foods[queue[0]]+'，向左右滑或点盘');
+    chip.hidden=finished;
+    for(const p of hand.querySelectorAll('.bb-pointer'))p.hidden=finished;
+    end.hidden=!finished;
+    end.firstElementChild.textContent=win?(stage===2?'准时打烊':'交单成功'):'这单卡住了';
+    proceed.textContent=win?(stage===2?'再来一轮':'接下一单'):'本单重试';
+    let upcoming='',spoken='';
+    for(const item of queue.slice(1)){upcoming+=icon(item);spoken+=foods[item]+'、'}
+    line.innerHTML=upcoming||(win?'已出完':'最后一颗');
+    line.setAttribute('aria-label',spoken||line.textContent);
+    undo.disabled=!played||win;
+    defer.disabled=used||finished||queue.length<2;
+    defer.querySelector('b').textContent=used?'已用':'1 次';
+  }
+  // 清理仅用于本次飞行的临时图层，不影响盘面。
+  function removeEffect(){this.effect.target.remove()}
+  // 位置来自实际盘子和手牌，桌面与触屏都能看到点心沿短弧线落入选定的盘。
+  function fly(move,position,item,clear,slot){
+    if(soft.matches||typeof shop.animate!=='function')return;
+    const tray=trays[move==='L'?0:1];
+    const destination=move==='T'?line.lastElementChild:clear?tray:tray.children[slot];
+    const rect=destination.getBoundingClientRect(),frame=shop.getBoundingClientRect();
+    const cx=position.left+position.width/2,cy=position.top+position.height/2;
+    const dx=rect.left+rect.width/2-cx,dy=rect.top+rect.height/2-cy;
+    const flying=document.createElement('span');
+    flying.className='bb-flying';flying.innerHTML=icon(item);
+    const w=position.width*.78;
+    flying.style.cssText='left:'+(cx-frame.left-w/2)+'px;top:'+(cy-frame.top-w/2)+'px;width:'+w+'px';
+    shop.append(flying);
+    const motion=flying.animate([
+      {transform:'translate(0,0)'},
+      {transform:'translate('+dx*.5+'px,'+(dy*.54-14)+'px) rotate(12deg)',offset:.5},
+      {transform:'translate('+dx+'px,'+dy+'px) scale('+(move==='T'?.4:.75)+')',opacity:0}
+    ],{duration:195,easing:'ease-out'});
+    motion.onfinish=removeEffect;
+    if(clear){
+      const note=document.createElement('span');note.className='bb-tip';note.textContent='+1 袋';
+      tray.append(note);
+      const pop=note.animate([
+        {opacity:0,transform:'translate(-50%,35%) scale(.8)'},
+        {opacity:1,transform:'translate(-50%,0)',offset:.25},
+        {opacity:1,transform:'translate(-50%,-10%)',offset:.7},
+        {opacity:0,transform:'translate(-50%,-65%)'}
+      ],{duration:620});
+      pop.onfinish=removeEffect;
+    }
+  }
+
+  let done=0;
+  const help=document.getElementById('manual');
+  // 交单瞬间入账，避免刚过关就回地图时丢章。多标签同时玩也保留最高完成单数。
+  function remember(){
+    done=Math.max(done,Park.number(Park.read('night').done,3),current.win?stage+1:0);
+    Park.save('night',{stage,played,done});
+    if(current.win||current.error)console.info('夜班订单结算',{订单:stage+1,已完成:done,装袋:current.bags,结果:current.win?'通过':'卡住'});
+  }
+  // 统一处理撤销、再来、左右放置及延后操作。非法输入不改变本局。
+  function take(move,source){
+    const from=source||chip.getBoundingClientRect(),item=current.queue[0];
+    let destinationSlot=-1;
+    if(move==='U'&&!undo.disabled)played=played.slice(0,-1);
+    else if(move==='N'&&!end.hidden){
+      if(current.win)stage=(stage+1)%menu.length;
+      played='';
+    }else if(end.hidden&&['L','R','T'].includes(move)){
+      if(move==='T'&&defer.disabled)return;
+      destinationSlot=current.sides[move==='L'?0:1].length;
+      played+=move;
+    }else return;
+    draw();
+    if(destinationSlot>=0)fly(move,from,item,current.bag,destinationSlot);
+    remember();
+    Park.sound(current.win?'win':current.error?'off':move==='T'?'hold':destinationSlot>=0&&current.bag?'good':'tap');
+  }
+  // 点击餐盘、队尾与撤回按钮都交给原生按钮处理，键盘可直接使用左右键。
+  function press(e){
+    const button=e.target.closest('button[data-move]');
+    if(button&&!button.disabled&&!drag)take(button.dataset.move);
+  }
+  // 方向键作用于整页，弹窗或拖动期间不让按键穿透到订单。
+  function key(e){
+    if(e.repeat||e.altKey||e.metaKey||e.ctrlKey||drag||help.open)return;
+    const m={ArrowLeft:'L',ArrowRight:'R',ArrowDown:'T',a:'L',A:'L',d:'R',D:'R',z:'U',Z:'U'}[e.key];
+    if(!m)return;
+    e.preventDefault();take(m);
+  }
+  // 只捕捉手中点心的首个触点，页面其它位置的纵向滚动照常工作。
+  function touch(e){
+    if(!e.isPrimary||e.button!==0||!end.hidden)return;
+    drag={x:e.clientX,y:e.clientY,id:e.pointerId};
+    chip.setPointerCapture(e.pointerId);
+  }
+  // 轻扫或拖到盘面都由水平位移判断方向，并显示实时目标。
+  function slide(e){
+    if(!drag||drag.id!==e.pointerId)return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    const limit=shop.clientWidth*.32;
+    chip.style.transform='translate('+Math.max(-limit,Math.min(dx,limit))+'px,'+Math.max(-limit*1.75,Math.min(18,dy))+'px) rotate('+Math.sign(dx)*6+'deg)';
+    trays[0].classList.toggle('bb-hover',dx<-19);
+    trays[1].classList.toggle('bb-hover',dx>19);
+  }
+  // 用户中途取消拖动或没有滑过阈值时不消耗点心。
+  function release(e){
+    if(!drag||drag.id!==e.pointerId)return;
+    const dx=e.clientX-drag.x,source=chip.getBoundingClientRect();
+    drag=null;chip.style.transform='';
+    for(const tray of trays)tray.classList.remove('bb-hover');
+    if(e.type==='pointerup'&&Math.abs(dx)>19)take(dx<0?'L':'R',source);
+  }
+
+  // 校验关卡范围、解锁状态和每步合法性，不将损坏的手牌写入界面。
+  function restore(){
+    const snap=Park.read('night');
+    done=Park.number(snap.done,3);
+    if(Number.isInteger(snap.stage)&&menu[snap.stage]&&snap.stage<=done&&typeof snap.played==='string'&&snap.played.length<=12&&simulate(snap.stage,snap.played)){
+      stage=snap.stage;played=snap.played;
+    }
+    draw();
+    if(current.win&&stage>=done)remember();
+  }
+  // 系统收回焦点时取消滑动，避免下一次点击沿用上一次的触点。
+  function cancelDrag(){
+    if(drag)release({type:'pointercancel',pointerId:drag.id,clientX:drag.x});
+  }
+  // 说明只解释约束，不给当前题目的解法。
+  function explain(){
+    cancelDrag();document.getElementById('notice').hidden=Park.saved;
+    help.showModal();
+  }
+  // 关闭说明后交还键盘焦点。
+  function resume(){help.close()}
+  restore();
+  shop.addEventListener('click',press);window.addEventListener('keydown',key);
+  chip.addEventListener('pointerdown',touch);chip.addEventListener('pointermove',slide);
+  chip.addEventListener('pointerup',release);chip.addEventListener('pointercancel',release);
+  chip.addEventListener('lostpointercapture',release);
+  window.addEventListener('blur',cancelDrag);window.addEventListener('pagehide',cancelDrag);
+  document.getElementById('rules').addEventListener('click',explain);
+  for(const close of help.querySelectorAll('button'))close.addEventListener('click',resume);
+}
+</script>
+</body>
+</html>

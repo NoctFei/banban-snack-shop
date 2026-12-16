@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7bcfcf">
+<meta name="description" content="仓鼠半半在海岛码头装车。第三件过减速带，第六件要急刹。你能稳住几件？">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="半半别掉下去 · 第 6 件要急刹！">
+<meta property="og:description" content="同一车货，一次换货机会。试试谁装得更多。">
+<meta property="og:image" content="https://noctfei.github.io/banban-snack-shop/park/art/challenge.jpg">
+<title>半半别掉下去 · 海岛装车挑战</title>
+<link rel="icon" href="../art/banban.png">
+<link rel="preload" as="image" href="../art/goods.webp">
+<link rel="stylesheet" href="../park.css">
+<link rel="stylesheet" href="dock.css">
+</head>
+<body>
+<main id="dock" class="intro">
+ <canvas id="bay" aria-label="装车码头。按住左右移动货物，松手落下，或用方向键移动，空格放下。" tabindex="0"></canvas>
+ <div id="hud">
+  <a class="p-link" id="map" href="../index.html" aria-label="返回游乐场"><span data-icon="map"></span><span>游乐场</span></a>
+  <div class="p-actions">
+   <button class="p-button" data-audio="music" aria-label="开启配乐"></button>
+   <button class="p-button" data-audio="fx" aria-label="关闭音效"></button>
+   <button class="p-button" id="pause" data-icon="pause" aria-label="暂停和玩法" aria-haspopup="dialog"></button>
+  </div>
+ </div>
+ <section id="meter" aria-label="本轮装车进度">
+  <div class="score"><b id="score">0</b><strong>件</strong><span id="record">纪录 0</span></div>
+  <div id="route">
+   <div><strong id="checkpoint">第 3 件</strong><b id="road">减速带</b></div>
+   <div id="dots"><i></i><i></i><i></i></div>
+  </div>
+ </section>
+ <div id="target" hidden></div>
+ <div id="title"><h1><span>半半</span>别掉下去</h1><p id="introline">左右拖动，松手装车</p></div>
+ <div id="announce" hidden role="status"></div>
+ <div id="stock">
+  <div class="next"><span>下一件</span><canvas width="114" height="92"></canvas></div>
+  <div class="next"><span>再下一件</span><canvas width="114" height="92"></canvas></div>
+  <button id="swap" class="p-link p-green" disabled><svg viewBox="0 0 24 24" class="park-icon" aria-hidden="true"><path d="M3 8h17l-5-5m5 13H3l5 5"/></svg><span>换货<small>剩 1 次</small></span></button>
+ </div>
+ <div id="live" class="sr" aria-live="polite"></div>
+ <div id="loading">码头备货中…</div>
+ <noscript>需要开启浏览器的 JavaScript 才能装车。</noscript>
+</main>
+<dialog class="p-dialog" id="rest" aria-labelledby="paused">
+ <div class="p-row"><h2 id="paused">中途歇一会儿</h2><button class="p-button" data-icon="close" aria-label="关闭暂停"></button></div>
+ <p>按住拖动，松手装车。也可以直接点落点。每装 3 件就会遇到路况，所有货都要稳住才得分。</p>
+ <p>第 3 件过减速带，第 6 件急刹，第 9 件急转弯。每局可以把手上的货和下一件交换一次。</p>
+ <p class="keys">← → 或 A、D 移动，空格放下，X 换货，Esc 暂停。</p>
+ <p id="ride-id"></p>
+ <div class="bottom"><a class="p-link" href="../index.html">回游乐场</a><button class="p-link p-green" id="resume">继续装车</button></div>
+</dialog>
+<dialog class="p-dialog" id="result" aria-labelledby="report">
+ <div id="receipt">
+  <div id="failure"></div>
+  <h2 id="report">稳住了 <b id="amount"></b> 件</h2>
+  <p id="remark"></p>
+  <p id="comparison"></p>
+ </div>
+ <button class="p-link p-green" id="retry"><span data-icon="replay"></span>同一车再来</button>
+ <button class="p-link" id="share"><span data-icon="link"></span>复制同车挑战链接</button>
+ <div id="share-note" role="status"></div>
+ <input id="address" readonly hidden aria-label="复制这个挑战网址">
+ <div class="bottom"><a href="../index.html"><span data-icon="map"></span>回游乐场</a><button id="fresh">换一车货</button></div>
+</dialog>
+<script src="vendor/planck.min.js"></script>
+<script src="../theme.js"></script>
+<script src="../park.js"></script>
+<script src="ride.js"></script>
+<script src="harbor.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
